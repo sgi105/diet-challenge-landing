@@ -219,17 +219,16 @@ Deno.serve(async (__req: Request) => {
       r.referrer_name ? '🟧 *새 지원자 (추천인 전형)*' : '🔥 *새 지원자*',
       `*${escapeMd(r.name)}* · ${r.age}세 · ${escapeMd(r.region)}`,
       r.referrer_name ? `👤 추천인: *${escapeMd(r.referrer_name)}*` : null,
-      `📞 ${escapeMd(r.phone)} (${r.phone_country || 'KR'})`,
+      `📞 ${escapeMd(r.phone)}${(r.phone_country || 'KR') !== 'KR' ? ` (${r.phone_country})` : ''}`,
       `💼 ${escapeMd(r.job)}`,
       `🏃 ${escapeMd(runLabel)}`,
       r.instagram ? `📸 ${escapeMd(r.instagram)}` : null,
       r.kakao_id ? `💬 카톡 ${escapeMd(r.kakao_id)}` : null,
       '',
-      `_${escapeMd(truncate(r.motivation, 300))}_`,
+      `_${escapeMd(truncate(r.motivation, 140))}_`,
       '',
       `${r.agree_deposit ? '✅' : '❌'} 보증금 동의   ${r.agree_schedule ? '✅' : '❌'} 일정 동의`,
-      r.cohort_code ? `🏷 cohort: ${escapeMd(r.cohort_code)}` : null,
-      r.created_at ? `🕒 ${new Date(r.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })}` : null,
+      r.cohort_code ? `🏷 ${escapeMd(r.cohort_code)}` : null,
     ].filter(Boolean)
 
     const tg = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
