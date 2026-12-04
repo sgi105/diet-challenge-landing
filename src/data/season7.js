@@ -18,17 +18,17 @@ export const RECRUIT_OPEN = false;
 export const COHORT7 = {
   cohortCode: "261130_team_run_season7",
 
-  officialOpen: "2026-11-16T00:00:00+09:00",      // 임시 — RECRUIT_OPEN 이 false 면 쓰이지 않는다
-  officialDeadline: "2026-11-30T00:00:00+09:00",  // 임시 — 11/29(일) 자정 마감
+  officialOpen: "2026-12-05T00:00:00+09:00",      // 임시(12/4 개정) — RECRUIT_OPEN 이 false 면 쓰이지 않는다
+  officialDeadline: "2026-12-10T00:00:00+09:00",  // 12/9(수) 자정 마감 (12/4 개정)
   openLabel: "곧",
-  deadlineLabel: "11/29(일) 자정",
-  chatInvite: "11/30(월) 오전",
-  startDate: "11/30(월)",
-  otDate: "11/30(월)",
+  deadlineLabel: "12/9(수) 자정",
+  chatInvite: "12/10(목) 오전",
+  startDate: "12/10(목)",
+  otDate: "12/10(목)",
   otTime: "저녁 7시 30분",
-  finalDate: "12/27(일)",
+  finalDate: "1/6(수)",
 
-  backdoorKey: "refill1130",
+  backdoorKey: "refill1210",
 
   totalSpots: 50,
   teamSize: 5,
@@ -36,8 +36,8 @@ export const COHORT7 = {
   durationDays: 28,
   trialDays: 28,      // 체험 = Day 1-28 전체(신규 합류 오프셋 없음)
   joinDay: 1,
-  strengthStart: "12/28(월)",
-  halfDate: "2/27(토)",
+  strengthStart: "1/7(목)",
+  halfDate: "4월 말",   // 12/4 개정: 2/27 희망드림 폐기. 첫 대회 1/23(토) 북극곰 10K, 하프는 4월 말(반기문 예상, 공지 전)
 };
 
 // 가격 · 환불 · 성공 기준.
@@ -61,9 +61,9 @@ export const PROGRAM7 = {
 
 // 환불정책 SOT — /refund · 약관 · 결제 페이지가 같이 본다.
 export const REFUND7 = {
-  fullUntil: "11/30(월) 저녁 7시 30분 전",   // 토스 정책(라이브 서비스 입점 불가)으로 OT를 상품 설명에서 뺌 — 전액 환불 기한은 그대로 유지 (2026-11-12)
+  fullUntil: "12/10(목) 저녁 7시 30분 전",   // 토스 정책(라이브 서비스 입점 불가)으로 OT를 상품 설명에서 뺌 — 전액 환불 기한은 그대로 유지 (2026-11-12)
   proRataDays: 7,          // 시작 후 7일 이내 = 남은 일수 일할 환불
-  summary: "11/30 저녁 7시 30분 전 전액 환불 · 시작 후 7일 이내 남은 일수만큼 환불 · 7일 이후 환불 불가",
+  summary: "12/10 저녁 7시 30분 전 전액 환불 · 시작 후 7일 이내 남은 일수만큼 환불 · 7일 이후 환불 불가",
 };
 
 // 90일 프로그램 이어하기(상품 2) — 28일 체험 끝난 뒤 원하는 사람만 별도 결제. 자동 결제 없음.
@@ -118,7 +118,7 @@ export const DAY_MINUTES7 = Array.from({ length: COHORT7.durationDays }, (_, i) 
 export const WEEKS7 = [
   { label: "Week 1", title: "몸 깨우기", desc: `${PROGRAM7.startMinutes}분에서 시작 · 하루 1분씩` },
   { label: "Week 2", title: "조금씩 더 길게", desc: "12분 → 18분" },
-  { label: "Week 3", title: `${PROGRAM7.peakMinutes}분까지`, desc: `19분 → 12/20에 ${PROGRAM7.peakMinutes}분` },
+  { label: "Week 3", title: `${PROGRAM7.peakMinutes}분까지`, desc: `19분 → 12/30에 ${PROGRAM7.peakMinutes}분` },
   { label: "Week 4", title: "회복 → 5km 테스트", desc: `평일 ${PROGRAM7.deloadMinutes}분으로 쉬고 마지막 날 5km`, highlight: true },
 ];
 
@@ -149,14 +149,14 @@ export const HERO_BAR7 = {
   lead: '90일 하프마라톤 프로그램',
   leadMark: "첫 28일은 1만원으로 시작해",
   tag: "1만원 체험",
-  freeDays: 28,       // 1만원 체험 일수(11/30-12/27)
-  restDays: 62,       // 12/28-2/27 (Day 29-90 · 하프 토요일)
+  freeDays: 28,       // 1만원 체험 일수(12/10-1/6)
+  restDays: 62,       // 1/7-3/9 (Day 29-90)
   totalDays: 90,
   // 눈금은 DAY 번호 대신 날짜 — 신규의 첫날은 프로그램 Day 4라 DAY 1 표기가 헷갈린다.
-  ticks: ["11/30", "12/27", "2/27"],
+  ticks: ["12/10", "1/6", "3/9"],
   freeLabel: '습관 만들기',
   restLabel: '러닝 + 근력 → 하프 + 몸 🏁',
-  restLead: "12/28부터",
+  restLead: "1/7부터",
 };
 
 // 모집 중 버튼 문구 — 전부 통일. 가격은 버튼에 박는다(1만원).

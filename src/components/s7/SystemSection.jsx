@@ -94,8 +94,8 @@ export default function SystemSection() {
           </div>
           <div className="flex justify-between text-card-ink-muted text-[11px] font-bold">
             <span>{COHORT7.startDate.slice(0, 5)} · {PROGRAM7.joinStartMinutes}분</span>
-            <span>12/20 · {PROGRAM7.peakMinutes}분</span>
-            <span>12/21 · 회복</span>
+            <span>12/30 · {PROGRAM7.peakMinutes}분</span>
+            <span>12/31 · 회복</span>
             <span className="text-accent-orange">{COHORT7.finalDate.replace(/\(.*\)/, '')} · {PROGRAM7.finalDistanceKm}K</span>
           </div>
           <p className="text-card-ink text-sm font-bold leading-relaxed mt-4 break-keep">

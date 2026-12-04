@@ -8,15 +8,15 @@ import AnimateOnScroll from '../ui/AnimateOnScroll';
 // 단위는 전부 "일". 가격은 쓰지 않는다.
 // 눈금 = 날짜. 시즌7: Day 28=12/27 · 63=1/31 · 77=2/14 · 하프=Day 90=2/27(토) 희망드림 동계.
 const STEPS = [
-  { day: '12/27', km: 5, label: '28일 체험 끝', now: true },
-  { day: '1/31', km: 10, label: '' },
-  { day: '2/14', km: 14, label: '' },
-  { day: '2/27', km: 21, label: '하프마라톤 완주', goal: true },
+  { day: '1/6', km: 5, label: '28일 체험 끝', now: true },
+  { day: '1/23', km: 10, label: '북극곰 10K' },
+  { day: '2/24', km: 14, label: '' },
+  { day: '3/9', km: 21, label: '하프 거리 완주', goal: true },
 ];
 const MAX_KM = 21;
 const BAR_MAX = 140; // 21km 막대 높이(px)
-const FREE_DAYS = 28;   // 1만원 체험 11/30-12/27
-const REST_DAYS = 62;   // 12/28-2/27 러닝 + 푸시업
+const FREE_DAYS = 28;   // 1만원 체험 12/10-1/6
+const REST_DAYS = 62;   // 1/7-3/9 러닝 + 푸시업
 
 export default function NextStepSection() {
   const freePct = (FREE_DAYS / (FREE_DAYS + REST_DAYS)) * 100;
@@ -28,7 +28,7 @@ export default function NextStepSection() {
           <span className="text-accent-green">몸을 만든다</span>
         </h2>
         <p className="text-text-secondary text-center text-sm font-bold mb-8 break-keep">
-          첫 {FREE_DAYS}일은 러닝 습관부터. 12/28(월)부터 매일 푸시업이 붙어
+          첫 {FREE_DAYS}일은 러닝 습관부터. 1/7(목)부터 매일 푸시업이 붙어
         </p>
       </AnimateOnScroll>
 
@@ -76,7 +76,7 @@ export default function NextStepSection() {
         <div className="bg-white/[0.06] border border-white/15 rounded-[20px] p-4">
           <p className="text-accent-green text-[11px] font-black tracking-widest mb-2">02 · 근력</p>
           <p className="text-text-primary text-[17px] font-black leading-snug break-keep">
-            12/28(월)부터 매일 푸시업
+            1/7(목)부터 매일 푸시업
           </p>
           <p className="text-text-secondary text-[13px] font-semibold leading-relaxed mt-1 break-keep">
             헬스장 안 가도 돼. 하루 5분으로 시작해서 매일 조금씩 늘려.
@@ -98,9 +98,9 @@ export default function NextStepSection() {
             </div>
           </div>
           <div className="relative h-4 mt-1 text-[10px] font-extrabold text-text-muted">
-            <span className="absolute left-0">11/30</span>
-            <span className="absolute -translate-x-1/2" style={{ left: `${freePct}%` }}>12/28</span>
-            <span className="absolute right-0">2/27</span>
+            <span className="absolute left-0">12/10</span>
+            <span className="absolute -translate-x-1/2" style={{ left: `${freePct}%` }}>1/7</span>
+            <span className="absolute right-0">3/9</span>
           </div>
 
           <video
