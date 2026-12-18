@@ -96,10 +96,6 @@ function SubCopy({ v, teamSize }) {
           <p className="text-text-muted text-[10px] font-semibold leading-tight mt-1 break-keep">지난 기수 21일 완주</p>
         </div>
       </div>
-      <p className={body + ' mt-2'}>
-        차이는 의지가 아니야.<br />
-        억지로 혼자 하느냐, 즐기면서 같이 하느냐야.
-      </p>
     </div>
   );
   if (v === 5) return (
@@ -242,9 +238,6 @@ export default function HeroSection({ onCTA }) {
             {COHORT7.trialDays}일 연속 하루도 안 빠지기
           </p>
           <SubCopy v={sub} teamSize={COHORT7.teamSize} />
-          <p className="text-left text-text-muted text-[13px] font-bold break-keep mt-3">
-            하루 10분부터 시작 · {COHORT7.startDate} - {COHORT7.finalDate}
-          </p>
 
           {isClosed && (
             <p className="text-text-secondary text-[13px] font-semibold leading-relaxed mt-4">
