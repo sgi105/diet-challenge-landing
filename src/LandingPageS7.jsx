@@ -14,6 +14,7 @@ import FounderSection from './components/s7/FounderSection';
 import JoinLink from './components/s7/JoinLink';
 import UrgencySection from './components/s7/UrgencySection';
 import FAQSection from './components/s7/FAQSection';
+import WhoSection from './components/s7/WhoSection';
 import FinalCTASection from './components/s7/FinalCTASection';
 import StickyCTA from './components/s7/StickyCTA';
 import TestimonialSection from './components/sections/TestimonialSection';
@@ -95,7 +96,7 @@ export default function LandingPageS7() {
 
         {/* 기록 — (게임 섹션은 뺐다: 팀 대항전·상금은 공감 섹션 "팀 우승" 항목이 담당) */}
         {/* 21일 뒤 결과(지난 기수 기록) */}
-        <PaceResultSection heading={<>21일 만에<br /><span className="text-accent-green">얼마나 성장해?</span></>} />
+        <PaceResultSection heading={<>지난 기수 5km 기록,<br /><span className="text-accent-green">21일 만에 이만큼</span></>} />
 
         {!isClosed && (
           <section className="px-6 pt-2 pb-10 max-w-lg mx-auto text-center">
@@ -104,6 +105,9 @@ export default function LandingPageS7() {
         )}
 
         {/* 오퍼 — 21일 팀 챌린지 19,000원(일회성) */}
+        {/* 대상 선별 — 오는 사람 / 오지 마 짝(No-Phone 점검표 · landing-copy-voice 2·3) */}
+        <WhoSection />
+
         <PricingSection onCTA={() => handleCTA('pricing')} />
 
         {/* 21일 끝나면 — 기록 경신 · 완주 혜택(정식 시즌 자격 1~2줄, 가격 없음) */}

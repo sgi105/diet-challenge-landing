@@ -111,15 +111,11 @@ export const BONUS7 = {
 };
 
 // 21일 흐름 — 주차별 한 줄.
+// 21일 로드맵 = 3단계(No-Phone 점검표 B: 3단계 · 단계마다 '무엇' + '~할 수 있게'). 날짜 이벤트는 단계 설명 안에.
 export const WEEKS7 = [
-  { label: "12/22 밤", title: "6명 팀 배정", desc: "BLUE · WHITE 두 진영으로 나뉘어" },
-  { label: "1주차", title: "러닝 10분", desc: "12/23(수)부터 · 푸시업은 따로" },
-  { label: "12/25", title: "첫 실력 테스트", desc: "푸시업 최대 개수 + 12분 달리기" },
-  { label: "2주차", title: "러닝 15분", desc: "12/30(수)부터 · 매주 5분씩 늘려 가" },
-  { label: "매주", title: "팀 대결", desc: "점수판에서 우리 팀 점수가 실시간으로" },
-  { label: "3주차", title: "러닝 20분", desc: "1/6(수)부터" },
-  { label: "1/10", title: "다시 측정", desc: "16일 만에 내 기록이 얼마나 올랐나" },
-  { label: "1/12", title: "21일 완주", desc: "하루도 안 빠진 사람만 완주", highlight: true },
+  { label: "1주차", title: "러닝 10분 · 습관 켜기", desc: "12/22 밤 팀 배정 → 12/23 시작 → 12/25 첫 실력 테스트. 첫 7일을 넘겨서 작심삼일을 깰 수 있게" },
+  { label: "2주차", title: "러닝 15분 · 팀 대결", desc: "12/30부터 매주 BLUE vs WHITE 점수 대결. 내가 쉬면 팀이 지니까 끝까지 안 빠질 수 있게" },
+  { label: "3주차", title: "러닝 20분 · 기록 경신", desc: "1/6부터. 1/10 다시 측정, 1/12 완주. 처음보다 강해진 걸 숫자로 볼 수 있게", highlight: true },
 ];
 
 export const SCHEDULE7 = [

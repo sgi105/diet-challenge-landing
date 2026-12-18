@@ -51,7 +51,7 @@ export default function SystemSection() {
 
       <AnimateOnScroll className="mt-8">
         <p className="text-text-muted text-xs font-bold tracking-widest mb-3">
-          {COHORT7.trialDays}일 흐름
+          {COHORT7.trialDays}일, 3단계
         </p>
         <div className="space-y-2">
           {WEEKS7.map((w) => (

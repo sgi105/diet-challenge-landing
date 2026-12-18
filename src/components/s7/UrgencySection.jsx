@@ -10,10 +10,10 @@ export default function UrgencySection({ hideCountdown = false } = {}) {
   const status = useSeason7Status();
   const isUpcoming = status === 'upcoming';
   const target = isUpcoming ? COHORT7.officialOpen : COHORT7.officialDeadline;
-  const headline = isUpcoming ? '모집 곧 오픈' : '마감 임박';
+  const headline = isUpcoming ? '모집 곧 오픈' : `${COHORT7.deadlineLabel} 마감`;
   const sub = isUpcoming
     ? `곧 오픈 · 정원 ${COHORT7.totalSpots}명`
-    : `정원 ${COHORT7.totalSpots}명 · ${COHORT7.deadlineLabel} 마감`;
+    : `정원 ${COHORT7.totalSpots}명 · 팀은 ${COHORT7.chatInvite} 한 번에 짜고, ${COHORT7.startDate}에 다 같이 시작해`;
   const pill = isUpcoming ? 'OPENS SOON' : 'DEADLINE';
 
   const count = useApplicantCount(!isUpcoming, COHORT7.cohortCode);
@@ -25,7 +25,7 @@ export default function UrgencySection({ hideCountdown = false } = {}) {
         <h2 className="font-kr text-3xl md:text-5xl font-black text-center mt-4 mb-3 text-text-primary leading-tight">
           {headline}
         </h2>
-        <p className="text-text-secondary text-center text-sm mb-8">
+        <p className="text-text-secondary text-center text-sm mb-8 break-keep">
           {sub}
         </p>
       </AnimateOnScroll>
