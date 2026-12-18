@@ -1,6 +1,6 @@
 import Button from '../ui/Button';
 import { COHORT7, PROGRAM7, CTA_LABEL7 } from '../../data/season7';
-import { HERO_MEDIA } from '../../data/season5v2';
+import { HERO_MEDIA, PROOF } from '../../data/season5v2';
 import { useSeason7Status, COPY7 } from '../../hooks/useSeason7Status';
 import { useApplicantCount } from '../../hooks/useApplicantCount';
 import { spotsInfo } from '../../lib/spots';
@@ -19,12 +19,110 @@ export const BRIDGE_LINES = [
   '몸 만들기, 매번 3일 만에 끝났다면',
   '매일 뛰면 몸은 따라와',
 ];
-const BRIDGE_DEFAULT = 1;
+const BRIDGE_DEFAULT = 2; // 12/19 Rafa 확정: 후보 2
 function bridgeLine() {
   if (typeof window === 'undefined') return BRIDGE_LINES[BRIDGE_DEFAULT];
   const q = new URLSearchParams(window.location.search).get('hb');
   const n = q === null ? BRIDGE_DEFAULT : Number(q);
   return BRIDGE_LINES[n] ?? BRIDGE_LINES[BRIDGE_DEFAULT];
+}
+
+// 서브 멘트 변형(12/19 Rafa 요청): 「억지로·재미없게 말고 함께 즐기면서」 + 확인된 숫자 한 줄.
+// 숫자 출처는 season5v2.js PROOF만 쓴다(5기수 · 처음 참가 90명 · 86명 완주 · 96%, 혼자 25%는 컬럼비아대 인터뷰).
+// 지난 기수 완주율은 「빠진 날 일부 허용」 옛 규칙 기준이라 항상 그 표기를 붙인다. 몸 약속 문장 금지.
+// ?hb2=1~5로 비교, 없으면 0(지금 문장). Rafa 선택 뒤 SUB_DEFAULT만 바꾼다.
+const SUB_DEFAULT = 0;
+function subVariant() {
+  if (typeof window === 'undefined') return SUB_DEFAULT;
+  const q = new URLSearchParams(window.location.search).get('hb2');
+  const n = q === null ? SUB_DEFAULT : Number(q);
+  return n >= 0 && n <= 5 ? n : SUB_DEFAULT;
+}
+const OLD_RULE = '지난 기수 기준 · 빠진 날 일부 허용 규칙';
+
+function SubCopy({ v, teamSize }) {
+  const P = PROOF;
+  const muted = 'text-left text-text-muted text-[11px] font-semibold break-keep mt-1.5';
+  const body = 'text-left text-text-secondary text-[15px] font-semibold leading-relaxed break-keep';
+  if (v === 1) return (
+    <div className="mt-3">
+      <p className={body}>
+        운동은 억지로 하는 게 아니야.<br />
+        재미없게 혼자 버티지 말고, {teamSize}명이 같이 즐기면서 해보자.
+      </p>
+      <p className="text-left text-text-primary text-[14px] font-extrabold break-keep mt-3">
+        처음 온 <span className="text-accent-green">{P.newTotal}명 중 {P.finished}명</span>이 끝까지 했어.
+      </p>
+      <p className={muted}>{OLD_RULE} · {P.cohortCount}개 기수 누적</p>
+    </div>
+  );
+  if (v === 2) return (
+    <div className="mt-3">
+      <div className="flex items-end gap-2">
+        <span className="font-display text-[44px] leading-none text-accent-green tabular-nums">{P.consistencyRate}%</span>
+        <span className="text-left text-text-primary text-[14px] font-extrabold leading-snug pb-1 break-keep">완주<br />처음 온 {P.newTotal}명 중 {P.finished}명</span>
+      </div>
+      <p className={muted}>{OLD_RULE} · {P.cohortCount}개 기수 누적</p>
+      <p className={body + ' mt-3'}>
+        억지로 버텨서 나온 숫자가 아니야.<br />
+        같이 즐기니까 끝까지 간 거야.
+      </p>
+    </div>
+  );
+  if (v === 3) return (
+    <div className="mt-3">
+      <p className="text-left text-text-primary text-[17px] font-black leading-snug break-keep">운동, 왜 매번 억지로 해?</p>
+      <p className={body + ' mt-1.5'}>
+        재미없는 운동은 오래 못 가.<br />
+        이번엔 팀이랑 즐기면서 21일 가보자.
+      </p>
+      <p className="text-left text-text-primary text-[14px] font-extrabold break-keep mt-3">
+        같이 한 사람은 <span className="text-accent-green">{P.consistencyRate}%</span>가 완주했어. (처음 온 {P.newTotal}명)
+      </p>
+      <p className={muted}>{OLD_RULE}</p>
+    </div>
+  );
+  if (v === 4) return (
+    <div className="mt-3">
+      <div className="grid grid-cols-2 gap-2">
+        <div className="rounded-xl bg-white/[0.06] border border-white/15 px-3 py-2.5">
+          <p className="text-text-muted text-[11px] font-bold">혼자 결심하면</p>
+          <p className="font-display text-[30px] leading-none text-white/60 tabular-nums mt-1">{P.soloSuccessRate}%</p>
+          <p className="text-text-muted text-[10px] font-semibold mt-1 break-keep">한 달 뒤까지 지킴</p>
+        </div>
+        <div className="rounded-xl bg-accent-green/10 border border-accent-green/40 px-3 py-2.5">
+          <p className="text-text-secondary text-[11px] font-bold">TARZAN에서 같이</p>
+          <p className="font-display text-[30px] leading-none text-accent-green tabular-nums mt-1">{P.consistencyRate}%</p>
+          <p className="text-text-muted text-[10px] font-semibold mt-1 break-keep">21일 완주</p>
+        </div>
+      </div>
+      <p className={body + ' mt-3'}>
+        차이는 의지가 아니야.<br />
+        억지로 혼자 하느냐, 즐기면서 같이 하느냐야.
+      </p>
+      <p className={muted}>혼자: 새해 결심 기준(컬럼비아대 2020) · 같이: 처음 온 {P.newTotal}명, {OLD_RULE}</p>
+    </div>
+  );
+  if (v === 5) return (
+    <div className="mt-3">
+      <p className={body}>
+        이번엔 억지로 말고, 즐기면서 해보자.<br />
+        {teamSize}명이 서로 챙기면 매일 하는 게 가벼워져.
+      </p>
+      <div className="flex flex-wrap gap-1.5 mt-3">
+        {[`${P.cohortCount}개 기수`, `누적 ${P.newTotal}명`, `완주 ${P.consistencyRate}%`].map((t) => (
+          <span key={t} className="rounded-full bg-white/10 border border-white/20 text-text-primary text-[12px] font-extrabold px-3 py-1">{t}</span>
+        ))}
+      </div>
+      <p className={muted}>{OLD_RULE} · 처음 참가한 사람 기준</p>
+    </div>
+  );
+  return (
+    <p className={body + ' mt-3'}>
+      억지로 버티는 운동은 끝났어.<br />
+      {teamSize}명이 한 팀으로 놀다 보면, 어느새 몸이 좋아지고 살이 빠져 있어.
+    </p>
+  );
 }
 
 const USP = {
@@ -78,6 +176,7 @@ function MediaSlot({ src, poster, label, accent, caption }) {
 
 export default function HeroSection({ onCTA }) {
   const bridge = bridgeLine();
+  const sub = subVariant();
   useSectionViews();
   const status = useSeason7Status();
   const copy = COPY7[status];
@@ -143,10 +242,7 @@ export default function HeroSection({ onCTA }) {
             <span className="text-accent-green">{COHORT7.teamSize}명이 한 팀,</span><br />
             {COHORT7.trialDays}일 연속 하루도 안 빠지기
           </p>
-          <p className="text-left text-text-secondary text-[15px] font-semibold leading-relaxed break-keep mt-3">
-            억지로 버티는 운동은 끝났어.<br />
-            {COHORT7.teamSize}명이 한 팀으로 놀다 보면, 어느새 몸이 좋아지고 살이 빠져 있어.
-          </p>
+          <SubCopy v={sub} teamSize={COHORT7.teamSize} />
           <p className="text-left text-text-muted text-[13px] font-bold break-keep mt-3">
             하루 10분부터 시작 · {COHORT7.startDate} - {COHORT7.finalDate}
           </p>
