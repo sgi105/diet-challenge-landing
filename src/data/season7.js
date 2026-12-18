@@ -12,58 +12,56 @@
 // 요일 확정(2026년 달력 검증): 11/30 = 월, 12/20 = 일, 12/27 = 일, 12/28 = 월, 2027-02-27 = 토.
 // TODO(가인 확인): 모집 오픈일·마감일 · OT 시간 · 단톡방 초대 시각 — 지금 값은 시즌6 패턴을 따른 임시값.
 
+// ── 2026-12-18 개정: 시즌7 = 21일 팀 챌린지(12/23 수 ~ 1/12 화) · 참가비 19,000원(일회성) ──
+//   6명이 한 팀 · BLUE vs WHITE 두 진영 · 매주 팀 대결 · 21일 연속 매일 인증(하루라도 빠지면 챌린지 종료).
+//   하루 최소 인증 = 러닝 1km + 푸시업 10개(사용자 12/18 "1km 푸시업 10개" — 둘 다 하는 것으로 해석).
+//   하프·90일·28일·1만원 프레임은 걷어냈다. 정식 시즌 가격(490,000원)은 랜딩에 쓰지 않는다.
+//   보증금·환급·페이백 표현 금지(PG 정책).
+
 // 모집 스위치 — false 면 날짜와 상관없이 "오픈 알림 신청" 모드(upcoming). 모집을 열 때 true 로.
-export const RECRUIT_OPEN = false;
+export const RECRUIT_OPEN = true;
 
 export const COHORT7 = {
   cohortCode: "261130_team_run_season7",
 
-  officialOpen: "2026-12-05T00:00:00+09:00",      // 임시(12/4 개정) — RECRUIT_OPEN 이 false 면 쓰이지 않는다
-  officialDeadline: "2026-12-13T20:00:00+09:00",  // 12/13(일) 20시 마감 (12/8 개정)
-  openLabel: "곧",
-  deadlineLabel: "12/13(일) 20시",
-  chatInvite: "12/14(월) 오전",
-  startDate: "12/14(월)",
-  otDate: "12/14(월)",
-  otTime: "저녁 7시 30분",
-  finalDate: "1/10(일)",
+  officialOpen: "2026-12-18T18:00:00+09:00",      // 12/18 개정 — 배포 승인 시각에 맞춰 조정
+  officialDeadline: "2026-12-22T20:00:00+09:00",  // 12/22(화) 20시 마감 (12/18 개정)
+  openLabel: "12/18(금)",
+  deadlineLabel: "12/22(화) 20시",
+  chatInvite: "12/22(화) 밤",
+  startDate: "12/23(수)",
+  otDate: "12/23(수)",
+  otTime: "",
+  finalDate: "1/12(화)",
+  testDate1: "12/25(금)",   // 1차 실력 테스트: 푸시업 최대 개수 + 12분 달리기
+  testDate2: "1/10(일)",    // 2차 실력 테스트: 같은 종목 다시 재서 기록 경신 확인
 
   backdoorKey: "refill1210",
 
-  totalSpots: 50,
-  teamSize: 5,
-  teamCount: 10,
-  durationDays: 28,
-  trialDays: 28,      // 체험 = Day 1-28 전체(신규 합류 오프셋 없음)
+  totalSpots: 30,
+  teamSize: 6,
+  teamCount: 5,
+  durationDays: 21,
+  trialDays: 21,
   joinDay: 1,
-  strengthStart: "1/11(월)",
-  halfDate: "4월 말",   // 12/4 개정: 2/27 희망드림 폐기. 첫 대회 1/23(토) 북극곰 10K, 하프는 4월 말(반기문 예상, 공지 전)
 };
 
 // 가격 · 환불 · 성공 기준.
 export const PROGRAM7 = {
-  fee: 10000,
-  feeLabel: "1만원",
-  feeGoodName: "90일 하프 프로그램 첫 28일 체험 (시즌7)",   // 결제창 상품명
-  successDays: 25,      // 28일 중 25일 인증 + 파이널 5K = 미션 성공(보상과 무관)
-  passCount: 3,
-  joinDays: 28,
-  joinSuccessDays: 25,
-  startMinutes: 5,
-  joinStartMinutes: 5,
-  successMinutes: 10,
-  peakMinutes: 25,
-  peakDay: 21,
-  deloadFromDay: 22,
-  deloadMinutes: 10,
-  finalDistanceKm: 5,
+  fee: 19000,
+  feeLabel: "19,000원",
+  feeGoodName: "21일 팀 챌린지 (시즌7)",   // 결제창 상품명
+  minRunKm: 1,          // 하루 최소 인증: 러닝 1km
+  minPushups: 10,       //               + 푸시업 10개
+  successDays: 21,      // 21일 연속 = 완주
+  passCount: 0,
 };
 
 // 환불정책 SOT — /refund · 약관 · 결제 페이지가 같이 본다.
 export const REFUND7 = {
-  fullUntil: "12/14(월) 저녁 7시 30분 전",   // 토스 정책(라이브 서비스 입점 불가)으로 OT를 상품 설명에서 뺌 — 전액 환불 기한은 그대로 유지 (2026-11-12)
+  fullUntil: "12/23(수) 시작 전",
   proRataDays: 7,          // 시작 후 7일 이내 = 남은 일수 일할 환불
-  summary: "12/14 저녁 7시 30분 전 전액 환불 · 시작 후 7일 이내 남은 일수만큼 환불 · 7일 이후 환불 불가",
+  summary: "12/23 시작 전 전액 환불 · 시작 후 7일 이내 남은 일수만큼 환불 · 7일 이후 환불 불가",
 };
 
 // 90일 프로그램 이어하기(상품 2) — 28일 체험 끝난 뒤 원하는 사람만 별도 결제. 자동 결제 없음.
@@ -109,58 +107,25 @@ export const BONUS7 = {
   guideUrl: "",
 };
 
-export const DAY_MINUTES7 = Array.from({ length: COHORT7.durationDays }, (_, i) => {
-  const day = i + 1;
-  if (day >= PROGRAM7.deloadFromDay && day < COHORT7.durationDays) return PROGRAM7.deloadMinutes;
-  return Math.min(PROGRAM7.startMinutes + i, PROGRAM7.peakMinutes);
-});
-
+// 21일 흐름 — 주차별 한 줄.
 export const WEEKS7 = [
-  { label: "Week 1", title: "몸 깨우기", desc: `${PROGRAM7.startMinutes}분에서 시작 · 하루 1분씩` },
-  { label: "Week 2", title: "조금씩 더 길게", desc: "12분 → 18분" },
-  { label: "Week 3", title: `${PROGRAM7.peakMinutes}분까지`, desc: `19분 → 1/3에 ${PROGRAM7.peakMinutes}분` },
-  { label: "Week 4", title: "회복 → 5km 테스트", desc: `평일 ${PROGRAM7.deloadMinutes}분으로 쉬고 마지막 날 5km`, highlight: true },
+  { label: "12/22 밤", title: "6명 팀 배정", desc: "BLUE · WHITE 두 진영으로 나뉘어" },
+  { label: "12/25", title: "첫 실력 테스트", desc: "푸시업 최대 개수 + 12분 달리기" },
+  { label: "매주", title: "팀 대결", desc: "점수판에서 우리 팀 점수가 실시간으로" },
+  { label: "1/10", title: "다시 측정", desc: "16일 만에 내 기록이 얼마나 올랐나" },
+  { label: "1/12", title: "21일 완주", desc: "하루도 안 빠진 사람만 완주", highlight: true },
 ];
 
 export const SCHEDULE7 = [
   { label: "모집 마감", value: COHORT7.deadlineLabel, highlight: true },
   { label: "참가 확정", value: "참가비 결제하면 바로", highlight: false },
-  { label: "단톡방 초대", value: COHORT7.chatInvite, highlight: false },
-  { label: "첫 러닝", value: COHORT7.startDate, highlight: false },
-  { label: "28일 체험 끝 · 5km 테스트", value: COHORT7.finalDate, highlight: false },
+  { label: "팀 배정 · 단톡방", value: COHORT7.chatInvite, highlight: false },
+  { label: "1일차", value: COHORT7.startDate, highlight: false },
+  { label: "21일 완주", value: COHORT7.finalDate, highlight: false },
 ];
 
-// ── v2 랜딩(하프마라톤 목적지 프레임) 시즌6 값 ──
-// 증거·영상·후기 정렬·다음 단계(90일)는 시즌5 v2 상수 그대로 쓴다(season5v2.js).
-
-// 상품 = 90일 하프마라톤 프로그램, 그중 첫 28일 = 1만원 체험. 90일 이어가기 가격은 랜딩에 쓰지 않는다.
-
-// 여정 3단계 — 첫 단계 = 28일 1만원 체험.
-export const JOURNEY7 = [
-  { label: "28일", title: "1만원 체험 · 습관", now: true },
-  { label: '90일', title: '하프마라톤 훈련', now: false },
-  { label: '21.0975km', title: '완주', now: false, goal: true },
-];
-
-// 히어로 90일 막대 — 시안 SOT: design-references/s6-90day-4week-trial-5.html ① (가인 2026-10-22).
-// 계단 두 칸([28일] → [90일])은 "28일 하고 90일 더"로 읽혀서, 90일 막대 하나 안에 앞 28일만 칠한다.
-// 단위는 전부 "일"로 통일(4주 X — 가인 "일수가 통일돼야 알아듣기 쉽다").
-export const HERO_BAR7 = {
-  lead: '90일 하프마라톤 프로그램',
-  leadMark: "첫 28일은 1만원으로 시작해",
-  tag: "1만원 체험",
-  freeDays: 28,       // 1만원 체험 일수(12/14-1/10)
-  restDays: 62,       // 1/11-3/13 (Day 29-90)
-  totalDays: 90,
-  // 눈금은 DAY 번호 대신 날짜 — 신규의 첫날은 프로그램 Day 4라 DAY 1 표기가 헷갈린다.
-  ticks: ["12/14", "1/10", "3/13"],
-  freeLabel: '습관 만들기',
-  restLabel: '러닝 + 근력 → 하프 + 몸 🏁',
-  restLead: "1/11부터",
-};
-
-// 모집 중 버튼 문구 — 전부 통일. 가격은 버튼에 박는다(1만원).
-export const CTA_LABEL7 = "1만원으로 시작하기";
+// 모집 중 버튼 문구 — 전부 통일. 가격은 버튼에 박는다.
+export const CTA_LABEL7 = "19,000원으로 시작하기";
 // 모집 오픈 전(알림 모드) 버튼
 export const NOTIFY_LABEL7 = "시즌7 오픈 알림 받기";
 export const JOIN_LINK_LABEL7 = "알림 말고 지금 바로 참가 확정하기";

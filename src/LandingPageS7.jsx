@@ -17,7 +17,6 @@ import FAQSection from './components/s7/FAQSection';
 import FinalCTASection from './components/s7/FinalCTASection';
 import StickyCTA from './components/s7/StickyCTA';
 import TestimonialSection from './components/sections/TestimonialSection';
-import LevelsSection from './components/s5v2/LevelsSection';
 import Footer from './components/layout/Footer';
 import Button from './components/ui/Button';
 import { useSeason7Status, COPY7, applyPathForStatus7 } from './hooks/useSeason7Status';
@@ -26,7 +25,8 @@ import { spotsInfo } from './lib/spots';
 import { COHORT7, CTA_LABEL7, TESTIMONIAL_IDS7, TESTIMONIAL_EXCERPTS7 } from './data/season7';
 
 // 261130_team_run_season7 랜딩 — LandingPageS6 fork (시즌6 파일은 그대로 두고 /s6 에 아카이브).
-// 바뀐 것: 90일 하프 프로그램의 첫 28일 = 1만원 체험(참가비 · 환급 없음) · 11/30(월) 시작.
+// 2026-12-18 개정: 21일 팀 챌린지(12/23 수 ~ 1/12 화) · 참가비 19,000원(일회성) · 6명 한 팀.
+//   하프·90일·28일·1만원 프레임은 걷어냈다. 레벨 맞춤 프로그램 섹션(LevelsSection)도 뺐다(지금 상품에 없음).
 //   모집 오픈 전(upcoming)엔 메인 버튼 = 오픈 알림 신청(/notify), 결제는 공개 링크(/s7/join)로 미리 받는다.
 //   보증금·환급·몰수 표현은 쓰지 않는다(PG 정책). 얼리버드 보너스 없음.
 // 흐름은 v2와 같다: 목적지 → 공감·증거 → 후기 → 같이 하면 → 28일 프로그램 → 기록 → 오퍼 → 다음 단계 → 신뢰 → 마감
@@ -37,7 +37,7 @@ export default function LandingPageS7() {
   const isUpcoming = status === 'upcoming';
   const acceptingApps = status === 'official';
   const copy = COPY7[status];
-  // 모집 중엔 모든 버튼을 "28일 챌린지 참가하기"로 통일. 오픈 전/마감은 공용 문구.
+  // 모집 중엔 모든 버튼을 "19,000원으로 시작하기"로 통일. 오픈 전/마감은 공용 문구.
   const ctaLabel = acceptingApps ? CTA_LABEL7 : null;
   const count = useApplicantCount(acceptingApps, COHORT7.cohortCode);
 
@@ -90,12 +90,11 @@ export default function LandingPageS7() {
         {/* 같이 하면 결국 하게 돼 — 팀 배정 · 응원 · 책임감 · 팀 우승 (앱 화면) */}
         <TogetherSection />
 
-        {/* 28일 체험 프로그램 — 쉬운 시작 · 주차 흐름 · 매일 러닝 시간 */}
+        {/* 21일 팀 챌린지 — 규칙 4개 · 21일 흐름 */}
         <SystemSection />
 
         {/* 기록 — (게임 섹션은 뺐다: 팀 대항전·상금은 공감 섹션 "팀 우승" 항목이 담당) */}
-        {/* 레벨 맞춤 → 21일 뒤 결과 (가인 2026-09-19) */}
-        <LevelsSection />
+        {/* 21일 뒤 결과(지난 기수 기록) */}
         <PaceResultSection heading={<>21일 만에<br /><span className="text-accent-green">얼마나 성장해?</span></>} />
 
         {!isClosed && (
@@ -104,10 +103,10 @@ export default function LandingPageS7() {
           </section>
         )}
 
-        {/* 오퍼 — 90일의 첫 28일 1만원 체험(참가비 · 환급 없음) */}
+        {/* 오퍼 — 21일 팀 챌린지 19,000원(일회성) */}
         <PricingSection onCTA={() => handleCTA('pricing')} />
 
-        {/* 다음 단계 — 28일 체험이 어디로 이어지는지 (가격 없음) */}
+        {/* 21일 끝나면 — 기록 경신 · 완주 혜택(정식 시즌 자격 1~2줄, 가격 없음) */}
         <NextStepSection />
 
 

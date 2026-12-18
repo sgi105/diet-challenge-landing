@@ -48,7 +48,7 @@ function CompareChart() {
 
       <figcaption className="text-text-muted text-[10px] font-medium leading-relaxed mt-3.5 pt-2.5 border-t border-white/10 break-keep">
         혼자 하면: {PROOF.soloBasis} · {PROOF.soloSource}<br />
-        TARZAN: 21일 챌린지 완주율 · 러닝 챌린지 {PROOF.cohortCount}개 기수 누적 · 처음 참가한 사람 기준
+        TARZAN: 지난 21일 챌린지 완주율(빠진 날 일부 허용 규칙) · 러닝 챌린지 {PROOF.cohortCount}개 기수 누적 · 처음 참가한 사람 기준
       </figcaption>
     </figure>
   );

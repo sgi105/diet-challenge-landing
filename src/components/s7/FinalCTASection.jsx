@@ -27,16 +27,16 @@ export default function FinalCTASection({ onCTA }) {
       <AnimateOnScroll>
         <h2 className="v2-keep break-keep">
           <span className="block font-kr text-[19px] font-black text-text-secondary leading-snug">
-            생애 첫 <span className="text-accent-green">하프마라톤</span> 완주하고
+            혼자 하면 3일,
+          </span>
+          <span className="block font-sans font-normal text-[31px] text-text-primary leading-[1.2] mt-2">
+            팀으로 하면
           </span>
           <span
-            className="block font-sans font-normal text-[44px] text-accent-green leading-[1.1] mt-2"
+            className="block font-sans font-normal text-[52px] text-accent-green leading-[1.05] mt-1"
             style={{ textShadow: '0 0 32px rgba(200,255,77,0.45)' }}
           >
-            인생 최고의 몸
-          </span>
-          <span className="block font-sans font-normal text-[31px] text-text-primary leading-[1.2] mt-1">
-            90일 안에 만들자
+            {COHORT7.trialDays}일 연속
           </span>
         </h2>
       </AnimateOnScroll>
@@ -45,7 +45,7 @@ export default function FinalCTASection({ onCTA }) {
           막대 높이 = 공감 섹션 그래프와 같은 값(혼자 25% · 함께 96%). 막대 밑 이름표가 곧 결말. */}
       <AnimateOnScroll className="mt-8 mb-10">
         <div className="bg-white/[0.06] border border-white/15 rounded-[20px] px-4 pt-5 pb-4">
-          <p className="text-text-primary text-[15px] font-black mb-4">한 달 뒤 너는 어느 쪽이야?</p>
+          <p className="text-text-primary text-[15px] font-black mb-4">3주 뒤 너는 어느 쪽이야?</p>
           <div className="flex items-end justify-center gap-5">
             <div className="w-28 flex flex-col items-center">
               <span className="font-display text-[24px] leading-none text-white/60 tabular-nums mb-2">{PROOF.soloSuccessRate}%</span>
@@ -64,7 +64,7 @@ export default function FinalCTASection({ onCTA }) {
             </div>
             <div className="w-28">
               <p className="text-text-muted text-[11px] font-extrabold whitespace-nowrap">TARZAN에서 함께</p>
-              <p className="text-accent-green text-[13px] font-black leading-snug mt-1 break-keep">하프마라톤<br />까지</p>
+              <p className="text-accent-green text-[13px] font-black leading-snug mt-1 break-keep">지난 기수<br />21일 완주</p>
             </div>
           </div>
         </div>

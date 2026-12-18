@@ -48,8 +48,8 @@ function KakaoBubble({ name, text, lead }) {
 function KakaoMock() {
   return (
     <div className={`${CARD} p-3`}>
-      <p className="text-xs font-extrabold text-center text-slate-300 pb-2">3팀 🔥 28일 러닝 · 5</p>
-      <KakaoBubble name="하늘" lead text="3팀 안녕! 28일 끝까지 같이 가자 🔥" />
+      <p className="text-xs font-extrabold text-center text-slate-300 pb-2">3팀 🔥 21일 챌린지 · 6</p>
+      <KakaoBubble name="하늘" lead text="3팀 안녕! 21일 끝까지 같이 가자 🔥" />
       <KakaoBubble name="지은" text="잘 부탁해 🙌 매일 인증 간다" />
       <div className="flex justify-end mt-2">
         <p className="bg-accent-green text-bg-primary font-semibold rounded-[12px_4px_12px_12px] px-2.5 py-1.5 text-xs">나도! 한 명도 안 빠지고 끝까지 가자</p>
@@ -113,7 +113,8 @@ const DUTY = [
   { name: '하늘', cells: 'ddddddd', score: '7.0' },
   { name: '지은', cells: 'ddddddd', score: '7.0' },
   { name: '서연', cells: 'ddddddd', score: '7.0' },
-  { name: '민수', cells: 'ddfdddd', score: '6.0' },
+  { name: '민수', cells: 'ddddddd', score: '7.0' },
+  { name: '도윤', cells: 'ddddddd', score: '7.0' },
   { name: '나', cells: 'ddddddw', score: '6.0', me: true },
 ];
 const CELL = { d: 'bg-green-500', f: 'bg-red-500', w: 'border-[1.5px] border-dashed border-orange-400' };
@@ -122,8 +123,8 @@ function DutyMock() {
   return (
     <div className={`${CARD} px-3 py-3 text-slate-200`}>
       <div className="flex justify-between items-baseline">
-        <p className="text-sm font-bold">3팀 <span className="text-[11px] text-slate-500 font-medium">5명 · 이번 주</span></p>
-        <p><span className="text-lg font-extrabold text-orange-400">33.0</span> <span className="text-[10px] text-slate-500 font-semibold">팀 점수</span></p>
+        <p className="text-sm font-bold">3팀 <span className="text-[11px] text-slate-500 font-medium">6명 · 이번 주</span></p>
+        <p><span className="text-lg font-extrabold text-orange-400">41.0</span> <span className="text-[10px] text-slate-500 font-semibold">팀 점수</span></p>
       </div>
       <div className="mt-2">
         {DUTY.map((m, i) => (
@@ -139,7 +140,7 @@ function DutyMock() {
         ))}
       </div>
       <p className="mt-2 bg-orange-400/[0.12] border border-orange-400/35 rounded-[10px] px-2.5 py-1.5 text-[11.5px] font-extrabold text-orange-300">
-        ⏳ 팀원 4명 오늘 인증 끝 · 너만 남았어
+        ⏳ 팀원 5명 오늘 인증 끝 · 너만 남았어
       </p>
     </div>
   );
@@ -156,13 +157,13 @@ const FINAL_RANK = [
 function WinMock() {
   return (
     <div className={`${CARD} p-3`}>
-      <p className="text-xs font-extrabold text-center text-slate-300 pb-2">3팀 🔥 28일 러닝 · 5</p>
+      <p className="text-xs font-extrabold text-center text-slate-300 pb-2">3팀 🔥 21일 챌린지 · 6</p>
       <div className="flex gap-1.5 items-start mt-1">
         <Avatar name="하늘" />
         <div>
           <p className="text-[10.5px] text-slate-500 mb-0.5">하늘 (팀장)</p>
           <div className="bg-slate-950 border border-white/10 rounded-xl px-3 py-2.5 w-[210px] text-slate-200">
-            <p className="text-[10px] font-extrabold text-slate-500 tracking-[0.12em]">최종 순위 · 28일</p>
+            <p className="text-[10px] font-extrabold text-slate-500 tracking-[0.12em]">최종 순위 · 21일</p>
             {FINAL_RANK.map((r) => (
               <div key={r.team} className={`flex justify-between items-center mt-1.5 text-[13px] ${r.win ? 'font-black text-accent-green' : 'font-semibold text-slate-400'}`}>
                 <span>{r.medal} {r.team}</span>
@@ -173,7 +174,7 @@ function WinMock() {
         </div>
       </div>
       <KakaoBubble name="지은" text="미쳤다 ㅋㅋㅋㅋ 우리가 1등이야??" />
-      <KakaoBubble name="민수" text="28일 한 명도 안 빠진 보람 있다 🥹" />
+      <KakaoBubble name="민수" text="21일 한 명도 안 빠진 보람 있다 🥹" />
       <div className="flex justify-end mt-2">
         <p className="bg-accent-green text-bg-primary font-semibold rounded-[12px_4px_12px_12px] px-2.5 py-1.5 text-xs">다음 시즌도 이 팀 그대로 가자 🔥</p>
       </div>
@@ -182,7 +183,7 @@ function WinMock() {
 }
 
 const ITEMS = [
-  { title: '팀에 배정되고', sub: '5명이 한 팀. 끝까지 함께 도전하는 팀원들', mock: <KakaoMock /> },
+  { title: '팀에 배정되고', sub: '6명이 한 팀. 끝까지 함께 도전하는 팀원들', mock: <KakaoMock /> },
   { title: '응원 받고', sub: '인증 올리면 팀원들이 바로 달려와', mock: <FeedMock /> },
   { title: '책임감이 생겨', sub: '누가 뛰었는지 매일 다 보여. 빠지면 티 나', mock: <DutyMock /> },
   // 시즌6은 팀 상금 없음(가인 2026-10-22) — 순위 경쟁 자체만 보여준다.

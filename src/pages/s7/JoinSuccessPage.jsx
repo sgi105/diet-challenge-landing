@@ -100,15 +100,15 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
             <p className="text-text-secondary leading-relaxed mb-6 break-keep">
               {isCont
                 ? <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {CONTINUE7.startDate}부터 {CONTINUE7.endDate} 하프마라톤까지 같이 가자.</>
-                : <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {COHORT7.startDate}부터 28일 같이 뛰자.</>}
+                : <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {COHORT7.startDate}부터 {COHORT7.trialDays}일 같이 가자.</>}
             </p>
             <div className="bg-bg-card rounded-2xl p-5 text-left space-y-2 text-sm">
               {isCont ? (
                 <p className="text-card-ink"><b>시작</b> · {CONTINUE7.startDate} · 자세한 안내는 단톡방·문자로 보내줄게</p>
               ) : (
                 <>
-                  <p className="text-card-ink"><b>단톡방 초대</b> · {COHORT7.chatInvite} 문자로 보내줄게</p>
-                  <p className="text-card-ink"><b>첫 러닝</b> · {COHORT7.startDate} 딱 {PROGRAM7.startMinutes}분</p>
+                  <p className="text-card-ink"><b>팀 배정 · 단톡방 초대</b> · {COHORT7.chatInvite} 문자로 보내줄게</p>
+                  <p className="text-card-ink"><b>1일차</b> · {COHORT7.startDate} 러닝 {PROGRAM7.minRunKm}km + 푸시업 {PROGRAM7.minPushups}개부터</p>
                 </>
               )}
               <p className="text-card-ink-muted text-xs pt-2">주문번호 {state.data.orderId}</p>

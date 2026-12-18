@@ -12,7 +12,7 @@ import { PROGRAM7, COHORT7, CONTINUE7 } from '../src/data/season7.js';
 
 // 판매 상품 — 금액·주문 코호트는 서버가 정한다(클라이언트 값 무시).
 const PRODUCTS = {
-  s7_fee: { amount: PROGRAM7.fee, cohort: COHORT7.cohortCode, capacity: COHORT7.totalSpots, label: '시즌7 28일 체험' },
+  s7_fee: { amount: PROGRAM7.fee, cohort: COHORT7.cohortCode, capacity: COHORT7.totalSpots, label: '시즌7 21일 팀 챌린지' },
   s7_continue: { amount: CONTINUE7.fee, cohort: CONTINUE7.orderCohort, capacity: null, label: '시즌7 90일 이어하기' },
 };
 

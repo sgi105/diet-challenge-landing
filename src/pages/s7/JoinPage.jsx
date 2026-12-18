@@ -11,10 +11,10 @@ import { countApplicantsPublic } from '../../lib/applyApi';
 // 카드사 심사 요건: 상품명·가격·제공 기간·환불정책(결제 버튼 바로 위)·약관 동의·비회원 결제·사업자 정보(푸터).
 // 결제 승인은 서버(api/toss-confirm)에서 한다 — 금액은 서버가 다시 대조한다.
 const INCLUDES = [
-  '레벨 테스트 후 수준별 28일 러닝 프로그램',
-  `${COHORT7.teamSize}인 1팀 배정 · 앱 러닝 인증 · 팀 피드`,
+  `${COHORT7.teamSize}명 한 팀 배정 · BLUE / WHITE 두 진영 · 매주 팀 대결`,
+  `매일 인증(최소 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개) · 앱 점수판 · 팀 피드`,
+  `실력 테스트 2번 · ${COHORT7.testDate1} · ${COHORT7.testDate2}`,
   '단톡방 · 코치 Q&A · 공지',
-  `파이널 ${PROGRAM7.finalDistanceKm}km 테스트 · ${COHORT7.finalDate}`,
 ];
 
 function normalizePhone(v) {
@@ -37,7 +37,7 @@ export default function JoinPage() {
   }, []);
 
   useEffect(() => {
-    document.title = `시즌7 28일 러닝 챌린지 참가 · ${PROGRAM7.feeLabel}`;
+    document.title = `시즌7 ${COHORT7.trialDays}일 팀 챌린지 참가 · ${PROGRAM7.feeLabel}`;
     track('s7_join_view');
     let alive = true;
     (async () => {
@@ -108,7 +108,7 @@ export default function JoinPage() {
         )}
         <p className="text-accent-green text-[11px] font-black tracking-widest">TARZAN 시즌7</p>
         <h1 className="font-kr text-[28px] font-black text-text-primary leading-tight mt-2 break-keep">
-          90일 하프마라톤 프로그램<br />첫 {COHORT7.trialDays}일 체험
+          {COHORT7.trialDays}일 팀 챌린지<br />{COHORT7.teamSize}명이 한 팀, {COHORT7.trialDays}일 연속
         </h1>
         <p className="text-text-secondary text-sm font-bold mt-2">결제하면 바로 시즌7 참가 확정 · 선발 없음</p>
 
@@ -126,7 +126,7 @@ export default function JoinPage() {
           <ul className="mt-4 space-y-1.5 text-sm text-card-ink">
             {INCLUDES.map((t) => <li key={t}>✓ {t}</li>)}
           </ul>
-          <p className="text-card-ink-muted text-xs mt-3">자동 결제 없음 · 28일 뒤 90일 프로그램은 원하는 사람만 따로 신청</p>
+          <p className="text-card-ink-muted text-xs mt-3">일회성 결제 · 자동 결제 없음 · 완주한 사람에게만 정식 시즌 합류 자격(원하는 사람만 따로 신청)</p>
         </section>
 
         {/* 일정 */}

@@ -3,14 +3,14 @@ import Button from '../ui/Button';
 import { useSeason7Status, COPY7 } from '../../hooks/useSeason7Status';
 import { COHORT7, PROGRAM7, REFUND7, CTA_LABEL7 } from '../../data/season7';
 
-// 시즌7 오퍼 — 90일 하프 프로그램의 첫 28일 = 1만원 체험 (가인 2026-10-27).
-// 참가비 1만원 · 환급 없음. 보증금·환급·몰수 표현은 쓰지 않는다(PG 정책).
+// 시즌7 오퍼 (2026-12-18 개정) — 21일 팀 챌린지 · 참가비 19,000원(일회성).
+// 보증금·환급·페이백 표현은 쓰지 않는다(PG 정책). 정식 시즌 가격은 쓰지 않는다.
 // 무엇을 받는지(포함 내역) + 환불 기준 한 줄을 여기서 밝힌다 — 결제 페이지(/s7/join)와 같은 내용.
 const INCLUDES = [
-  { icon: '👟', title: '레벨 맞춤 28일 러닝 프로그램', desc: '지원할 때 레벨 테스트 · 출발점에 맞게' },
-  { icon: '👥', title: `${COHORT7.teamSize}인 1팀 배정`, desc: '앱 인증 피드 · 팀 점수 · 응원' },
-  { icon: '💬', title: '단톡방 + 코치 Q&A', desc: '질문하면 코치가 답해줘 · 공지 · 페이스 공유' },
-  { icon: '🏁', title: `파이널 ${PROGRAM7.finalDistanceKm}km 테스트`, desc: `${COHORT7.finalDate} · 각자 동네에서` },
+  { icon: '👥', title: `${COHORT7.teamSize}명 한 팀 배정`, desc: `BLUE · WHITE 두 진영 · ${COHORT7.chatInvite} 공지` },
+  { icon: '📊', title: '매주 팀 대결 · 실시간 점수판', desc: '앱에 인증하면 팀 점수가 바로 올라가' },
+  { icon: '💪', title: '실력 테스트 2번', desc: `${COHORT7.testDate1} · ${COHORT7.testDate2} 푸시업 + 12분 달리기` },
+  { icon: '💬', title: '단톡방 + 코치 Q&A', desc: '질문하면 코치가 답해줘 · 공지 · 기록 공유' },
 ];
 
 export default function PricingSection({ onCTA }) {
@@ -21,11 +21,11 @@ export default function PricingSection({ onCTA }) {
     <section className="px-6 py-14 max-w-lg mx-auto text-center">
       <AnimateOnScroll>
         <h2 className="font-sans font-normal text-[34px] leading-[1.2] text-text-primary break-keep">
-          90일 중 첫 {COHORT7.trialDays}일<br />
-          <span className="text-accent-green">{PROGRAM7.feeLabel}으로 체험해</span>
+          {COHORT7.trialDays}일 팀 챌린지<br />
+          <span className="text-accent-green">{PROGRAM7.feeLabel}으로 시작해</span>
         </h2>
         <p className="text-text-secondary text-[15px] font-bold mt-2.5 break-keep">
-          커피 두 잔 값으로 28일 동안 매일 뛰는 사람이 돼
+          한 번 내면 끝. 21일 동안 매일 운동하는 사람이 돼
         </p>
       </AnimateOnScroll>
 
@@ -58,7 +58,7 @@ export default function PricingSection({ onCTA }) {
           <span className="block text-[11px] font-bold opacity-80 mt-1 tracking-wide">{copy.ctaSub}</span>
         </Button>
         <p className="text-text-muted text-xs font-semibold mt-4 break-keep">
-          자동 결제 없음 · {REFUND7.summary}
+          일회성 결제 · 자동 결제 없음 · {REFUND7.summary}
         </p>
       </AnimateOnScroll>
     </section>

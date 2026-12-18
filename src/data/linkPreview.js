@@ -7,27 +7,24 @@
 // 기수가 바뀌면 season 데이터만 바꾸면 따라온다. 데이터에 없는 값(firstMinutes)만 여기서 직접 고친다.
 //
 // 디자인 SOT: design-references/og6/og6.html ② (가인 2026-10-25)
-import { COHORT7 as COHORT, HERO_BAR7 as HERO_BAR, PROGRAM7 } from './season7.js';
+import { COHORT7 as COHORT, PROGRAM7 } from './season7.js';
 
-// 첫날 러닝 시간(분). 261130_team_run_season7 = Day 1 합류 → 5분.
-const FIRST_MINUTES = PROGRAM7.startMinutes;
-
-const trial = HERO_BAR.freeDays;
-const total = HERO_BAR.totalDays;
+// 2026-12-18 개정: 시즌7 = 21일 팀 챌린지 · 19,000원 · 6명 한 팀.
+const days = COHORT.trialDays;
 const fee = PROGRAM7.feeLabel;
 
 export const LINK_PREVIEW = {
-  title: `${total}일 하프마라톤 프로그램 · 첫 ${trial}일 ${fee} 체험`,
-  description: `첫 ${trial}일 ${fee} 체험 · 하루 ${FIRST_MINUTES}분부터 · ${COHORT.teamSize}인 1팀 · 정원 ${COHORT.totalSpots}명 · ${COHORT.startDate} 시작`,
+  title: `혼자 하면 3일, 팀으로 하면 ${days}일 연속 · 시즌7 ${fee}`,
+  description: `${COHORT.teamSize}명이 한 팀 · ${days}일 연속 하루도 안 빠지기 · 참가비 ${fee} · 정원 ${COHORT.totalSpots}명 · ${COHORT.startDate} 시작`,
   // 검색엔진용 설명(조금 길게)
-  metaDescription: `혼자선 맨날 실패한 러닝. ${total}일 하프마라톤 프로그램의 첫 ${trial}일을 ${fee}으로 체험해. 하루 ${FIRST_MINUTES}분부터 · ${COHORT.teamSize}인 1팀 · 정원 ${COHORT.totalSpots}명 · ${COHORT.startDate} 시작.`,
+  metaDescription: `혼자 하면 3일, 팀으로 하면 ${days}일 연속. ${COHORT.teamSize}명이 한 팀으로 ${days}일 동안 매일 러닝 + 푸시업. 참가비 ${fee} · 정원 ${COHORT.totalSpots}명 · ${COHORT.startDate} 시작 · ${COHORT.deadlineLabel} 마감.`,
   image: {
-    tag: `${total}D HALF · TEAM`,
-    kickerAccent: `${total}일`,
-    kicker: ' 안에 완성하는',
-    headline: '인생 최고의 몸',
-    sub: '하프 뛰면 저절로 따라온다',
-    chips: [`첫 ${trial}일 ${fee}`, `하루 ${FIRST_MINUTES}분부터`, `${COHORT.teamSize}인 1팀`],
+    tag: `${days}D · TEAM CHALLENGE`,
+    kickerAccent: '혼자 하면 3일,',
+    kicker: ' 팀으로 하면',
+    headline: `${days}일 연속`,
+    sub: `${COHORT.teamSize}명이 한 팀, ${days}일 연속 하루도 안 빠지기`,
+    chips: [`참가비 ${fee}`, `${COHORT.teamSize}명 한 팀`, `${COHORT.startDate} 시작`],
     photo: '/s5v2/after.jpg',
   },
 };
