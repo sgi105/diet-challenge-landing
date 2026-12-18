@@ -31,7 +31,7 @@ function bridgeLine() {
 // 숫자 출처는 season5v2.js PROOF만 쓴다(5기수 · 처음 참가 90명 · 86명 완주 · 96%, 혼자 25%는 컬럼비아대 인터뷰).
 // 지난 기수 완주율은 「빠진 날 일부 허용」 옛 규칙 기준이라 항상 그 표기를 붙인다. 몸 약속 문장 금지.
 // ?hb2=1~5로 비교, 없으면 0(지금 문장). Rafa 선택 뒤 SUB_DEFAULT만 바꾼다.
-const SUB_DEFAULT = 0;
+const SUB_DEFAULT = 4; // 12/19 Rafa 확정: 4번(첫 화면은 출처 줄 없이 카드 라벨만, 출처는 아래 그래프 섹션에 있음)
 function subVariant() {
   if (typeof window === 'undefined') return SUB_DEFAULT;
   const q = new URLSearchParams(window.location.search).get('hb2');
@@ -83,24 +83,23 @@ function SubCopy({ v, teamSize }) {
     </div>
   );
   if (v === 4) return (
-    <div className="mt-3">
+    <div className="mt-2">
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-xl bg-white/[0.06] border border-white/15 px-3 py-2.5">
-          <p className="text-text-muted text-[11px] font-bold">혼자 결심하면</p>
-          <p className="font-display text-[30px] leading-none text-white/60 tabular-nums mt-1">{P.soloSuccessRate}%</p>
-          <p className="text-text-muted text-[10px] font-semibold mt-1 break-keep">한 달 뒤까지 지킴</p>
+        <div className="rounded-xl bg-white/[0.06] border border-white/15 px-3 py-1.5">
+          <p className="text-text-muted text-[11px] font-bold leading-tight">혼자 결심하면</p>
+          <p className="font-display text-[26px] leading-none text-white/60 tabular-nums mt-1">{P.soloSuccessRate}%</p>
+          <p className="text-text-muted text-[10px] font-semibold leading-tight mt-1 break-keep">한 달 뒤까지 지킴</p>
         </div>
-        <div className="rounded-xl bg-accent-green/10 border border-accent-green/40 px-3 py-2.5">
-          <p className="text-text-secondary text-[11px] font-bold">TARZAN에서 같이</p>
-          <p className="font-display text-[30px] leading-none text-accent-green tabular-nums mt-1">{P.consistencyRate}%</p>
-          <p className="text-text-muted text-[10px] font-semibold mt-1 break-keep">21일 완주</p>
+        <div className="rounded-xl bg-accent-green/10 border border-accent-green/40 px-3 py-1.5">
+          <p className="text-text-secondary text-[11px] font-bold leading-tight">TARZAN에서 같이</p>
+          <p className="font-display text-[26px] leading-none text-accent-green tabular-nums mt-1">{P.consistencyRate}%</p>
+          <p className="text-text-muted text-[10px] font-semibold leading-tight mt-1 break-keep">지난 기수 21일 완주</p>
         </div>
       </div>
-      <p className={body + ' mt-3'}>
+      <p className={body + ' mt-2'}>
         차이는 의지가 아니야.<br />
         억지로 혼자 하느냐, 즐기면서 같이 하느냐야.
       </p>
-      <p className={muted}>혼자: 새해 결심 기준(컬럼비아대 2020) · 같이: 처음 온 {P.newTotal}명, {OLD_RULE}</p>
     </div>
   );
   if (v === 5) return (
