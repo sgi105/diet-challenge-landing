@@ -53,6 +53,9 @@ export const PROGRAM7 = {
   feeGoodName: "21일 팀 챌린지 (시즌7)",   // 결제창 상품명
   minRunKm: 1,          // 하루 최소 인증: 러닝 1km
   minPushups: 10,       //               + 푸시업 10개
+  // 21일 프로그램(12/18 Rafa): 러닝 시간 1주차 10분 → 2주차 15분 → 3주차 20분. 푸시업은 따로.
+  // 위 1km + 10개는 그날 성공으로 인정하는 '최소' 기준이고 프로그램이 아니다.
+  runMinutesByWeek: [10, 15, 20],
   successDays: 21,      // 21일 연속 = 완주
   passCount: 0,
 };
@@ -110,8 +113,11 @@ export const BONUS7 = {
 // 21일 흐름 — 주차별 한 줄.
 export const WEEKS7 = [
   { label: "12/22 밤", title: "6명 팀 배정", desc: "BLUE · WHITE 두 진영으로 나뉘어" },
+  { label: "1주차", title: "러닝 10분", desc: "12/23(수)부터 · 푸시업은 따로" },
   { label: "12/25", title: "첫 실력 테스트", desc: "푸시업 최대 개수 + 12분 달리기" },
+  { label: "2주차", title: "러닝 15분", desc: "12/30(수)부터 · 매주 5분씩 늘려 가" },
   { label: "매주", title: "팀 대결", desc: "점수판에서 우리 팀 점수가 실시간으로" },
+  { label: "3주차", title: "러닝 20분", desc: "1/6(수)부터" },
   { label: "1/10", title: "다시 측정", desc: "16일 만에 내 기록이 얼마나 올랐나" },
   { label: "1/12", title: "21일 완주", desc: "하루도 안 빠진 사람만 완주", highlight: true },
 ];

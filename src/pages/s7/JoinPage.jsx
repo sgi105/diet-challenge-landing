@@ -12,7 +12,7 @@ import { countApplicantsPublic } from '../../lib/applyApi';
 // 결제 승인은 서버(api/toss-confirm)에서 한다 — 금액은 서버가 다시 대조한다.
 const INCLUDES = [
   `${COHORT7.teamSize}명 한 팀 배정 · BLUE / WHITE 두 진영 · 매주 팀 대결`,
-  `매일 인증(최소 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개) · 앱 점수판 · 팀 피드`,
+  `매일 프로그램(러닝 10분부터 매주 5분씩) · 최소 인증 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개 · 앱 점수판 · 팀 피드`,
   `실력 테스트 2번 · ${COHORT7.testDate1} · ${COHORT7.testDate2}`,
   '단톡방 · 코치 Q&A · 공지',
 ];

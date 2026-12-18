@@ -6,7 +6,7 @@ import { PROGRAM7, COHORT7, WEEKS7 } from '../../data/season7';
 // 내부 용어(트라이아웃·디비전·DNF·클린 시트)는 쓰지 않는다 — 일상어만.
 const RULES = [
   { icon: '👥', title: `${COHORT7.teamSize}명이 한 팀`, desc: 'BLUE · WHITE 두 진영으로 나뉘어 매주 팀 대결' },
-  { icon: '✅', title: '매일 인증', desc: `러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개만 해도 그날은 성공` },
+  { icon: '✅', title: '매일 인증', desc: `프로그램은 하루 러닝 10분부터. 바쁜 날은 최소 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개만 해도 성공` },
   { icon: '🔥', title: '내가 쉬면 팀이 진다', desc: '팀 점수는 실시간 점수판에 바로 떠' },
   { icon: '⛔', title: '하루라도 빠지면 끝', desc: `${COHORT7.trialDays}일 연속, 하루도 안 빠진 사람만 완주` },
 ];
@@ -16,14 +16,14 @@ export default function SystemSection() {
     <section className="px-6 py-14 max-w-lg mx-auto">
       <AnimateOnScroll>
         <h2 className="font-kr text-3xl md:text-5xl font-black mb-4 text-text-primary leading-tight break-keep">
-          하루 러닝 {PROGRAM7.minRunKm}km,<br />
-          푸시업 {PROGRAM7.minPushups}개<br />
+          하루 10분부터<br />
+          조금씩 늘려 가<br />
           <span className="text-accent-green">{COHORT7.trialDays}일 연속이면 돼</span>
         </h2>
         <div className="text-text-secondary text-center text-[15px] mb-8 leading-relaxed break-keep space-y-3">
           <p>
-            최소 기준은 누구나 할 수 있게.<br />
-            더 뛰고 싶은 날은 더 뛰면 돼.
+            바쁘고 아픈 날도<br />
+            러닝 {PROGRAM7.minRunKm}km + 푸시업 {PROGRAM7.minPushups}개만 하면 그날은 성공.
           </p>
           <p>
             어려운 건 운동이 아니라<br />

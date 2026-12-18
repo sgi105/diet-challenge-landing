@@ -126,7 +126,7 @@ export default function HeroSection({ onCTA }) {
             {COHORT7.teamSize}명이 한 팀으로 놀다 보면, 어느새 몸이 좋아지고 살이 빠져 있습니다.
           </p>
           <p className="text-left text-text-muted text-[13px] font-bold break-keep mt-3">
-            하루 최소 러닝 {PROGRAM7.minRunKm}km + 푸시업 {PROGRAM7.minPushups}개 · {COHORT7.startDate} - {COHORT7.finalDate}
+            하루 10분부터 시작 · {COHORT7.startDate} - {COHORT7.finalDate}
           </p>
 
           {isClosed && (

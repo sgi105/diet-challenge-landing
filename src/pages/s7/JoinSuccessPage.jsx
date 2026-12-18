@@ -108,7 +108,7 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
               ) : (
                 <>
                   <p className="text-card-ink"><b>팀 배정 · 단톡방 초대</b> · {COHORT7.chatInvite} 문자로 보내줄게</p>
-                  <p className="text-card-ink"><b>1일차</b> · {COHORT7.startDate} 러닝 {PROGRAM7.minRunKm}km + 푸시업 {PROGRAM7.minPushups}개부터</p>
+                  <p className="text-card-ink"><b>1일차</b> · {COHORT7.startDate} 러닝 10분부터</p>
                 </>
               )}
               <p className="text-card-ink-muted text-xs pt-2">주문번호 {state.data.orderId}</p>

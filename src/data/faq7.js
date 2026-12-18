@@ -8,7 +8,7 @@ const D = COHORT7.trialDays; // 21일
 export const faqItems = [
   {
     question: '하루에 얼마나 해야 해요?',
-    answer: `최소 기준은 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개야. 이것만 앱에 인증하면 그날은 성공. 더 하고 싶은 날은 더 하면 되고, 아프거나 야근한 날도 이 기준만 채우면 돼.`,
+    answer: `매일 프로그램은 러닝 10분부터 시작해서 매주 5분씩 늘어나(1주차 10분 → 3주차 20분, 푸시업은 따로). 최소 기준은 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개야. 이것만 앱에 인증하면 그날은 성공. 더 하고 싶은 날은 더 하면 되고, 아프거나 야근한 날도 이 기준만 채우면 돼.`,
   },
   {
     question: '하루라도 빠지면 어떻게 돼요?',
