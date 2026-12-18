@@ -11,6 +11,22 @@ import { useSectionViews } from '../../hooks/useSectionViews';
 // 보조: "6명이 한 팀, 21일 연속 하루도 안 빠지기" · 서브(사용자 문장 그대로): "억지로 버티는 운동은 끝났습니다. …"
 // 줄 순서: 작게 조건(혼자 하면 3일,) → 중간(팀으로 하면) → 크게 결과(21일 연속).
 // 하프·90일·28일·1만원 프레임과 A/B(B안 = 90일 몸)는 뺐다. 영상 밑 km 캡션도 하프 프레임이라 뺐다.
+// 몸 다리 문장(12/18 Rafa 결정): 광고 몸 앵글에서 들어온 사람이 첫 줄에서 바로 이어지게, 제목 위에 작은 줄 하나만 얹는다.
+// 후보 3개 — 기본은 1번. 시안 비교용으로 ?hb=1|2|3 (0 = 없음)으로 바꿔 볼 수 있다.
+export const BRIDGE_LINES = [
+  '',
+  '인생 최고의 몸, 혼자선 안 됐다면',
+  '몸 만들기, 매번 3일 만에 끝났다면',
+  '매일 뛰면 몸은 따라와',
+];
+const BRIDGE_DEFAULT = 1;
+function bridgeLine() {
+  if (typeof window === 'undefined') return BRIDGE_LINES[BRIDGE_DEFAULT];
+  const q = new URLSearchParams(window.location.search).get('hb');
+  const n = q === null ? BRIDGE_DEFAULT : Number(q);
+  return BRIDGE_LINES[n] ?? BRIDGE_LINES[BRIDGE_DEFAULT];
+}
+
 const USP = {
   line1: '혼자 하면 3일,',
   line2: '팀으로 하면',
@@ -61,6 +77,7 @@ function MediaSlot({ src, poster, label, accent, caption }) {
 }
 
 export default function HeroSection({ onCTA }) {
+  const bridge = bridgeLine();
   useSectionViews();
   const status = useSeason7Status();
   const copy = COPY7[status];
@@ -94,6 +111,11 @@ export default function HeroSection({ onCTA }) {
             </div>
           )}
 
+          {bridge && (
+            <p className="inline-block font-kr text-[13px] md:text-base font-extrabold text-bg-primary bg-accent-green rounded-full px-3.5 py-1.5 mb-3 break-keep animate-fade-up">
+              {bridge}
+            </p>
+          )}
           <h1 className="break-keep animate-fade-up">
             <span className="block font-kr text-[19px] md:text-2xl font-black text-text-secondary leading-snug">
               {USP.line1}
