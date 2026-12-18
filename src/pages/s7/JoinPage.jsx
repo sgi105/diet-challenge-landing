@@ -54,7 +54,7 @@ export default function JoinPage() {
         }
         if (alive) { setWidgets(w); setReady(true); }
       } catch (e) {
-        if (alive) setError(`결제창을 불러오지 못했어요. 새로고침해 주세요. (${e?.message || e})`);
+        if (alive) setError(`결제창을 불러오지 못했어. 새로고침해 줘. (${e?.message || e})`);
       }
     })();
     return () => { alive = false; };
@@ -85,7 +85,7 @@ export default function JoinPage() {
       });
     } catch (e) {
       // 구매자가 결제창을 닫은 경우 등 — 에러 코드는 SDK 문서 참고
-      setError(e?.message || '결제가 취소됐어요.');
+      setError(e?.message || '결제가 취소됐어.');
       setPaying(false);
     }
   };
@@ -146,7 +146,7 @@ export default function JoinPage() {
             className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-text-primary placeholder:text-text-muted outline-none focus:border-accent-green" />
           <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="휴대폰 번호 (010...)" inputMode="numeric" autoComplete="tel"
             className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-text-primary placeholder:text-text-muted outline-none focus:border-accent-green" />
-          <p className="text-text-muted text-xs">단톡방 초대를 이 번호로 문자 보내요. 국내 휴대폰 번호만 가능해요.</p>
+          <p className="text-text-muted text-xs">단톡방 초대를 이 번호로 문자 보낼게. 국내 휴대폰 번호만 돼.</p>
         </section>
 
         {/* 결제수단 · 토스 약관 */}
@@ -166,13 +166,13 @@ export default function JoinPage() {
           <label className="flex items-start gap-2 mt-3 cursor-pointer">
             <input type="checkbox" checked={agreeRefund} onChange={(e) => setAgreeRefund(e.target.checked)} className="mt-1 accent-[#c8ff4d]" />
             <span className="text-text-secondary text-[13px]">
-              위 환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>을 확인했고 동의해요.
+              위 환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>을 확인했고 동의해.
             </span>
           </label>
         </section>
 
         {error && <p className="text-accent-orange text-sm font-bold mt-4">{error}</p>}
-        {soldOut && <p className="text-accent-orange text-sm font-bold mt-4 text-center break-keep">정원 {COHORT7.totalSpots}명이 모두 찼어요. 다음 기수는 <Link to="/notify" className="underline">오픈 알림</Link>으로 먼저 알려줄게.</p>}
+        {soldOut && <p className="text-accent-orange text-sm font-bold mt-4 text-center break-keep">정원 {COHORT7.totalSpots}명이 모두 찼어. 다음 기수는 <Link to="/notify" className="underline">오픈 알림</Link>으로 먼저 알려줄게.</p>}
 
         <button
           onClick={onPay}

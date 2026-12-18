@@ -110,7 +110,7 @@ export default async function handler(req) {
   const P = PRODUCTS[productId];
   const cohortCode = P.cohort;
   if (!paymentKey || !orderId) return json(400, { ok: false, message: '결제 정보 누락' });
-  if (Number(amount) !== P.amount) return json(400, { ok: false, message: '결제 금액이 상품 금액과 달라요' });
+  if (Number(amount) !== P.amount) return json(400, { ok: false, message: '결제 금액이 상품 금액과 달라' });
 
   const secret = process.env.TOSS_SECRET_KEY || DOCS_TEST_SECRET_KEY;
 
@@ -118,7 +118,7 @@ export default async function handler(req) {
   if (!secret.startsWith('test_') && P.capacity) {
     const n = await paidCount(cohortCode);
     if (n !== null && n >= P.capacity) {
-      return json(409, { ok: false, code: 'SOLD_OUT', message: `정원(${P.capacity}명)이 마감됐어요. 결제는 진행되지 않았어요.` });
+      return json(409, { ok: false, code: 'SOLD_OUT', message: `정원(${P.capacity}명)이 마감됐어. 결제는 진행되지 않았어.` });
     }
   }
   const res = await fetch('https://api.tosspayments.com/v1/payments/confirm', {

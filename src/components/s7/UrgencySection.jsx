@@ -32,7 +32,7 @@ export default function UrgencySection({ hideCountdown = false } = {}) {
 
       <AnimateOnScroll>
         <div className="mb-8">
-          {!hideCountdown && <CountdownTimer targetDate={target} size="md" />}
+          {!hideCountdown && <CountdownTimer targetDate={target} size="md" expiredText="모집이 마감됐어" />}
           {!isUpcoming && <SpotsBadge count={count} className="mt-5" />}
         </div>
       </AnimateOnScroll>

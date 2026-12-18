@@ -83,7 +83,7 @@ export default function FinalCTASection({ onCTA }) {
         {showCountdown && (
           <div className="mt-6">
             <p className="text-text-muted text-[11px] mb-2 font-bold tracking-widest">{countdownLabel}</p>
-            <CountdownTimer targetDate={countdownTarget} size="md" />
+            <CountdownTimer targetDate={countdownTarget} size="md" expiredText="모집이 마감됐어" />
           </div>
         )}
       </AnimateOnScroll>

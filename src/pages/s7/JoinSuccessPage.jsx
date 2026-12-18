@@ -37,7 +37,7 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
     const name = params.get('name') || '';
     const phone = params.get('phone') || '';
     if (!paymentKey || !orderId || amount !== fee) {
-      setState({ phase: 'error', message: '결제 정보가 올바르지 않아요. 결제는 승인되지 않았어요.' });
+      setState({ phase: 'error', message: '결제 정보가 올바르지 않아. 결제는 승인되지 않았어.' });
       return;
     }
     (async () => {
@@ -70,7 +70,7 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
         {state.phase === 'confirming' && <p className="text-text-secondary font-bold">결제 확인 중…</p>}
         {state.phase === 'error' && (
           <>
-            <h1 className="text-2xl font-extrabold text-accent-orange mb-3">결제를 완료하지 못했어요</h1>
+            <h1 className="text-2xl font-extrabold text-accent-orange mb-3">결제를 완료하지 못했어</h1>
             <p className="text-text-secondary text-sm mb-6 break-keep">{state.message}</p>
             <Link to={back} className="text-accent-green font-bold underline">다시 시도하기</Link>
           </>
@@ -79,7 +79,7 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
           <>
             <div className="w-20 h-20 rounded-full bg-accent-orange/20 flex items-center justify-center mx-auto mb-6 text-4xl">🏦</div>
             <h1 className="text-3xl font-extrabold text-text-primary mb-3">입금하면 참가 확정!</h1>
-            {TOSS_IS_TEST && <p className="text-accent-orange text-xs font-black mb-3">테스트 결제 — 실제로 청구되지 않았어요</p>}
+            {TOSS_IS_TEST && <p className="text-accent-orange text-xs font-black mb-3">테스트 결제 — 실제로 청구되지 않았어</p>}
             <p className="text-text-secondary leading-relaxed mb-6 break-keep">
               아래 가상계좌로 참가비 {fee.toLocaleString()}원을 입금하면 참가가 확정돼. 입금 기한이 지나면 주문이 자동 취소돼.
             </p>
@@ -96,7 +96,7 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
           <>
             <div className="w-20 h-20 rounded-full bg-accent-green/20 flex items-center justify-center mx-auto mb-6 text-4xl">🏃</div>
             <h1 className="text-3xl font-extrabold text-text-primary mb-3">{isCont ? '90일 이어하기 확정!' : '시즌7 참가 확정!'}</h1>
-            {TOSS_IS_TEST && <p className="text-accent-orange text-xs font-black mb-3">테스트 결제 — 실제로 청구되지 않았어요</p>}
+            {TOSS_IS_TEST && <p className="text-accent-orange text-xs font-black mb-3">테스트 결제 — 실제로 청구되지 않았어</p>}
             <p className="text-text-secondary leading-relaxed mb-6 break-keep">
               {isCont
                 ? <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {CONTINUE7.startDate}부터 {CONTINUE7.endDate} 하프마라톤까지 같이 가자.</>
@@ -114,7 +114,7 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
               <p className="text-card-ink-muted text-xs pt-2">주문번호 {state.data.orderId}</p>
               {state.data.receiptUrl && <a href={state.data.receiptUrl} target="_blank" rel="noreferrer" className="text-card-ink underline text-xs">영수증 보기</a>}
             </div>
-            <p className="text-text-muted text-xs mt-4">환불은 <Link to="/refund" className="underline">환불정책</Link> 기준으로 처리해요.</p>
+            <p className="text-text-muted text-xs mt-4">환불은 <Link to="/refund" className="underline">환불정책</Link> 기준으로 처리해.</p>
           </>
         )}
       </div>

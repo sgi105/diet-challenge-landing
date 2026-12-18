@@ -20,8 +20,8 @@ export default function RefundPage() {
         <section>
           <h2 className="text-text-primary font-bold text-base mb-2">1. 적용 상품</h2>
           <p>① 상품 1: {PROGRAM7.feeGoodName}({COHORT7.startDate} - {COHORT7.finalDate}, {total}일) · 참가비 {PROGRAM7.fee.toLocaleString()}원</p>
-          {SHOW_CONTINUE7 && <p className="mt-1">② 상품 2: {CONTINUE7.name} · {CONTINUE7.startDate} - {CONTINUE7.endDate}({CONTINUE7.durationDays}일) · 참가비 {CONTINUE7.fee.toLocaleString()}원. {total}일 체험을 마친 분 중 원하는 분만 {CONTINUE7.saleWindow}에 따로 결제합니다.</p>}
-          <p className="mt-1">참가비는 서비스 이용 대금이며, 미션 성공 여부에 따라 반환되는 금액이 아닙니다.</p>
+          {SHOW_CONTINUE7 && <p className="mt-1">② 상품 2: {CONTINUE7.name} · {CONTINUE7.startDate} - {CONTINUE7.endDate}({CONTINUE7.durationDays}일) · 참가비 {CONTINUE7.fee.toLocaleString()}원. {total}일 체험을 마친 분 중 원하는 분만 {CONTINUE7.saleWindow}에 따로 결제해.</p>}
+          <p className="mt-1">참가비는 서비스 이용 대금이고, 미션 성공 여부에 따라 반환되는 금액이 아니야.</p>
         </section>
 
         <section>
@@ -29,7 +29,7 @@ export default function RefundPage() {
           <div className="bg-bg-card rounded-xl p-4 mt-2 space-y-2">
             <p className="text-card-ink font-semibold">① {REFUND7.fullUntil} 요청: 전액 환불</p>
             <p className="text-card-ink font-semibold">② 시작일({COHORT7.startDate})부터 {REFUND7.proRataDays}일 이내 요청: 남은 일수만큼 일할 환불</p>
-            <p className="text-card-ink-muted text-xs pl-4">환불액 = 참가비 × (남은 일수 ÷ {total}일), 10원 단위 버림. 요청한 날은 이용한 날로 봅니다.</p>
+            <p className="text-card-ink-muted text-xs pl-4">환불액 = 참가비 × (남은 일수 ÷ {total}일), 10원 단위 버림. 요청한 날은 이용한 날로 봐.</p>
             <p className="text-card-ink font-semibold">③ 시작일부터 {REFUND7.proRataDays}일이 지난 뒤: 환불 불가</p>
           </div>
         </section>
@@ -43,7 +43,7 @@ export default function RefundPage() {
             <p className="text-card-ink-muted text-xs pl-4">환불액 = 참가비 × (남은 일수 ÷ {CONTINUE7.durationDays}일)</p>
             <p className="text-card-ink font-semibold">③ 그 이후 요청: 남은 일수 금액에서 위약금 {Math.round(CONTINUE7.penaltyRate * 100)}%를 뺀 금액 환불</p>
             <p className="text-card-ink-muted text-xs pl-4">환불액 = 참가비 × (남은 일수 ÷ {CONTINUE7.durationDays}일) × {Math.round((1 - CONTINUE7.penaltyRate) * 100)}%</p>
-            <p className="text-card-ink-muted text-xs pl-4">이어하기는 1개월이 넘는 계속거래로, 이용 기간 중 언제든 해지를 요청할 수 있습니다.</p>
+            <p className="text-card-ink-muted text-xs pl-4">이어하기는 1개월이 넘는 계속거래로, 이용 기간 중 언제든 해지를 요청할 수 있어.</p>
           </div>
           <p className="mt-3 font-semibold text-text-primary">요청일별 환불액 (예시)</p>
           <div className="bg-bg-card rounded-xl p-4 mt-2 space-y-1">
@@ -51,7 +51,7 @@ export default function RefundPage() {
               <p key={r.when} className="text-card-ink text-xs flex justify-between gap-3"><span>{r.when}</span><span className="font-semibold text-right">{r.amount}</span></p>
             ))}
           </div>
-          <p className="text-text-muted text-xs mt-2">요청한 날은 이용한 날로 봅니다. 10원 단위는 버립니다.</p>
+          <p className="text-text-muted text-xs mt-2">요청한 날은 이용한 날로 봐. 10원 단위는 버려.</p>
         </section>
         )}
 
@@ -65,18 +65,18 @@ export default function RefundPage() {
 
         <section>
           <h2 className="text-text-primary font-bold text-base mb-2">{SHOW_CONTINUE7 ? 5 : 4}. 자동 결제</h2>
-          <p>{total}일 챌린지가 끝나도 자동으로 결제되지 않습니다. 정식 시즌은 원하는 분만 따로 결제합니다.</p>
+          <p>{total}일 챌린지가 끝나도 자동으로 결제되지 않아. 정식 시즌은 원하는 사람만 따로 결제해.</p>
         </section>
 
         <section>
           <h2 className="text-text-primary font-bold text-base mb-2">{SHOW_CONTINUE7 ? 6 : 5}. 환불 신청 방법</h2>
           <p>이메일: justinshin3610@gmail.com · 전화: 010-4240-3121 · 인스타그램 DM @bali_tarzan</p>
-          <p className="mt-2">환불은 요청일로부터 영업일 기준 3일 이내에 결제 취소로 처리합니다.</p>
+          <p className="mt-2">환불은 요청일로부터 영업일 기준 3일 이내에 결제 취소로 처리해.</p>
         </section>
 
         <section>
           <h2 className="text-text-primary font-bold text-base mb-2">부칙</h2>
-          <p>본 정책은 2026년 10월 27일부터 시행합니다.{SHOW_CONTINUE7 && ' 상품 2 환불 기준은 2026년 10월 28일에 추가하고 2026년 11월 11일에 개정했습니다.'} 시즌6 이전에 결제된 건은 결제 당시 안내된 환불정책을 적용합니다.</p>
+          <p>본 정책은 2026년 10월 27일부터 시행해.{SHOW_CONTINUE7 && ' 상품 2 환불 기준은 2026년 10월 28일에 추가하고 2026년 11월 11일에 개정했어.'} 시즌6 이전에 결제된 건은 결제 당시 안내된 환불정책을 적용해.</p>
         </section>
 
         <p className="text-text-muted pt-4">시행일: 2026년 10월 27일 · 개정일: 2026년 11월 11일</p>

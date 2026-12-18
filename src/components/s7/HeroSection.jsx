@@ -122,8 +122,8 @@ export default function HeroSection({ onCTA }) {
             {COHORT7.trialDays}일 연속 하루도 안 빠지기
           </p>
           <p className="text-left text-text-secondary text-[15px] font-semibold leading-relaxed break-keep mt-3">
-            억지로 버티는 운동은 끝났습니다.<br />
-            {COHORT7.teamSize}명이 한 팀으로 놀다 보면, 어느새 몸이 좋아지고 살이 빠져 있습니다.
+            억지로 버티는 운동은 끝났어.<br />
+            {COHORT7.teamSize}명이 한 팀으로 놀다 보면, 어느새 몸이 좋아지고 살이 빠져 있어.
           </p>
           <p className="text-left text-text-muted text-[13px] font-bold break-keep mt-3">
             하루 10분부터 시작 · {COHORT7.startDate} - {COHORT7.finalDate}
