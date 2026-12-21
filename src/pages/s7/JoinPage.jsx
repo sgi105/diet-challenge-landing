@@ -213,7 +213,8 @@ export default function JoinPage() {
             </div>
             {/* 12/21 Rafa 승인: 랜딩에서 가져온 설명 한 줄 + 보장 문구(가이드 RAS Checkout: 설명 1~2문장·보장은 잘 보이게) */}
             <p className="text-card-ink text-[14px] font-bold mt-3 pt-3 border-t border-black/10 break-keep">혼자 하면 3일, 팀으로 하면 21일 연속</p>
-            <p className="text-card-ink-muted text-[13px] font-semibold mt-1 break-keep">🛡️ {REFUND7.guarantee}</p>
+            {/* 12/22 Rafa: 환불은 설명 줄 바로 밑 한 줄로(시작 전 전액 · 7일까지 미션 완수 시 전액 · 그 뒤 불가). 아래 따로 있던 환불 줄은 뺌. 「미션 완수 시」는 빼면 무조건 전액으로 읽혀서 남김. */}
+            <p className="text-card-ink-muted text-[12px] min-[380px]:text-[13px] font-semibold mt-1 whitespace-nowrap tracking-tight"><b className="text-card-ink">환불</b> · 시작 전 전액 · {REFUND7.proRataDays}일까지 미션 완수 시 전액 · 그 뒤 불가</p>
           </section>
           <p className="text-text-secondary text-[13px] mt-2.5 px-1 break-keep">
             {name.trim()} · {phoneLabel} <button type="button" onClick={() => go(0)} className="ml-1 underline">수정</button>
@@ -238,8 +239,6 @@ export default function JoinPage() {
 
           {/* 환불정책 — 결제 버튼 바로 위에 명확히 표시(전자상거래법 제17조 제6항). 박스 없이 작은 글씨로. */}
           <div className="mt-5 px-1 text-[13px] text-text-secondary">
-            {/* 12/21 Rafa 「환불 두 줄 별로」 → 한 줄. 7일 안 조건(미션 완수 시 전액·아니면 일할)은 위 카드 보장 줄과 환불정책 링크에. */}
-            <p className="break-keep whitespace-nowrap"><b className="text-text-primary">환불</b> · 시작 전 전액 · 시작 후 {REFUND7.proRataDays}일 지나면 불가</p>
             <label className="flex items-start gap-2 mt-2.5 cursor-pointer">
               <input type="checkbox" checked={agreeRefund} onChange={(e) => setAgreeRefund(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#c8ff4d] shrink-0" />
               <span className="break-keep">환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>에 동의해.</span>
