@@ -238,7 +238,8 @@ export default function JoinPage() {
 
           {/* 환불정책 — 결제 버튼 바로 위에 명확히 표시(전자상거래법 제17조 제6항). 박스 없이 작은 글씨로. */}
           <div className="mt-5 px-1 text-[13px] text-text-secondary">
-            <p className="break-keep"><b className="text-text-primary">환불</b> · {REFUND7.fullUntil} 전액 · 시작 후 {REFUND7.proRataDays}일까지 매일 미션 완수 시 전액(아니면 일할) · 그 뒤 불가</p>
+            {/* 12/21 Rafa 「환불 두 줄 별로」 → 한 줄. 7일 안 조건(미션 완수 시 전액·아니면 일할)은 위 카드 보장 줄과 환불정책 링크에. */}
+            <p className="break-keep whitespace-nowrap"><b className="text-text-primary">환불</b> · 시작 전 전액 · 시작 후 {REFUND7.proRataDays}일 지나면 불가</p>
             <label className="flex items-start gap-2 mt-2.5 cursor-pointer">
               <input type="checkbox" checked={agreeRefund} onChange={(e) => setAgreeRefund(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#c8ff4d] shrink-0" />
               <span className="break-keep">환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>에 동의해.</span>

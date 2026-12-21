@@ -14,8 +14,9 @@ export const INCLUDES_NP = [
 // ── 5 투자 뒤: 결제 후 흐름 (Rafa 12/21) ──
 export const AFTER_PAY_NP = [
   { when: '결제 직후', what: '참가 확정 문자' },
-  { when: COHORT7.appLinkDate.replace(/\(.*\)/, ''), what: '전용 앱 다운로드 링크' },
-  { when: COHORT7.startDate, what: '앱 가입 · 팀 공개 · 첫 인증' },
+  // 12/21 Rafa: 요일까지 쓰고, 무엇을 하는지 동사로(「링크 전달」, 「첫 미션 인증」)
+  { when: COHORT7.appLinkDate, what: '전용 앱 다운로드 링크 전달' },
+  { when: COHORT7.startDate, what: '앱 가입 · 팀 공개 · 첫 미션 인증' },
 ];
 
 // ── 6 FAQ: 실제로 받은 질문 3개 먼저(Rafa 12/21), 그다음 꼭 필요한 것만 ──
