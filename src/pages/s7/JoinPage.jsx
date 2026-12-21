@@ -237,11 +237,12 @@ export default function JoinPage() {
             ))}
           </ol>
 
+          {/* 12/22 결제 테스트에서 발견: 약관 링크를 같은 탭으로 열면 돌아왔을 때 입력이 다 지워짐 → 새 탭으로. */}
           {/* 환불정책 — 결제 버튼 바로 위에 명확히 표시(전자상거래법 제17조 제6항). 박스 없이 작은 글씨로. */}
           <div className="mt-5 px-1 text-[13px] text-text-secondary">
             <label className="flex items-start gap-2 mt-2.5 cursor-pointer">
               <input type="checkbox" checked={agreeRefund} onChange={(e) => setAgreeRefund(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#c8ff4d] shrink-0" />
-              <span className="break-keep">환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>에 동의해.</span>
+              <span className="break-keep">환불 기준과 <a href="/terms" target="_blank" rel="noopener" className="underline">이용약관</a> · <a href="/refund" target="_blank" rel="noopener" className="underline">환불정책</a> · <a href="/privacy" target="_blank" rel="noopener" className="underline">개인정보처리방침</a>에 동의해.</span>
             </label>
           </div>
 
