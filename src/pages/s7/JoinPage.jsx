@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 import Footer from '../../components/layout/Footer';
 import { COHORT7, PROGRAM7, REFUND7 } from '../../data/season7';
+import { AFTER_PAY_NP } from '../../data/s7np';
 import { createWidgets, newOrderId, TOSS_IS_TEST } from '../../lib/tossPayments';
 import { countApplicantsPublic } from '../../lib/applyApi';
 
@@ -236,8 +237,16 @@ export default function JoinPage() {
           >
             {soldOut ? '정원 마감' : paying ? '결제창 여는 중…' : `${PROGRAM7.fee.toLocaleString()}원 결제하고 참가 확정`}
           </button>
-          {/* 12/21 Rafa "결제하면 어떻게 되는지 안 보여줘도 되나?" → 3단계 목록 대신 버튼 바로 아래 한 줄. */}
-          <p className="text-text-secondary text-[13px] text-center mt-3 break-keep">결제하면 바로 참가 확정 문자 → {COHORT7.appLinkDate} 앱 링크 → {COHORT7.startDate} 시작</p>
+          {/* 결제 후 흐름 1·2·3 — 결제 버튼 바로 아래(12/21 Rafa 「결제하면 어떻게 되는지 1·2·3 꼭」) */}
+          <ol className="mt-4 space-y-1.5 px-1">
+            {AFTER_PAY_NP.map((s, k) => (
+              <li key={s.what} className="flex items-center gap-2.5 text-[13px]">
+                <span className="w-5 h-5 rounded-full bg-accent-green text-bg-primary text-[11px] font-black flex items-center justify-center shrink-0">{k + 1}</span>
+                <span className="text-text-secondary font-semibold w-16 shrink-0">{s.when}</span>
+                <span className="text-text-primary font-bold">{s.what}</span>
+              </li>
+            ))}
+          </ol>
           {!ready && !error && <p className="text-text-muted text-xs text-center mt-2">결제수단 불러오는 중…</p>}
         </div>
         {cur !== 'pay' && error && <p className="text-accent-orange text-sm font-bold mt-4">{error}</p>}
