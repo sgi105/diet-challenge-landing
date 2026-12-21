@@ -9,6 +9,7 @@ import TogetherSection from './components/s7/TogetherSection';
 import SystemSection from './components/s7/SystemSection';
 import PricingSection from './components/s7/PricingSection';
 import NextStepSection from './components/s7/NextStepSection';
+import StairSection from './components/s7/StairSection';
 import PaceResultSection from './components/s5/PaceResultSection';
 import FounderSection from './components/s7/FounderSection';
 import JoinLink from './components/s7/JoinLink';
@@ -94,9 +95,12 @@ export default function LandingPageS7() {
         {/* 21일 팀 챌린지 — 규칙 4개 · 21일 흐름 */}
         <SystemSection />
 
+        {/* 21일 → 100일 → 몸 계단 (Rafa 12/21 운영 승인) */}
+        <StairSection />
+
         {/* 기록 — (게임 섹션은 뺐다: 팀 대항전·상금은 공감 섹션 "팀 우승" 항목이 담당) */}
         {/* 21일 뒤 결과(지난 기수 기록) */}
-        <PaceResultSection heading={<>지난 기수 5km 기록,<br /><span className="text-accent-green">21일 만에 이만큼</span></>} />
+        <PaceResultSection heading={<>지난 기수 5km 기록,<br /><span className="text-accent-green">21일 만에 이만큼</span></>} sub="Day 1과 Day 21에 같은 1km 테스트를 전력으로 뛰고, 5km 기록으로 환산했어." />
 
         {!isClosed && (
           <section className="px-6 pt-2 pb-10 max-w-lg mx-auto text-center">

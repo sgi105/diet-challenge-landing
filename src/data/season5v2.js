@@ -30,7 +30,8 @@ export const PROOF = {
   //   (예전 값 19%는 Norcross 1988의 2년 유지율이라 우리 21일과 기간이 안 맞아 교체. 같은 연구의 1달 수치는 55%.)
   soloSuccessRate: 25,
   soloBasis: '새해 결심 · 한 달 뒤까지 지킨 사람',
-  soloSource: 'Columbia University 뉴스 (2020), 행동의학 Donald Edmondson 교수',
+  // 25%는 기사 본문(Carla Cantor 기자) 문장이고 Edmondson 교수 발언이 아니다 — 출처는 기사로만 쓴다(12/19 원문 대조).
+  soloSource: 'Columbia University 뉴스 기사 (2020.1)',
   teamBasis: 'TARZAN 챌린지 · 신규 90명 중 86명 완주',
 };
 

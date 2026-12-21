@@ -12,7 +12,7 @@ const INCLUDES = [
   { icon: '🏃', title: '매일 할 운동이 정해져 있어', desc: '러닝 10분 → 15분 → 20분 · 뭘 할지 고민 없이 바로 나갈 수 있게' },
   { icon: '📊', title: '매주 팀 대결 · 실시간 점수판', desc: '앱에 인증하면 팀 점수가 바로 올라가 · 내가 한 게 팀 승리로 보이게' },
   { icon: '💪', title: '실력 테스트 2번', desc: `${COHORT7.testDate1} · ${COHORT7.testDate2} 푸시업 + 12분 달리기 · 강해진 걸 숫자로 보게` },
-  { icon: '💬', title: '단톡방 + 코치 Q&A', desc: '질문하면 코치가 답해줘 · 공지 · 기록 공유' },
+  { icon: '💬', title: '단톡방 + 코치 Q&A', desc: '질문하면 그날 안에 코치가 답해줘 · 막힌 채로 다음 날을 맞지 않게' },
 ];
 
 export default function PricingSection({ onCTA }) {
@@ -48,6 +48,13 @@ export default function PricingSection({ onCTA }) {
               </li>
             ))}
           </ul>
+          {/* 결과에 묶인 약속(No-Phone 20, 예시 DSFI '될 때까지 계속'형). 돈을 돌려주는 형식은 PG 정책 때문에 쓰지 않는다. */}
+          <div className="mt-4 rounded-xl bg-accent-green/15 border border-accent-green/50 px-3.5 py-3">
+            <p className="text-card-ink font-black text-sm leading-snug break-keep">약속 하나</p>
+            <p className="text-card-ink-muted text-xs font-semibold mt-1 leading-relaxed break-keep">
+              {COHORT7.trialDays}일 하루도 안 빠졌는데 {COHORT7.testDate2} 기록이 {COHORT7.testDate1}보다 안 올랐으면, 다음 21일 챌린지는 무료로 한 번 더.
+            </p>
+          </div>
         </div>
       </AnimateOnScroll>
 

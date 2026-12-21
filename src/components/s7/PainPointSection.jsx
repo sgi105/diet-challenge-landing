@@ -20,9 +20,9 @@ function CompareChart() {
     <figure
       className="bg-white/[0.06] border border-white/15 rounded-[20px] p-[18px]"
       role="img"
-      aria-label={`새로운 습관 한 달 유지할 확률. 혼자 하면 ${PROOF.soloSuccessRate}%, TARZAN에서 함께 하면 ${PROOF.consistencyRate}% (누적 ${PROOF.newTotal}명)`}
+      aria-label={`끝까지 지킨 비율. 혼자 하면 ${PROOF.soloSuccessRate}%, TARZAN에서 함께 하면 ${PROOF.consistencyRate}% (누적 ${PROOF.newTotal}명)`}
     >
-      <p className="text-text-primary text-base font-black text-center mb-4 break-keep">새로운 습관 한 달 유지할 확률</p>
+      <p className="text-text-primary text-base font-black text-center mb-4 break-keep">끝까지 지킨 비율</p>
       <div className="flex items-end justify-center gap-6">
         <div className="w-24 flex flex-col items-center">
           <span className="font-display text-[26px] leading-none text-white/60 tabular-nums mb-2">{PROOF.soloSuccessRate}%</span>

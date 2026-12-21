@@ -4,7 +4,7 @@ import { COHORT7 } from '../../data/season7';
 // 시즌7 (2026-12-18 개정) — 21일이 끝나면 무엇이 남는지. 완주 혜택만 짧게.
 // 정식 시즌은 여기와 FAQ에만 1~2줄. 가격(490,000원)은 쓰지 않는다. 환급·페이백 표현 금지.
 const ITEMS = [
-  { label: COHORT7.testDate2.replace(/\(.*\)/, ''), title: '내 기록이 얼마나 올랐는지', desc: `${COHORT7.testDate1} 첫 테스트와 같은 종목으로 다시 측정` },
+  { label: COHORT7.testDate2.replace(/\(.*\)/, ''), title: '내 기록이 얼마나 올랐는지', desc: `${COHORT7.testDate1} 첫 테스트와 같은 종목으로 다시 측정 · 지난 기수 정O회는 5km 환산 8분 52초 단축` },
   { label: COHORT7.finalDate.replace(/\(.*\)/, ''), title: `${COHORT7.trialDays}일 연속 완주`, desc: '하루도 안 빠진 나, 그게 제일 큰 결과야' },
 ];
 

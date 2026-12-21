@@ -41,7 +41,8 @@ const MEMBERS = [
 ];
 
 // heading: 제목 덮어쓰기(선택). 안 넘기면 기존 제목.
-export default function PaceResultSection({ heading } = {}) {
+// sub: 설명 줄 덮어쓰기(선택). 시즌7은 '1km 테스트 → 5km 환산'을 밝힌다(No-Phone 24: 증거는 진짜만).
+export default function PaceResultSection({ heading, sub } = {}) {
   return (
     <section className="px-6 py-14 max-w-lg mx-auto">
       <AnimateOnScroll>
@@ -50,7 +51,7 @@ export default function PaceResultSection({ heading } = {}) {
           {heading ?? <>21일 뒤,<br /><span className="text-accent-green">5km가 이만큼 빨라져</span></>}
         </h2>
         <p className="text-text-secondary text-center text-sm mb-6 leading-relaxed break-keep">
-          Day 1에 재고, Day 21에 다시 쟀어. 둘 다 전력으로.
+          {sub ?? 'Day 1에 재고, Day 21에 다시 쟀어. 둘 다 전력으로.'}
         </p>
       </AnimateOnScroll>
 
