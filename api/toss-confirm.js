@@ -105,7 +105,11 @@ export default async function handler(req) {
   if (req.method !== 'POST') return json(405, { ok: false, message: 'POST only' });
   let body;
   try { body = await req.json(); } catch { return json(400, { ok: false, message: 'bad json' }); }
-  const { paymentKey, orderId, amount, name, phone, fbp, fbc, sourceUrl } = body || {};
+  const { paymentKey, orderId, amount, name, phone, gender, age, fbp, fbc, sourceUrl } = body || {};
+  // 12/21 Rafa: 결제 페이지에서 성별·나이도 받는다(toss_orders.gender 'M'|'F', age smallint).
+  const genderV = gender === 'M' || gender === 'F' ? gender : null;
+  const ageN = Number.parseInt(age, 10);
+  const ageV = Number.isFinite(ageN) && ageN >= 10 && ageN <= 99 ? ageN : null;
   const productId = Object.prototype.hasOwnProperty.call(PRODUCTS, body?.product) ? body.product : 's7_fee';
   const P = PRODUCTS[productId];
   const cohortCode = P.cohort;
@@ -138,6 +142,8 @@ export default async function handler(req) {
     method: pay.method,
     name: String(name || '').slice(0, 50),
     phone: String(phone || '').replace(/\D/g, '').slice(0, 11),
+    gender: genderV,
+    age: ageV,
     is_test: secret.startsWith('test_'),
     approved_at: pay.approvedAt,
     raw: pay,

@@ -36,6 +36,8 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
     const amount = Number(params.get('amount'));
     const name = params.get('name') || '';
     const phone = params.get('phone') || '';
+    const gender = params.get('gender') || '';
+    const age = params.get('age') || '';
     if (!paymentKey || !orderId || amount !== fee) {
       setState({ phase: 'error', message: '결제 정보가 올바르지 않아. 결제는 승인되지 않았어.' });
       return;
@@ -45,7 +47,7 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
         const res = await fetch('/api/toss-confirm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ product, paymentKey, orderId, amount, name, phone, cohortCode: COHORT7.cohortCode, fbp: readCookie('_fbp'), fbc: readCookie('_fbc'), sourceUrl: window.location.origin + back }),
+          body: JSON.stringify({ product, paymentKey, orderId, amount, name, phone, gender, age, cohortCode: COHORT7.cohortCode, fbp: readCookie('_fbp'), fbc: readCookie('_fbc'), sourceUrl: window.location.origin + back }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.message || `승인 실패 (${res.status})`);
@@ -102,6 +104,14 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
                 ? <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {CONTINUE7.startDate}부터 {CONTINUE7.endDate} 하프마라톤까지 같이 가자.</>
                 : <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {COHORT7.startDate}부터 {COHORT7.trialDays}일 같이 가자.</>}
             </p>
+            {/* 12/21 Rafa 승인 — 확정 문자와 같은 규칙 두 줄을 결제 완료 화면에도. */}
+            {!isCont && (
+              <div className="rounded-2xl border-2 border-accent-green p-4 mb-4 text-left">
+                <p className="text-accent-green text-[12px] font-black tracking-widest mb-1.5">규칙은 하나야</p>
+                <p className="text-text-primary text-[15px] font-bold break-keep">{COHORT7.trialDays}일 동안 매일 인증하고, 하루라도 빠지면 끝.</p>
+                <p className="text-text-secondary text-[14px] mt-1 break-keep">바쁜 날은 러닝 1km + 푸시업 10개만 해도 성공이야.</p>
+              </div>
+            )}
             <div className="bg-bg-card rounded-2xl p-5 text-left space-y-2 text-sm">
               {isCont ? (
                 <p className="text-card-ink"><b>시작</b> · {CONTINUE7.startDate} · 자세한 안내는 단톡방·문자로 보내줄게</p>
