@@ -62,6 +62,7 @@
 }
 
 html {
+  touch-action: manipulation; /* 더블탭 확대 방지 — 모든 앱 공통(AGENTS.md 2026-12-13) */
   scroll-behavior: smooth;
 }
 

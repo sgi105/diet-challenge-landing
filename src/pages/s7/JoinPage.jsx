@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 import Footer from '../../components/layout/Footer';
 import { COHORT7, PROGRAM7, REFUND7 } from '../../data/season7';
-import { AFTER_PAY_NP } from '../../data/s7np';
 import { createWidgets, newOrderId, TOSS_IS_TEST } from '../../lib/tossPayments';
 import { countApplicantsPublic } from '../../lib/applyApi';
 
@@ -153,7 +152,7 @@ export default function JoinPage() {
         <div className="flex gap-1.5" aria-label={`${step + 1}/${STEPS.length} 단계`}>
           {STEPS.map((k, i) => <span key={k} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-accent-green' : 'bg-white/15'}`} />)}
         </div>
-        <p className="text-text-secondary text-[13px] font-bold mt-3">{PROGRAM7.feeGoodName} · {PROGRAM7.fee.toLocaleString()}원 · {COHORT7.startDate} 시작</p>
+        {cur !== 'pay' && <p className="text-text-secondary text-[13px] font-bold mt-3">{PROGRAM7.feeGoodName} · {PROGRAM7.fee.toLocaleString()}원 · {COHORT7.startDate} 시작</p>}
 
         {soldOut && <p className="text-accent-orange text-sm font-bold mt-4 break-keep">정원 {COHORT7.totalSpots}명이 모두 찼어. 다음 기수는 <Link to="/notify" className="underline">오픈 알림</Link>으로 먼저 알려줄게.</p>}
 
@@ -198,50 +197,35 @@ export default function JoinPage() {
 
         {/* 결제 단계 — 토스 위젯은 처음부터 그려 두고(숨김 상태로 접어 둠) 이 단계에서 펼친다. */}
         <div className={cur === 'pay' ? '' : 'h-0 overflow-hidden'} aria-hidden={cur !== 'pay'}>
-          <Question title="마지막, 결제만 하면 끝" />
-          <section className="bg-bg-card rounded-[20px] p-5 shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="text-card-ink font-black text-[15px]">{PROGRAM7.feeGoodName}</p>
-              <p className="font-kr text-[24px] font-black text-bg-primary leading-none shrink-0">{PROGRAM7.fee.toLocaleString()}원</p>
+          {/* 12/21 Rafa "마지막 페이지 어수선" → 상품·가격 한 카드 + 결제수단 + 환불 한 덩어리 + 버튼만. 결제 후 흐름은 결제 완료 화면에. */}
+          <Question title="결제하면 참가 확정" />
+          <section className="bg-bg-card rounded-[20px] px-5 py-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-card-ink font-black text-[15px]">{PROGRAM7.feeGoodName}</p>
+                <p className="text-card-ink-muted text-[13px] font-semibold mt-0.5">{COHORT7.startDate} - {COHORT7.finalDate}</p>
+              </div>
+              <p className="font-kr text-[22px] font-black text-bg-primary shrink-0">{PROGRAM7.fee.toLocaleString()}원</p>
             </div>
-            <p className="text-card-ink-muted text-[13px] font-semibold mt-1">{COHORT7.startDate} - {COHORT7.finalDate} · 한 번 내면 끝 · 자동 결제 없음</p>
-            <p className="text-card-ink text-[13px] font-bold mt-3 pt-3 border-t border-black/10 break-keep">
-              {name.trim()} · {phoneLabel} · {gender === 'M' ? '남자' : gender === 'F' ? '여자' : ''} · {ageOk ? `만 ${ageNum}살` : ''}
-              <button type="button" onClick={() => go(0)} className="ml-2 text-card-ink-muted underline font-semibold">수정</button>
-            </p>
           </section>
-
-          <ol className="mt-4 space-y-1.5">
-            {AFTER_PAY_NP.map((s, k) => (
-              <li key={s.what} className="flex items-center gap-2.5 text-[13px]">
-                <span className="w-5 h-5 rounded-full bg-accent-green text-bg-primary text-[11px] font-black flex items-center justify-center shrink-0">{k + 1}</span>
-                <span className="text-text-secondary font-semibold w-16 shrink-0">{s.when}</span>
-                <span className="text-text-primary font-bold">{s.what}</span>
-              </li>
-            ))}
-          </ol>
+          <p className="text-text-secondary text-[13px] mt-2.5 px-1 break-keep">
+            {name.trim()} · {phoneLabel} <button type="button" onClick={() => go(0)} className="ml-1 underline">수정</button>
+          </p>
 
           {/* 결제수단 · 토스 약관 */}
-          <section className="mt-5 rounded-[20px] bg-white overflow-hidden">
+          <section className="mt-4 rounded-[20px] bg-white overflow-hidden">
             <div id="toss-payment-methods" />
             <div id="toss-agreement" />
           </section>
 
-          {/* 환불정책 — 결제 버튼 바로 위에 명확히 표시(전자상거래법 제17조 제6항) */}
-          <section className="mt-5 rounded-2xl border border-white/15 p-4 text-sm">
-            <p className="text-text-primary font-black mb-2">환불 기준</p>
-            <ul className="space-y-1 text-text-secondary">
-              <li>· {REFUND7.fullUntil}: 전액 환불</li>
-              <li>· 시작일({COHORT7.startDate})부터 {REFUND7.proRataDays}일 이내: 남은 일수만큼 일할 환불</li>
-              <li>· 시작일부터 {REFUND7.proRataDays}일이 지난 뒤: 환불 불가</li>
-            </ul>
-            <label className="flex items-start gap-2 mt-3 cursor-pointer">
-              <input type="checkbox" checked={agreeRefund} onChange={(e) => setAgreeRefund(e.target.checked)} className="mt-1 accent-[#c8ff4d]" />
-              <span className="text-text-secondary text-[13px]">
-                위 환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>을 확인했고 동의해.
-              </span>
+          {/* 환불정책 — 결제 버튼 바로 위에 명확히 표시(전자상거래법 제17조 제6항). 박스 없이 작은 글씨로. */}
+          <div className="mt-5 px-1 text-[13px] text-text-secondary">
+            <p className="break-keep"><b className="text-text-primary">환불</b> · {REFUND7.fullUntil} 전액 · 시작 후 {REFUND7.proRataDays}일까지 일할 · 그 뒤 불가</p>
+            <label className="flex items-start gap-2 mt-2.5 cursor-pointer">
+              <input type="checkbox" checked={agreeRefund} onChange={(e) => setAgreeRefund(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#c8ff4d] shrink-0" />
+              <span className="break-keep">환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>에 동의해.</span>
             </label>
-          </section>
+          </div>
 
           {error && <p className="text-accent-orange text-sm font-bold mt-4">{error}</p>}
 
