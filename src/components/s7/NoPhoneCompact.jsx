@@ -26,6 +26,7 @@ export function NpStory() {
             운동을 혼자 하는 게 아니라 팀원들이랑 같이 하고, 대회 출전을 준비하니까 너무 재밌고 열심히 하게 되더라.
           </p>
           <p>그때 <b className="text-bg-primary">180일 연속</b>으로 운동하고, 하이록스에서 <b className="text-bg-primary">버피 테스트 1등</b>까지 했어.</p>
+          <p>결국 결정적으로 도움이 된 건 두 가지였어. <b className="text-card-ink">사람들이랑 같이 준비했다는 거</b>, 그리고 <b className="text-card-ink">하루도 안 빠지고 매일 한다는 마인드.</b></p>
           <div className="flex gap-2 overflow-x-auto -mx-1 px-1 pb-1" style={{ scrollbarWidth: 'none' }}>
             {[
               { src: '/founder/hyrox.jpg', label: 'HYROX' },
@@ -75,6 +76,56 @@ export function OutcomeSection() {
   );
 }
 
+// ── 2-1 왜 매일이야 (Rafa 12/21 설명 그대로) — 「하루라도 빠지면 끝」을 벌칙이 아니라 이 챌린지가 되는 이유로 보여준다. ──
+const EXCUSES = ['오늘 비 오니까 내일 하자', '컨디션 안 좋으니까 내일 하자', '오늘 야근하니까 내일 하자', '친구랑 약속 있으니까 내일 하자', '오늘 추우니까 내일 하자', '아직 근육통 있으니까 내일 하자'];
+const HOWS = [
+  ['비가 오면', '비 안 맞고 뛸 수 있는 데는 어디지? 맞고 뛴다면 옷은 어떻게 입지?'],
+  ['컨디션이 안 좋으면', '오늘은 페이스를 낮춰서 뛰어야겠다'],
+  ['저녁에 약속이 있으면', '그러면 오늘 아침에 뛰고 나가야겠다'],
+];
+export function WhyDailySection() {
+  return (
+    <section className="px-6 pt-6 pb-10 max-w-lg mx-auto">
+      <AnimateOnScroll>
+        <p className="text-accent-green text-[11px] font-black tracking-widest mb-3 text-center">왜 하루도 안 빠져야 해?</p>
+        <h2 className={H2 + ' text-center'}>할까 말까가 아니라<br /><span className="text-accent-green">어떻게 할까</span></h2>
+        <p className="text-text-secondary text-[15px] font-semibold leading-relaxed mt-4 text-center break-keep">
+          매일 하면 매일 고민을 안 하게 되고 핑계를 안 대게 돼.
+        </p>
+      </AnimateOnScroll>
+      <AnimateOnScroll className="mt-6">
+        <div className="bg-white/[0.06] border border-white/15 rounded-[20px] p-4">
+          <p className="text-text-muted text-[11px] font-black tracking-widest mb-2">주 3번, 주 4번이면</p>
+          <ul className="space-y-1">
+            {EXCUSES.map((e) => <li key={e} className="text-text-secondary text-[14px] font-semibold line-through decoration-white/40 break-keep">“{e}”</li>)}
+          </ul>
+          <p className="text-text-muted text-[12px] font-semibold mt-2 break-keep">이런저런 핑계로 굉장히 미루게 될 확률이 높아.</p>
+        </div>
+      </AnimateOnScroll>
+      <AnimateOnScroll className="mt-3">
+        <div className="bg-bg-card rounded-[20px] p-4 shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
+          <p className="text-card-ink-faint text-[11px] font-black tracking-widest mb-2.5">무조건 매일이면</p>
+          <ul className="space-y-2.5">
+            {HOWS.map(([when, how]) => (
+              <li key={when} className="text-[14px] leading-snug break-keep">
+                <b className="text-card-ink">{when}</b>
+                <span className="text-card-ink-muted"> → “{how}”</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-bg-primary text-[14px] font-black mt-3 break-keep">오늘 할지 말지에 대한 고민만 없어져도 운동하는 게 굉장히 쉬워진다.</p>
+        </div>
+      </AnimateOnScroll>
+      <AnimateOnScroll className="mt-6">
+        <p className="text-center text-text-primary text-[17px] font-black leading-snug break-keep">
+          하루도 빠지면 안 된다는,<br /><span className="text-accent-green">배수의 진을 치고 해야 된다.</span>
+        </p>
+        <p className="text-center text-text-secondary text-[14px] font-semibold mt-2 break-keep">안 그러면 예전이랑 똑같이 작심삼일의 반복이다.</p>
+      </AnimateOnScroll>
+    </section>
+  );
+}
+
 // ── 3 로드맵 (Rafa 12/21 확정: 1 팀+라이브 게임 · 2 피지컬 레벨업 · 3 21일 완주) ──
 const PHASES = [
   {
@@ -112,7 +163,7 @@ export function RoadmapSection() {
           <p className="text-accent-green text-[11px] font-black tracking-widest mb-2">규칙은 하나</p>
           <p className="text-text-primary text-[15px] font-black leading-snug break-keep">{COHORT7.trialDays}일 연속. 하루라도 빠지면 끝.</p>
           <p className="text-text-secondary text-[13px] font-semibold leading-relaxed mt-1 break-keep">
-            바쁘고 아픈 날은 러닝 {PROGRAM7.minRunKm}km + 푸시업 {PROGRAM7.minPushups}개만 인증하면 그날은 성공. 다쳐서 못 뛰는 날은 진단서 내면 패스.
+            바쁘고 아픈 날은 러닝 {PROGRAM7.minRunKm}km + 푸시업 {PROGRAM7.minPushups}개만 인증하면 그날은 성공. 다쳐서 못 뛰는 날은 진단서 내면 패스. 첫 3일을 넘기고 빠지면 다음 시즌에 한 번 무료로 다시 도전할 수 있어.
           </p>
         </div>
       </AnimateOnScroll>

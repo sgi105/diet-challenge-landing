@@ -10,7 +10,7 @@ import SystemSection from './components/s7/SystemSection';
 import PricingSection from './components/s7/PricingSection';
 import NextStepSection from './components/s7/NextStepSection';
 import StairSection from './components/s7/StairSection';
-import { NpStory, OutcomeSection, RoadmapSection, NpBodyProof, NpBonus, NpWhyToday } from './components/s7/NoPhoneCompact';
+import { NpStory, OutcomeSection, WhyDailySection, RoadmapSection, NpBodyProof, NpBonus, NpWhyToday } from './components/s7/NoPhoneCompact';
 import { FAQ_NP } from './data/s7np';
 // 노폰 오퍼 7섹션 순서 = 기본(2026-12-21 Rafa 승인 "바꾸자"). 옛 구성은 ?np=0 으로 비교용.
 const NP = typeof window === 'undefined' || new URLSearchParams(window.location.search).get('np') !== '0';
@@ -93,6 +93,7 @@ export default function LandingPageS7() {
             <NpStory />
             {/* 2 결과 + 3 로드맵 */}
             <OutcomeSection />
+            <WhyDailySection />
             <RoadmapSection />
             {/* 2단계 증거: 지난 기수 기록 */}
             <PaceResultSection heading={<>지난 기수 5km 기록,<br /><span className="text-accent-green">21일 만에 이만큼</span></>} sub="Day 1과 Day 21에 같은 1km 테스트를 전력으로 뛰고, 5km 기록으로 환산했어." />

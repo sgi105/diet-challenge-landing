@@ -120,6 +120,7 @@ export default function JoinPage() {
           <dl className="text-sm mt-3 space-y-2">
             <div className="flex justify-between"><dt className="text-card-ink-muted">제공 기간</dt><dd className="text-card-ink font-bold">{COHORT7.startDate} - {COHORT7.finalDate} ({COHORT7.durationDays}일)</dd></div>
             <div className="flex justify-between"><dt className="text-card-ink-muted">진행 방식</dt><dd className="text-card-ink font-bold">100% 온라인 (전용 앱)</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-card-ink-muted shrink-0">규칙</dt><dd className="text-card-ink font-bold text-right break-keep">21일 매일 인증 (바쁜 날은 1km + 푸시업 10개)</dd></div>
             <div className="flex justify-between"><dt className="text-card-ink-muted">정원</dt><dd className="text-card-ink font-bold">{COHORT7.totalSpots}명 (선착순)</dd></div>
             <div className="flex justify-between"><dt className="text-card-ink-muted">참가비</dt><dd className="text-card-ink font-black text-lg">{PROGRAM7.fee.toLocaleString()}원</dd></div>
           </dl>
