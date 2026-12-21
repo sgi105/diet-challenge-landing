@@ -236,6 +236,8 @@ export default function JoinPage() {
           >
             {soldOut ? '정원 마감' : paying ? '결제창 여는 중…' : `${PROGRAM7.fee.toLocaleString()}원 결제하고 참가 확정`}
           </button>
+          {/* 12/21 Rafa "결제하면 어떻게 되는지 안 보여줘도 되나?" → 3단계 목록 대신 버튼 바로 아래 한 줄. */}
+          <p className="text-text-secondary text-[13px] text-center mt-3 break-keep">결제하면 바로 참가 확정 문자 → {COHORT7.appLinkDate} 앱 링크 → {COHORT7.startDate} 시작</p>
           {!ready && !error && <p className="text-text-muted text-xs text-center mt-2">결제수단 불러오는 중…</p>}
         </div>
         {cur !== 'pay' && error && <p className="text-accent-orange text-sm font-bold mt-4">{error}</p>}
