@@ -69,7 +69,7 @@ export default function JoinPage() {
         if (!rendered.current) {
           rendered.current = true;
           await Promise.all([
-            w.renderPaymentMethods({ selector: '#toss-payment-methods', variantKey: 'DEFAULT' }),
+            w.renderPaymentMethods({ selector: '#toss-payment-methods', variantKey: 'S7JOIN' }),
             w.renderAgreement({ selector: '#toss-agreement', variantKey: 'AGREEMENT' }),
           ]);
         }
