@@ -48,7 +48,7 @@ export const faqItems = [
   },
   {
     question: '환불 돼?',
-    answer: `${REFUND7.fullUntil}에 말해주면 전액 환불해줄게. 시작 후 ${REFUND7.proRataDays}일 이내에 말해주면 남은 일수만큼 일할로 돌려주고, ${REFUND7.proRataDays}일이 지나면 환불은 어려워. 자세한 건 환불정책 페이지에 있어.`,
+    answer: `${REFUND7.fullUntil}에 말해주면 전액 환불해줄게. 시작 후 ${REFUND7.proRataDays}일 안에 말해주면, 그날까지 매일 미션을 다 했을 때는 전액, 빠진 날이 있으면 남은 일수만큼 일할로 돌려줘. ${REFUND7.proRataDays}일이 지나면 환불은 어려워. 자세한 건 환불정책 페이지에 있어.`,
   },
   {
     question: '100% 온라인이면 어떻게 같이 해?',

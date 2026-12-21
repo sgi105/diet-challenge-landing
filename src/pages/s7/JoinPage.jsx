@@ -211,6 +211,9 @@ export default function JoinPage() {
               </div>
               <p className="font-kr text-[22px] font-black text-bg-primary shrink-0">{PROGRAM7.fee.toLocaleString()}원</p>
             </div>
+            {/* 12/21 Rafa 승인: 랜딩에서 가져온 설명 한 줄 + 보장 문구(가이드 RAS Checkout: 설명 1~2문장·보장은 잘 보이게) */}
+            <p className="text-card-ink text-[14px] font-bold mt-3 pt-3 border-t border-black/10 break-keep">혼자 하면 3일, 팀으로 하면 21일 연속</p>
+            <p className="text-card-ink-muted text-[13px] font-semibold mt-1 break-keep">🛡️ {REFUND7.guarantee}</p>
           </section>
           <p className="text-text-secondary text-[13px] mt-2.5 px-1 break-keep">
             {name.trim()} · {phoneLabel} <button type="button" onClick={() => go(0)} className="ml-1 underline">수정</button>
@@ -224,7 +227,7 @@ export default function JoinPage() {
 
           {/* 환불정책 — 결제 버튼 바로 위에 명확히 표시(전자상거래법 제17조 제6항). 박스 없이 작은 글씨로. */}
           <div className="mt-5 px-1 text-[13px] text-text-secondary">
-            <p className="break-keep"><b className="text-text-primary">환불</b> · {REFUND7.fullUntil} 전액 · 시작 후 {REFUND7.proRataDays}일까지 일할 · 그 뒤 불가</p>
+            <p className="break-keep"><b className="text-text-primary">환불</b> · {REFUND7.fullUntil} 전액 · 시작 후 {REFUND7.proRataDays}일까지 매일 미션 완수 시 전액(아니면 일할) · 그 뒤 불가</p>
             <label className="flex items-start gap-2 mt-2.5 cursor-pointer">
               <input type="checkbox" checked={agreeRefund} onChange={(e) => setAgreeRefund(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#c8ff4d] shrink-0" />
               <span className="break-keep">환불 기준과 <Link to="/terms" className="underline">이용약관</Link> · <Link to="/refund" className="underline">환불정책</Link> · <Link to="/privacy" className="underline">개인정보처리방침</Link>에 동의해.</span>

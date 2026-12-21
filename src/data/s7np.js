@@ -26,6 +26,6 @@ export const FAQ_NP = [
   { question: '수·일 아침 라이브 러닝 못 나가면?', answer: '라이브에 못 나온 날은 따로 인증해도 성공. 근데 라이브에 안 나오면 팀이 불리해져.' },
   { question: '하루라도 빠지면 어떻게 돼?', answer: `그 자리에서 탈락이야. 대신 첫 3일을 넘긴 뒤에 빠졌으면 다음 시즌에 한 번 무료로 다시 도전할 수 있어. 첫 3일 안에 빠지면 그냥 탈락이라, 3일은 무조건 해야 돼. 다쳐서 진단서를 낸 날은 예외고, 바쁜 날은 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개만 해도 성공이야.` },
   { question: `${COHORT7.trialDays}일 끝나면 자동으로 결제돼?`, answer: `아니. 참가비 ${PROGRAM7.feeLabel} 한 번이 끝이야. 완주한 사람에게만 정식 시즌 합류 자격이 생기고, 원하는 사람만 따로 신청하면 돼.` },
-  { question: '환불 돼?', answer: `${REFUND7.fullUntil}에 말해주면 전액 환불해줄게. 시작 후 ${REFUND7.proRataDays}일 이내에 말해주면 남은 일수만큼 일할로 돌려주고, ${REFUND7.proRataDays}일이 지나면 환불은 어려워. 자세한 건 환불정책 페이지에 있어.` },
+  { question: '환불 돼?', answer: `${REFUND7.fullUntil}에 말해주면 전액 환불해줄게. 시작 후 ${REFUND7.proRataDays}일 안에 말해주면, 그날까지 매일 미션을 다 했을 때는 전액, 빠진 날이 있으면 남은 일수만큼 일할로 돌려줘. ${REFUND7.proRataDays}일이 지나면 환불은 어려워. 자세한 건 환불정책 페이지에 있어.` },
 ];
 

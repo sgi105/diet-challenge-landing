@@ -68,6 +68,19 @@ export function NpStory() {
         <StoryBeat tag="제일 좋은 건?" hot last>
           <p className={BEAT}>내가 먹고 싶은 대로 먹어도 365일 내내 복근이 있어.</p>
           <p className={BEAT_SUB}>어디 가나 몸 좋다고 칭찬받고, 사람들이 날 리스펙해(여자애들도 나에게 훨씬 더 친절하게 대해주고 ㅋㅋ)</p>
+          {/* 12/21 Rafa: 복근 사진 + 푸시업하는데 대만 여자애들이 사진 찍자고 온 장면(B-roll 해변_푸시업 후 포징 / 여자_푸시업하는데 사진2) */}
+          <div className="grid grid-cols-2 gap-2 mt-3">
+            {[
+              { src: '/founder/abs-beach.jpg', label: '365일 복근', pos: 'object-[50%_30%]' },
+              { src: '/founder/pushup-friends.jpg', label: '푸시업하는데 사진 찍자고 옴', pos: 'object-[50%_40%]' },
+            ].map((img) => (
+              <div key={img.src} className="rounded-2xl overflow-hidden relative">
+                <img src={img.src} alt={img.label} className={`w-full aspect-[4/5] object-cover ${img.pos}`} loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <p className="absolute bottom-1.5 left-2 right-2 text-white text-[12px] font-semibold break-keep">{img.label}</p>
+              </div>
+            ))}
+          </div>
           <p className={BEAT + ' mt-3'}>내가 운동을 <span className="text-accent-green">{days}일 연속</span>했는데 뭘 못해?</p>
           <p className={BEAT_SUB}>뭐든지 할 수 있다는 자신감이 생겼어.</p>
         </StoryBeat>
