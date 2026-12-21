@@ -21,6 +21,9 @@ export const AFTER_PAY_NP = [
 // ── 6 FAQ: 실제로 받은 질문 3개 먼저(Rafa 12/21), 그다음 꼭 필요한 것만 ──
 export const FAQ_NP = [
   { question: '러닝 아예 처음인데 할 수 있어?', answer: `하루 ${PROGRAM7.minRunKm}km는 걷다 뛰다 해도 돼. 푸시업 ${PROGRAM7.minPushups}개가 힘들면 무릎 대고 해도 돼. 궁금한 건 확정 문자 받은 번호로 편하게 물어봐.` },
+  { question: '아프거나 다쳐서 못 하게 되면?', answer: `다쳐서 못 뛰는 날은 코치한테 진단서를 보내면 그날은 패스야. 다쳐서 결국 ${COHORT7.trialDays}일 완주를 못 하면 다음 챌린지에 무료로 참여할 수 있어.` },
+  { question: '러닝머신에서 뛰어도 돼?', answer: '응, 러닝머신도 인정돼. 다만 수·일 아침 7시 라이브 러닝은 GPS로 기록돼서 밖에서 뛰어야 해.' },
+  { question: '수·일 아침 라이브 러닝 못 나가면?', answer: '라이브에 못 나온 날은 따로 인증해도 성공. 근데 라이브에 안 나오면 팀이 불리해져.' },
   { question: '하루라도 빠지면 어떻게 돼?', answer: `그 자리에서 탈락이야. 대신 첫 3일을 넘긴 뒤에 빠졌으면 다음 시즌에 한 번 무료로 다시 도전할 수 있어. 첫 3일 안에 빠지면 그냥 탈락이라, 3일은 무조건 해야 돼. 다쳐서 진단서를 낸 날은 예외고, 바쁜 날은 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개만 해도 성공이야.` },
   { question: `${COHORT7.trialDays}일 끝나면 자동으로 결제돼?`, answer: `아니. 참가비 ${PROGRAM7.feeLabel} 한 번이 끝이야. 완주한 사람에게만 정식 시즌 합류 자격이 생기고, 원하는 사람만 따로 신청하면 돼.` },
   { question: '환불 돼?', answer: `${REFUND7.fullUntil}에 말해주면 전액 환불해줄게. 시작 후 ${REFUND7.proRataDays}일 이내에 말해주면 남은 일수만큼 일할로 돌려주고, ${REFUND7.proRataDays}일이 지나면 환불은 어려워. 자세한 건 환불정책 페이지에 있어.` },

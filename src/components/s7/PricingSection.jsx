@@ -25,7 +25,7 @@ export default function PricingSection({ onCTA, compact = false }) {
     <section className="px-6 py-14 max-w-lg mx-auto text-center">
       {compact ? (
         <AnimateOnScroll>
-          <h2 className="font-kr text-3xl md:text-5xl font-black text-text-primary leading-tight break-keep">이렇게 받게 돼</h2>
+          <h2 className="font-kr text-3xl md:text-5xl font-black text-text-primary leading-tight break-keep">21일 챌린지에<br />포함되어 있는 것</h2>
         </AnimateOnScroll>
       ) : (
         <AnimateOnScroll>
