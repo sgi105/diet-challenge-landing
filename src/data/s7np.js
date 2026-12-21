@@ -3,12 +3,12 @@ import { COHORT7, PROGRAM7, REFUND7 } from './season7';
 
 // ── 4 받는 것 (Pricing compact에서 씀) ──
 export const INCLUDES_NP = [
-  { icon: '👥', short: '팀 6명 배정', sub: '실력 비슷한 사람끼리', title: '실력 비슷한 팀 6명 배정', desc: '혼자 버티지 않게' },
-  { icon: '🏃', short: '맞춤 운동표', sub: '뭘 할지 고민 없이', title: '내 실력에 맞춘 운동표', desc: `${COHORT7.testDate1} 테스트 기록을 보고 페이스와 시간을 정해 줘서, 뭘 할지 고민 없이 바로 나갈 수 있게` },
-  { icon: '🏁', short: '라이브 러닝', sub: '수·일 아침 7시 + 팀 점수판', title: '매주 수·일 아침 7시 라이브 러닝 컴피티션 + 매일 팀 점수판', desc: '내가 한 게 팀 승리로 보이게' },
-  { icon: '💪', short: '실력 테스트 2번', sub: `${COHORT7.testDate1.replace(/\(.*\)/, '')} → ${COHORT7.testDate2.replace(/\(.*\)/, '')}`, title: `실력 테스트 2번 (${COHORT7.testDate1}, ${COHORT7.testDate2})`, desc: '좋아지는 걸 숫자로 보게' },
-  { icon: '📖', short: '러닝 팁 21가지', sub: '400일 연속 러닝에서 뽑은', title: '400일 연속 러닝하면서 가장 유용했던 러닝 팁 21가지', desc: '덜 힘들게, 더 오래 뛸 수 있게' },
-  { icon: '💬', short: '코치 1:1 답장', sub: '개인 메시지 하루 안에', title: '코치와 매일 소통 + 개인 메시지 하루 안에 답', desc: '막힌 채로 다음 날을 맞지 않게' },
+  { icon: '👥', short: '팀 6명 배정', sub: '혼자 버티지 않게', title: '실력 비슷한 팀 6명 배정', desc: '혼자 버티지 않게' },
+  { icon: '🏃', short: '맞춤 운동표', sub: '고민 없이 바로 나가게', title: '내 실력에 맞춘 운동표', desc: `${COHORT7.testDate1} 테스트 기록을 보고 페이스와 시간을 정해 줘서, 뭘 할지 고민 없이 바로 나갈 수 있게` },
+  { icon: '🏁', short: '라이브 러닝 배틀', sub: '내가 뛴 게 팀 승리로 보이게', title: '매주 수·일 아침 7시 라이브 러닝 컴피티션 + 매일 팀 점수판', desc: '내가 한 게 팀 승리로 보이게' },
+  { icon: '💪', short: '실력 테스트 2번', sub: '좋아진 걸 숫자로 보게', title: `실력 테스트 2번 (${COHORT7.testDate1}, ${COHORT7.testDate2})`, desc: '좋아지는 걸 숫자로 보게' },
+  { icon: '📖', short: '러닝 팁 21가지', sub: '덜 힘들게, 더 오래 뛰게', title: '400일 연속 러닝하면서 가장 유용했던 러닝 팁 21가지', desc: '덜 힘들게, 더 오래 뛸 수 있게' },
+  { icon: '💬', short: '코치 1:1 답장', sub: '막힌 채로 다음 날 안 맞게', title: '코치와 매일 소통 + 개인 메시지 하루 안에 답', desc: '막힌 채로 다음 날을 맞지 않게' },
 ];
 
 // ── 5 투자 뒤: 결제 후 흐름 (Rafa 12/21) ──

@@ -183,17 +183,18 @@ function WinMock() {
 }
 
 const ITEMS = [
-  { title: '팀에 배정되고', sub: '6명이 한 팀. 끝까지 함께 도전하는 팀원들', mock: <KakaoMock /> },
+  { title: '팀에 배정되고', sub: '6명이 한 팀. 끝까지 함께 도전하는 팀원들', mock: <KakaoMock />, hide: true },
   { title: '응원 받고', sub: '인증 올리면 팀원들이 바로 달려와', mock: <FeedMock /> },
   { title: '책임감이 생겨', sub: '누가 뛰었는지 매일 다 보여. 빠지면 티 나', mock: <DutyMock /> },
   // 시즌6은 팀 상금 없음(가인 2026-10-22) — 순위 경쟁 자체만 보여준다.
-  { title: '팀끼리 순위 경쟁까지', sub: '매일 팀 점수가 쌓이고 마지막 날 최종 순위가 나와', mock: <WinMock /> },
+  { title: '팀끼리 순위 경쟁까지', sub: '매일 팀 점수가 쌓이고 마지막 날 최종 순위가 나와', mock: <WinMock />, hide: true },
 ];
 
 export default function TogetherMockups() {
   return (
     <div className="space-y-7">
-      {ITEMS.map(({ title, sub, mock }) => (
+      {/* 12/21 Rafa: 2칸만(응원 · 책임감). 팀 배정 · 순위는 로드맵 1단계 WHITE vs BLUE 도식과 겹침 */}
+      {ITEMS.filter((it) => !it.hide).map(({ title, sub, mock }) => (
         <AnimateOnScroll key={title}>
           <div className="flex items-center gap-2.5">
             <span className="w-[26px] h-[26px] rounded-full bg-accent-green text-bg-primary text-[13px] font-black flex items-center justify-center shrink-0">✓</span>

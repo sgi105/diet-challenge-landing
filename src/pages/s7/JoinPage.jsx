@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 import Footer from '../../components/layout/Footer';
-import { COHORT7, PROGRAM7, REFUND7, SCHEDULE7 } from '../../data/season7';
+import { COHORT7, PROGRAM7, REFUND7 } from '../../data/season7';
+import { INCLUDES_NP, AFTER_PAY_NP } from '../../data/s7np';
 import { createWidgets, newOrderId, TOSS_IS_TEST } from '../../lib/tossPayments';
 import { countApplicantsPublic } from '../../lib/applyApi';
 
@@ -10,13 +11,6 @@ import { countApplicantsPublic } from '../../lib/applyApi';
 // 실제 상품 페이지다: 여기서 결제하면 시즌7 참가가 확정된다(모집 오픈 전 사전 참가 확정).
 // 카드사 심사 요건: 상품명·가격·제공 기간·환불정책(결제 버튼 바로 위)·약관 동의·비회원 결제·사업자 정보(푸터).
 // 결제 승인은 서버(api/toss-confirm)에서 한다 — 금액은 서버가 다시 대조한다.
-const INCLUDES = [
-  `${COHORT7.teamSize}명 한 팀 배정 · BLUE / WHITE 두 진영 · 매주 팀 대결`,
-  `매일 프로그램(러닝 10분부터 매주 5분씩) · 최소 인증 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개 · 앱 점수판 · 팀 피드`,
-  `실력 테스트 2번 · ${COHORT7.testDate1} · ${COHORT7.testDate2}`,
-  '코치와 매일 소통 · 개인 메시지 하루 안에 답',
-];
-
 function normalizePhone(v) {
   return String(v || '').replace(/\D/g, '').slice(0, 11);
 }
@@ -106,48 +100,56 @@ export default function JoinPage() {
             <p className="text-text-secondary mt-1 break-keep">이 페이지 결제는 테스트라 실제로 결제되지 않고 참가도 확정되지 않아. 결제가 열리면 <Link to="/notify" className="underline">오픈 알림</Link>으로 제일 먼저 알려줄게.</p>
           </div>
         )}
-        <p className="text-accent-green text-[11px] font-black tracking-widest">TARZAN 시즌7</p>
-        <h1 className="font-kr text-[28px] font-black text-text-primary leading-tight mt-2 break-keep">
-          {COHORT7.trialDays}일 팀 챌린지<br />{COHORT7.teamSize}명이 한 팀, {COHORT7.trialDays}일 연속
-        </h1>
-        <p className="text-text-secondary text-sm font-bold mt-2">결제하면 바로 시즌7 참가 확정 · 선발 없음</p>
+        {/* 12/21 Rafa "결제 페이지가 너무 이상, 심플하게" → 랜딩과 같은 말로 4덩어리: 상품·가격 / 포함 / 결제 후 흐름 / 입력·결제.
+            카드사 심사 요건(상품명·가격·제공 기간·환불정책·약관 동의·사업자 정보)은 그대로 둔다. */}
+        <p className="text-accent-green text-[12px] font-black tracking-widest">TARZAN 시즌7</p>
+        <h1 className="font-kr text-[28px] font-black text-text-primary leading-tight mt-2 break-keep">{COHORT7.trialDays}일 팀 챌린지 참가</h1>
 
-        {/* 상품 정보 */}
-        <section className="bg-bg-card rounded-[20px] p-5 mt-6 shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
-          <div className="flex items-baseline justify-between border-b border-black/10 pb-3">
-            <p className="text-card-ink font-black">{PROGRAM7.feeGoodName}</p>
-          </div>
-          <dl className="text-sm mt-3 space-y-2">
-            <div className="flex justify-between"><dt className="text-card-ink-muted">제공 기간</dt><dd className="text-card-ink font-bold">{COHORT7.startDate} - {COHORT7.finalDate} ({COHORT7.durationDays}일)</dd></div>
-            <div className="flex justify-between"><dt className="text-card-ink-muted">진행 방식</dt><dd className="text-card-ink font-bold">100% 온라인 (전용 앱)</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-card-ink-muted shrink-0">규칙</dt><dd className="text-card-ink font-bold text-right break-keep">21일 매일 인증 (바쁜 날은 1km + 푸시업 10개)</dd></div>
-            <div className="flex justify-between"><dt className="text-card-ink-muted">정원</dt><dd className="text-card-ink font-bold">{COHORT7.totalSpots}명 (선착순)</dd></div>
-            <div className="flex justify-between"><dt className="text-card-ink-muted">참가비</dt><dd className="text-card-ink font-black text-lg">{PROGRAM7.fee.toLocaleString()}원</dd></div>
+        {/* 상품 · 가격 */}
+        <section className="bg-bg-card rounded-[20px] p-5 mt-5 shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
+          <p className="text-card-ink-muted text-[13px] font-bold">{PROGRAM7.feeGoodName}</p>
+          <p className="font-kr text-[34px] font-black text-bg-primary leading-none mt-1.5">{PROGRAM7.fee.toLocaleString()}원</p>
+          <p className="text-card-ink-muted text-[13px] font-semibold mt-1.5">한 번 내면 끝 · 자동 결제 없음</p>
+          <dl className="text-[14px] mt-4 pt-3 border-t border-black/10 space-y-2">
+            <div className="flex justify-between gap-3"><dt className="text-card-ink-muted shrink-0">기간</dt><dd className="text-card-ink font-bold text-right">{COHORT7.startDate} - {COHORT7.finalDate}</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-card-ink-muted shrink-0">방식</dt><dd className="text-card-ink font-bold text-right">100% 온라인 (전용 앱)</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-card-ink-muted shrink-0">규칙</dt><dd className="text-card-ink font-bold text-right break-keep">21일 매일 인증</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-card-ink-muted shrink-0">정원</dt><dd className="text-card-ink font-bold text-right">{COHORT7.totalSpots}명 선착순</dd></div>
           </dl>
-          <ul className="mt-4 space-y-1.5 text-sm text-card-ink">
-            {INCLUDES.map((t) => <li key={t}>✓ {t}</li>)}
-          </ul>
-          <p className="text-card-ink-muted text-xs mt-3">일회성 결제 · 자동 결제 없음 · 완주한 사람에게만 정식 시즌 합류 자격(원하는 사람만 따로 신청)</p>
         </section>
 
-        {/* 일정 */}
+        {/* 포함된 것 — 랜딩 「21일 챌린지에 포함되어 있는 것」과 같은 목록 */}
         <section className="mt-6">
-          <p className="text-text-muted text-[11px] font-extrabold tracking-widest mb-2">일정</p>
-          <div className="space-y-1.5 text-sm">
-            {SCHEDULE7.filter((s) => s.label !== '모집 마감').map((s) => (
-              <div key={s.label} className="flex justify-between"><span className="text-text-secondary">{s.label}</span><span className="text-text-primary font-bold">{s.value}</span></div>
+          <p className="text-text-secondary text-[12px] font-black tracking-widest mb-2">포함된 것</p>
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
+            {INCLUDES_NP.map((it) => (
+              <li key={it.short} className="text-text-primary text-[14px] font-bold flex items-center gap-1.5"><span>{it.icon}</span>{it.short}</li>
             ))}
-          </div>
+          </ul>
+        </section>
+
+        {/* 결제 후 흐름 */}
+        <section className="mt-6">
+          <p className="text-text-secondary text-[12px] font-black tracking-widest mb-2">결제하면</p>
+          <ol className="space-y-1.5">
+            {AFTER_PAY_NP.map((s, k) => (
+              <li key={s.what} className="flex items-center gap-2.5 text-[14px]">
+                <span className="w-5 h-5 rounded-full bg-accent-green text-bg-primary text-[11px] font-black flex items-center justify-center shrink-0">{k + 1}</span>
+                <span className="text-text-secondary font-semibold w-16 shrink-0">{s.when}</span>
+                <span className="text-text-primary font-bold">{s.what}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* 참가자 정보 */}
         <section className="mt-8 space-y-3">
-          <p className="text-text-muted text-[11px] font-extrabold tracking-widest">참가자 정보</p>
+          <p className="text-text-secondary text-[12px] font-black tracking-widest">참가자 정보</p>
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="이름" autoComplete="name"
             className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-text-primary placeholder:text-text-muted outline-none focus:border-accent-green" />
           <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="휴대폰 번호 (010...)" inputMode="numeric" autoComplete="tel"
             className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-text-primary placeholder:text-text-muted outline-none focus:border-accent-green" />
-          <p className="text-text-muted text-xs">참가 확정 문자와 앱 다운로드 링크를 이 번호로 보낼게. 국내 휴대폰 번호만 돼.</p>
+          <p className="text-text-secondary text-[12px]">확정 문자와 앱 링크를 이 번호로 보낼게. 국내 번호만 돼.</p>
         </section>
 
         {/* 결제수단 · 토스 약관 */}

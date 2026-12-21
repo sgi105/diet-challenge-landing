@@ -120,10 +120,11 @@ export function NpTogetherProof() {
 
 // ── 2-1 왜 매일이야 (Rafa 12/21 설명 그대로) — 「하루라도 빠지면 끝」을 벌칙이 아니라 이 챌린지가 되는 이유로 보여준다. ──
 // 12/21 Rafa "질문이 너무 작고 예시가 너무 많다, 너무 길다" → 질문을 큰 제목으로, 핑계 3개 · 대처 2개만.
-const EXCUSES = ['오늘 비 오니까 내일 하자', '오늘 야근하니까 내일 하자', '아직 근육통 있으니까 내일 하자'];
-const HOWS = [
-  ['비가 오면', '비 안 맞고 뛸 수 있는 데는 어디지?'],
-  ['저녁에 약속이 있으면', '오늘 아침에 뛰고 나가야겠다'],
+// 12/21 Rafa: 제목 「주 3회 운동이 목표면 / 매일 운동이 목표면」, 같은 상황끼리 1:1 짝. 문장은 Rafa 원문.
+const PAIRS = [
+  ['비 오는 날', '오늘 비 오니까 내일 하자', '비 안 맞고 뛸 수 있는 데는 어디지?'],
+  ['컨디션 안 좋은 날', '컨디션 안 좋으니까 내일 하자', '오늘은 페이스를 낮춰서 뛰어야겠다'],
+  ['저녁 약속 있는 날', '친구랑 약속 있으니까 내일 하자', '오늘 아침에 뛰고 나가야겠다'],
 ];
 export function WhyDailySection() {
   return (
@@ -135,24 +136,20 @@ export function WhyDailySection() {
         </p>
       </AnimateOnScroll>
       <AnimateOnScroll className="mt-6">
-        <div className="grid grid-cols-2 gap-2">
-          <div className="bg-white/[0.08] border border-white/15 rounded-[20px] p-3.5">
-            <p className="text-text-secondary text-[12px] font-black mb-2">주 3~4번이면</p>
-            <ul className="space-y-1.5">
-              {EXCUSES.map((e) => <li key={e} className="text-text-secondary text-[14px] font-semibold leading-snug line-through decoration-white/50 break-keep">“{e}”</li>)}
-            </ul>
-          </div>
-          <div className="bg-bg-card rounded-[20px] p-3.5">
-            <p className="text-card-ink-muted text-[12px] font-black mb-2">무조건 매일이면</p>
-            <ul className="space-y-2">
-              {HOWS.map(([when, how]) => (
-                <li key={when} className="text-[14px] leading-snug break-keep">
-                  <b className="text-card-ink">{when}</b>
-                  <span className="block text-bg-primary font-bold">“{how}”</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="grid grid-cols-2 gap-2 mb-2">
+          <p className="text-text-secondary text-[13px] font-black text-center">주 3회 운동이 목표면</p>
+          <p className="text-accent-green text-[13px] font-black text-center">매일 운동이 목표면</p>
+        </div>
+        <div className="space-y-2">
+          {PAIRS.map(([when, excuse, how]) => (
+            <div key={when}>
+              <p className="text-text-primary text-[12px] font-bold mb-1">{when}</p>
+              <div className="grid grid-cols-2 gap-2">
+                <p className="bg-white/[0.08] border border-white/15 rounded-2xl p-3 text-text-secondary text-[14px] font-semibold leading-snug line-through decoration-white/50 break-keep">“{excuse}”</p>
+                <p className="bg-bg-card rounded-2xl p-3 text-bg-primary text-[14px] font-bold leading-snug break-keep">“{how}”</p>
+              </div>
+            </div>
+          ))}
         </div>
       </AnimateOnScroll>
       <AnimateOnScroll className="mt-6">
@@ -190,10 +187,6 @@ function TeamViz() {
         <span className="font-display text-[22px] text-bg-primary shrink-0">VS</span>
         <TeamSide name="BLUE" />
       </div>
-      <div className="flex flex-wrap gap-1.5 mt-2.5">
-        <span className="rounded-full bg-bg-primary text-white text-[12px] font-black px-2.5 py-1">⚔️ 매주 팀 대결</span>
-        <span className="rounded-full bg-accent-green text-bg-primary text-[12px] font-black px-2.5 py-1">🔴 수·일 07:00 라이브 러닝</span>
-      </div>
     </div>
   );
 }
@@ -222,15 +215,15 @@ function StreakViz() {
 const PHASES = [
   {
     label: '1단계', title: '팀 6명, 매주 펼쳐지는 팀 경쟁', viz: <TeamViz />,
-    desc: <>나 혼자 안 하면 민폐. 정말 하기 싫은 날에도 팀에게 쪽팔리지 않게 운동하러 나가는 나를 발견할 거야.</>,
+    desc: <><b className="text-card-ink">수·일 오전 7시마다 펼쳐지는 라이브 러닝 배틀.</b> 나 혼자 안 하면 민폐. 정말 하기 싫은 날에도 팀에게 쪽팔리지 않게 운동하러 나가는 나를 발견할 거야.</>,
   },
   {
     label: '2단계', title: '숫자로 보이는 내 피지컬 레벨업', viz: <LevelViz />,
-    desc: <>{COHORT7.testDate1}에 잰 걸 {COHORT7.testDate2}에 다시 재.</>,
+    desc: <>21일 뒤, 내 피지컬이 좋아진 걸 숫자로 증명해 봐.</>,
   },
   {
     label: '3단계', title: `${COHORT7.trialDays}일 연속 완주`, viz: <StreakViz />,
-    desc: <>100일까지 가는 운동 습관의 시작.</>, highlight: true,
+    desc: <>100일까지 가는 운동 습관의 시작. 여기까지 왔으면 몸이 좋아질 수밖에 없다.</>, highlight: true,
   },
 ];
 const RULES = [
@@ -285,13 +278,10 @@ export function NpBodyProof() {
     <section className="px-6 pb-10 max-w-lg mx-auto">
       {/* 12/21 Rafa "몸 좋아지는 사진 추가" → 지금 몸 사진 2장. BEFORE는 맨 위 영상에 이미 있어서 안 넣음(Rafa 12/21) */}
       <AnimateOnScroll>
-        <div className="grid grid-cols-2 gap-2 mb-5">
-          {[['/founder/bali-body3.jpg', '지금 내 몸 · 발리', true], ['/founder/bodyprofile0.webp', '바디프로필', false]].map(([src, label, acc]) => (
-            <div key={label} className="relative rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
-              <img src={src} alt={`발리타잔 ${label}`} className="w-full aspect-[3/4] object-cover object-top" loading="lazy" />
-              <span className={`absolute top-2 left-2 rounded-full px-2.5 py-1 text-[12px] font-black ${acc ? 'bg-accent-green text-bg-primary' : 'bg-black/60 text-white'}`}>{label}</span>
-            </div>
-          ))}
+        {/* 12/21 Rafa: 「몸이 좋아질 수밖에 없어」 사진은 발리 사진 한 장만 */}
+        <div className="relative rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.25)] mb-5">
+          <img src="/founder/bali-body3.jpg" alt="발리타잔과 친구들, 발리" className="w-full aspect-square object-cover object-[50%_78%]" loading="lazy" />
+          <span className="absolute top-3 left-3 rounded-full px-3 py-1 text-[12px] font-black bg-accent-green text-bg-primary">몸이 좋아질 수밖에 없어</span>
         </div>
       </AnimateOnScroll>
       <AnimateOnScroll>
