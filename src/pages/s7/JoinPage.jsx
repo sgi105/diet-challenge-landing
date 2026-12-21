@@ -225,6 +225,17 @@ export default function JoinPage() {
             <div id="toss-agreement" />
           </section>
 
+          {/* 결제 후 흐름 1·2·3 — 버튼 누르기 전에 「결제하면 뭐가 되지?」를 없애려고 버튼 위에(12/21 Rafa). 환불 줄은 법상 버튼 바로 위라 그 위에 둔다. */}
+          <ol className="mt-4 space-y-1.5 px-1">
+            {AFTER_PAY_NP.map((s, k) => (
+              <li key={s.what} className="flex items-center gap-2.5 text-[13px]">
+                <span className="w-5 h-5 rounded-full bg-accent-green text-bg-primary text-[11px] font-black flex items-center justify-center shrink-0">{k + 1}</span>
+                <span className="text-text-secondary font-semibold w-16 shrink-0">{s.when}</span>
+                <span className="text-text-primary font-bold">{s.what}</span>
+              </li>
+            ))}
+          </ol>
+
           {/* 환불정책 — 결제 버튼 바로 위에 명확히 표시(전자상거래법 제17조 제6항). 박스 없이 작은 글씨로. */}
           <div className="mt-5 px-1 text-[13px] text-text-secondary">
             <p className="break-keep"><b className="text-text-primary">환불</b> · {REFUND7.fullUntil} 전액 · 시작 후 {REFUND7.proRataDays}일까지 매일 미션 완수 시 전액(아니면 일할) · 그 뒤 불가</p>
@@ -243,16 +254,6 @@ export default function JoinPage() {
           >
             {soldOut ? '정원 마감' : paying ? '결제창 여는 중…' : `${PROGRAM7.fee.toLocaleString()}원 결제하고 참가 확정`}
           </button>
-          {/* 결제 후 흐름 1·2·3 — 결제 버튼 바로 아래(12/21 Rafa 「결제하면 어떻게 되는지 1·2·3 꼭」) */}
-          <ol className="mt-4 space-y-1.5 px-1">
-            {AFTER_PAY_NP.map((s, k) => (
-              <li key={s.what} className="flex items-center gap-2.5 text-[13px]">
-                <span className="w-5 h-5 rounded-full bg-accent-green text-bg-primary text-[11px] font-black flex items-center justify-center shrink-0">{k + 1}</span>
-                <span className="text-text-secondary font-semibold w-16 shrink-0">{s.when}</span>
-                <span className="text-text-primary font-bold">{s.what}</span>
-              </li>
-            ))}
-          </ol>
           {PREVIEW_PAY && <p className="text-accent-orange text-xs font-bold text-center mt-2">검토용 미리보기 화면이라 결제 버튼이 막혀 있어.</p>}
           {!ready && !error && <p className="text-text-muted text-xs text-center mt-2">결제수단 불러오는 중…</p>}
         </div>
