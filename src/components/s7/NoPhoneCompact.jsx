@@ -2,6 +2,7 @@ import AnimateOnScroll from '../ui/AnimateOnScroll';
 import Button from '../ui/Button';
 import { COHORT7, PROGRAM7 } from '../../data/season7';
 import { useApplicantCount } from '../../hooks/useApplicantCount';
+import { CompareChart, ShakeClip } from './PainPointSection';
 
 // 노폰 오퍼 7섹션 순서 시안(?np=1) — 2026-12-21 Rafa 인터뷰 답을 그대로 옮김(landing-copy-voice 8: 사용자 문장 그대로).
 // 원문 구조: 1 이야기 → 2 결과 + "이렇게 해낼 거야" → 3 로드맵 → 4 받는 것 → 5 투자는? → 6 보너스·FAQ → 7 왜 오늘
@@ -17,39 +18,39 @@ export function NpStory() {
     <section className="px-6 py-14 max-w-lg mx-auto">
       <AnimateOnScroll>
         <h2 className={H2}>나도 13년 동안<br />몸 못 만들었어.</h2>
+        <ShakeClip />
       </AnimateOnScroll>
       <AnimateOnScroll>
         <div className="bg-bg-card rounded-3xl p-6 mt-6 shadow-[0_20px_60px_rgba(0,0,0,0.15)] space-y-4 text-card-ink-muted text-[15px] leading-relaxed break-keep">
           <p>13년 동안 운동을 꾸준히 못 했어. "이번엔 진짜!!!" 하고 바로 작심삼일.</p>
           <p>
-            그런데 팀원들이랑 하이록스를 같이 나가기로 하고 준비를 시작한 날, <b className="text-card-ink">모든 게 바뀌었어.</b>{' '}
+            그런데 2025년, 팀원들이랑 하이록스를 같이 나가기로 하고 준비를 시작한 날, <b className="text-card-ink">모든 게 바뀌었어.</b>{' '}
             운동을 혼자 하는 게 아니라 팀원들이랑 같이 하고, 대회 출전을 준비하니까 너무 재밌고 열심히 하게 되더라.
           </p>
           <p>그때 <b className="text-bg-primary">180일 연속</b>으로 운동하고, 하이록스에서 <b className="text-bg-primary">버피 테스트 1등</b>까지 했어.</p>
-          <p>결국 결정적으로 도움이 된 건 두 가지였어. <b className="text-card-ink">사람들이랑 같이 준비했다는 거</b>, 그리고 <b className="text-card-ink">하루도 안 빠지고 매일 한다는 마인드.</b></p>
           <div className="flex gap-2 overflow-x-auto -mx-1 px-1 pb-1" style={{ scrollbarWidth: 'none' }}>
             {[
               { src: '/founder/hyrox.jpg', label: 'HYROX' },
               { src: '/founder/hyrox_rank.png', label: '버피 1등' },
               { src: '/founder/marathon.png', label: '100K 울트라' },
-              { src: '/founder/bodyprofile0.webp', label: '바디프로필' },
             ].map((img) => (
-              <div key={img.label} className="shrink-0 w-24 rounded-2xl overflow-hidden relative">
+              <div key={img.label} className="shrink-0 w-32 rounded-2xl overflow-hidden relative">
                 <img src={img.src} alt={img.label} className="w-full aspect-square object-cover object-top" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <p className="absolute bottom-1.5 left-2 text-white text-[10px] font-semibold">{img.label}</p>
+                <p className="absolute bottom-1.5 left-2 text-white text-[12px] font-semibold">{img.label}</p>
               </div>
             ))}
           </div>
           <p>
             지금은 매일 아침 러닝과 푸시업으로 하루를 시작해. 뛰고 땀 흘리는 와중에 기분이 다운되는 건 물리적으로 불가하거든?
-            아무리 힘든날도 운동하고 나면 졸라 파이팅 넘치게 하루를 뿌실 준비가 되는 거지
+            아무리 힘든 날도 운동하고 나면 졸라 파이팅 넘치게 하루를 뿌실 준비가 되는 거지.
           </p>
           <p>
             <b className="text-card-ink">그리고 제일 좋은 건?</b> 내가 먹고 싶은 대로 먹어도 365일 내내 복근이 있어.
             어디 가나 몸 좋다고 칭찬받고, 사람들이 날 리스펙해(여자애들도 나에게 훨씬 더 친절하게 대해주고 ㅋㅋ)
             내가 운동을 <b className="text-bg-primary">{days}일 연속</b>했는데 뭘 못해? 뭐든지 할 수 있다는 자신감이 생겼어.
           </p>
+          <p className="pt-3 border-t border-black/10">결국 결정적으로 도움이 된 건 두 가지였어. <b className="text-card-ink">사람들이랑 같이 준비했다는 거</b>, 그리고 <b className="text-card-ink">하루도 안 빠지고 매일 한다는 마인드.</b></p>
         </div>
       </AnimateOnScroll>
     </section>
@@ -61,7 +62,7 @@ export function OutcomeSection() {
   return (
     <section className="px-6 pt-14 pb-4 max-w-lg mx-auto text-center">
       <AnimateOnScroll>
-        <p className="text-accent-green text-[11px] font-black tracking-widest mb-3">
+        <p className="text-accent-green text-[12px] font-black tracking-widest mb-3">
           우리 목표 · {COHORT7.startDate} - {COHORT7.finalDate}
         </p>
         <h2 className={H2}>
@@ -71,6 +72,21 @@ export function OutcomeSection() {
         <p className="text-text-secondary text-[15px] font-semibold leading-relaxed mt-4 break-keep">
           계속 못 하다가, {COHORT7.trialDays}일 연속으로 운동했다는 그 사실.<br />그게 이번 목표야.
         </p>
+      </AnimateOnScroll>
+    </section>
+  );
+}
+
+// ── 증거: 같이 하면 결국 하게 돼 (옛 구성 공감 섹션의 그래프를 다시 씀, Rafa 12/21 "비주얼 다시 넣자") ──
+export function NpTogetherProof() {
+  return (
+    <section className="px-6 pt-4 pb-10 max-w-lg mx-auto text-center">
+      <AnimateOnScroll>
+        <p className="font-sans font-normal text-[40px] leading-[1.1] text-text-primary">같이 하면,</p>
+        <p className="font-sans font-normal text-[40px] leading-[1.1] text-accent-green mt-1">결국 하게 돼.</p>
+      </AnimateOnScroll>
+      <AnimateOnScroll className="mt-6">
+        <CompareChart />
       </AnimateOnScroll>
     </section>
   );
@@ -87,7 +103,7 @@ export function WhyDailySection() {
   return (
     <section className="px-6 pt-6 pb-10 max-w-lg mx-auto">
       <AnimateOnScroll>
-        <p className="text-accent-green text-[11px] font-black tracking-widest mb-3 text-center">왜 하루도 안 빠져야 해?</p>
+        <p className="text-accent-green text-[12px] font-black tracking-widest mb-3 text-center">왜 하루도 안 빠져야 해?</p>
         <h2 className={H2 + ' text-center'}>할까 말까가 아니라<br /><span className="text-accent-green">어떻게 할까</span></h2>
         <p className="text-text-secondary text-[15px] font-semibold leading-relaxed mt-4 text-center break-keep">
           매일 하면 매일 고민을 안 하게 되고 핑계를 안 대게 돼.
@@ -95,16 +111,16 @@ export function WhyDailySection() {
       </AnimateOnScroll>
       <AnimateOnScroll className="mt-6">
         <div className="bg-white/[0.06] border border-white/15 rounded-[20px] p-4">
-          <p className="text-text-muted text-[11px] font-black tracking-widest mb-2">주 3번, 주 4번이면</p>
+          <p className="text-text-secondary text-[12px] font-black tracking-widest mb-2">주 3번, 주 4번이면</p>
           <ul className="space-y-1">
             {EXCUSES.map((e) => <li key={e} className="text-text-secondary text-[14px] font-semibold line-through decoration-white/40 break-keep">“{e}”</li>)}
           </ul>
-          <p className="text-text-muted text-[12px] font-semibold mt-2 break-keep">이런저런 핑계로 굉장히 미루게 될 확률이 높아.</p>
+          <p className="text-text-secondary text-[12px] font-semibold mt-2 break-keep">이런저런 핑계로 굉장히 미루게 될 확률이 높아.</p>
         </div>
       </AnimateOnScroll>
       <AnimateOnScroll className="mt-3">
         <div className="bg-bg-card rounded-[20px] p-4 shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
-          <p className="text-card-ink-faint text-[11px] font-black tracking-widest mb-2.5">무조건 매일이면</p>
+          <p className="text-card-ink-muted text-[12px] font-black tracking-widest mb-2.5">무조건 매일이면</p>
           <ul className="space-y-2.5">
             {HOWS.map(([when, how]) => (
               <li key={when} className="text-[14px] leading-snug break-keep">
@@ -127,20 +143,63 @@ export function WhyDailySection() {
 }
 
 // ── 3 로드맵 (Rafa 12/21 확정: 1 팀+라이브 게임 · 2 피지컬 레벨업 · 3 21일 완주) ──
+// 12/21 Rafa "글이 많고 비주얼이 없다" → 단계마다 그림 하나(팀 6명 · 기록 전후 · 21칸) + 글은 Rafa 문장만 짧게.
+//   5km 기록 섹션(PaceResultSection)은 "별로 안 중요" → 빼고, 실제 기록 1건(정ㅇ회)을 2단계 그림으로 씀.
+const TEAM = [['하', 'bg-orange-500'], ['지', 'bg-blue-500'], ['서', 'bg-emerald-500'], ['민', 'bg-purple-500'], ['도', 'bg-amber-500'], ['나', 'bg-pink-500']];
+function TeamViz() {
+  return (
+    <div className="mt-3">
+      <div className="flex -space-x-2">
+        {TEAM.map(([n, c]) => <span key={n} className={`w-9 h-9 rounded-full ${c} text-white text-[13px] font-black flex items-center justify-center ring-2 ring-white`}>{n}</span>)}
+      </div>
+      <div className="flex flex-wrap gap-1.5 mt-2.5">
+        <span className="rounded-full bg-bg-primary text-white text-[12px] font-black px-2.5 py-1">📊 매일 팀 점수</span>
+        <span className="rounded-full bg-accent-green text-bg-primary text-[12px] font-black px-2.5 py-1">🔴 수·일 07:00 라이브 러닝</span>
+      </div>
+      <p className="text-card-ink-muted text-[12px] font-semibold mt-1.5 break-keep">라이브 못 나온 날은 따로 인증해도 성공. 대신 팀이 불리해져.</p>
+    </div>
+  );
+}
+function LevelViz() {
+  return (
+    <div className="mt-3 rounded-xl bg-bg-primary/[0.06] px-3 py-2.5">
+      <p className="text-card-ink-muted text-[12px] font-bold">지난 기수 정ㅇ회 · 5km 환산</p>
+      <p className="flex items-baseline gap-2 mt-0.5 tabular-nums">
+        <span className="font-display text-[24px] text-card-ink-muted">32:29</span>
+        <span className="text-accent-green font-black">→</span>
+        <span className="font-display text-[34px] text-bg-primary leading-none">23:37</span>
+        <span className="ml-auto rounded-full bg-accent-green text-bg-primary text-[12px] font-black px-2 py-0.5">−8분 52초</span>
+      </p>
+    </div>
+  );
+}
+function StreakViz() {
+  return (
+    <div className="mt-3 grid grid-cols-7 gap-1.5 max-w-[220px]">
+      {Array.from({ length: COHORT7.trialDays }, (_, k) => (
+        <span key={k} className="aspect-square rounded-md bg-bg-primary text-accent-green text-[12px] font-black flex items-center justify-center">{k === COHORT7.trialDays - 1 ? '🏁' : '✓'}</span>
+      ))}
+    </div>
+  );
+}
 const PHASES = [
   {
-    label: '1단계', title: '함께 도전할 내 팀 6명',
-    desc: <>매일 팀 점수 경쟁, 그리고 매주 수·일 아침 7시 다 같이 뛰는 <b>라이브 러닝 컴피티션</b>. 함께해서 훨씬 더 재밌고, 나 혼자 안 하면 민폐. 정말 하기 싫은 날에도 팀에게 쪽팔리지 않게 운동하러 나가는 나를 발견할 거야.</>,
-    note: '라이브에 못 나온 날은 따로 인증해도 성공. 근데 라이브에 안 나오면 팀이 불리해져.',
+    label: '1단계', title: '함께 도전할 내 팀 6명', viz: <TeamViz />,
+    desc: <>나 혼자 안 하면 민폐. 정말 하기 싫은 날에도 팀에게 쪽팔리지 않게 운동하러 나가는 나를 발견할 거야.</>,
   },
   {
-    label: '2단계', title: '숫자로 보이는 내 피지컬 레벨업',
-    desc: <>{COHORT7.testDate1}에 잰 종목을 {COHORT7.testDate2}에 다시 재서, 내 피지컬이 좋아지는 걸 숫자로 증명해 봐.</>,
+    label: '2단계', title: '숫자로 보이는 내 피지컬 레벨업', viz: <LevelViz />,
+    desc: <>{COHORT7.testDate1}에 잰 걸 {COHORT7.testDate2}에 다시 재.</>,
   },
   {
-    label: '3단계', title: `${COHORT7.trialDays}일 연속 완주`,
-    desc: <>100일까지 가는 운동 습관의 시작. 여기까지 왔으면 몸이 좋아질 수밖에 없다.</>, highlight: true,
+    label: '3단계', title: `${COHORT7.trialDays}일 연속 완주`, viz: <StreakViz />,
+    desc: <>100일까지 가는 운동 습관의 시작.</>, highlight: true,
   },
+];
+const RULES = [
+  ['🏃', '바쁜 날', `러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개면 성공`],
+  ['🩹', '다친 날', '진단서 내면 패스'],
+  ['🔁', '3일 넘기고 탈락', '다음 시즌 무료 재도전 1번'],
 ];
 export function RoadmapSection() {
   return (
@@ -150,21 +209,27 @@ export function RoadmapSection() {
         <div className="space-y-2">
           {PHASES.map((w) => (
             <div key={w.label} className={`rounded-2xl p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${w.highlight ? 'bg-accent-green text-bg-primary' : 'bg-bg-card text-card-ink'}`}>
-              <p className={`text-[11px] font-extrabold tracking-widest ${w.highlight ? 'text-bg-primary/80' : 'text-card-ink-faint'}`}>{w.label}</p>
+              <p className={`text-[12px] font-extrabold tracking-widest ${w.highlight ? 'text-bg-primary/80' : 'text-card-ink-muted'}`}>{w.label}</p>
               <p className={`font-black text-[17px] leading-tight mt-1 break-keep ${w.highlight ? 'text-bg-primary' : 'text-card-ink'}`}>{w.title}</p>
-              <p className={`text-sm leading-relaxed mt-1.5 break-keep ${w.highlight ? 'text-bg-primary/85' : 'text-card-ink-muted'}`}>{w.desc}</p>
-              {w.note && <p className="text-[12px] font-semibold text-card-ink-faint mt-2 break-keep">{w.note}</p>}
+              {w.viz}
+              <p className={`text-sm leading-relaxed mt-2.5 break-keep ${w.highlight ? 'text-bg-primary/85' : 'text-card-ink-muted'}`}>{w.desc}</p>
             </div>
           ))}
         </div>
       </AnimateOnScroll>
       <AnimateOnScroll className="mt-4">
         <div className="bg-white/[0.06] border border-white/15 rounded-[20px] p-4">
-          <p className="text-accent-green text-[11px] font-black tracking-widest mb-2">규칙은 하나</p>
-          <p className="text-text-primary text-[15px] font-black leading-snug break-keep">{COHORT7.trialDays}일 연속. 하루라도 빠지면 끝.</p>
-          <p className="text-text-secondary text-[13px] font-semibold leading-relaxed mt-1 break-keep">
-            바쁘고 아픈 날은 러닝 {PROGRAM7.minRunKm}km + 푸시업 {PROGRAM7.minPushups}개만 인증하면 그날은 성공. 다쳐서 못 뛰는 날은 진단서 내면 패스. 첫 3일을 넘기고 빠지면 다음 시즌에 한 번 무료로 다시 도전할 수 있어.
-          </p>
+          <p className="text-accent-green text-[12px] font-black tracking-widest mb-1.5">규칙은 하나</p>
+          <p className="text-text-primary text-[18px] font-black leading-snug break-keep">{COHORT7.trialDays}일 연속. 하루라도 빠지면 끝.</p>
+          <ul className="mt-3 space-y-2">
+            {RULES.map(([ic, k, v]) => (
+              <li key={k} className="flex items-center gap-2.5 text-[13px] break-keep">
+                <span className="w-8 h-8 shrink-0 rounded-full bg-white/10 flex items-center justify-center text-[15px]">{ic}</span>
+                <span className="text-text-secondary font-bold w-[92px] shrink-0">{k}</span>
+                <span className="text-text-primary font-bold">{v}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </AnimateOnScroll>
     </section>
@@ -181,18 +246,29 @@ export function NpBodyProof() {
   ];
   return (
     <section className="px-6 pb-10 max-w-lg mx-auto">
+      {/* 12/21 Rafa "몸 좋아지는 사진 추가" → 지금 몸 사진 2장. BEFORE는 맨 위 영상에 이미 있어서 안 넣음(Rafa 12/21) */}
       <AnimateOnScroll>
-        <p className="text-text-muted text-xs font-bold tracking-widest mb-2">지난 멤버 앱 체중 기록</p>
-        <div className="grid grid-cols-2 gap-2">
-          {items.map((it) => (
-            <div key={it.who} className="bg-bg-card rounded-2xl p-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
-              <p className="text-card-ink-faint text-[11px] font-bold">{it.who}</p>
-              <p className="font-kr text-[26px] font-black text-bg-primary leading-none mt-1.5 tabular-nums">{it.cut}</p>
-              <p className="text-card-ink-muted text-[11px] font-semibold mt-1.5 tabular-nums">{it.detail}</p>
+        <div className="grid grid-cols-2 gap-2 mb-5">
+          {[['/founder/bodyprofile2.png', '지금 내 몸', true], ['/founder/bodyprofile0.webp', '바디프로필', false]].map(([src, label, acc]) => (
+            <div key={label} className="relative rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
+              <img src={src} alt={`발리타잔 ${label}`} className="w-full aspect-[3/4] object-cover object-top" loading="lazy" />
+              <span className={`absolute top-2 left-2 rounded-full px-2.5 py-1 text-[12px] font-black ${acc ? 'bg-accent-green text-bg-primary' : 'bg-black/60 text-white'}`}>{label}</span>
             </div>
           ))}
         </div>
-        <p className="text-text-muted text-[10px] font-medium mt-2 break-keep">매일 저울 사진으로 인증한 앱 기록. 개인차가 있어.</p>
+      </AnimateOnScroll>
+      <AnimateOnScroll>
+        <p className="text-text-secondary text-[13px] font-bold tracking-widest mb-2">지난 멤버 앱 체중 기록</p>
+        <div className="grid grid-cols-2 gap-2">
+          {items.map((it) => (
+            <div key={it.who} className="bg-bg-card rounded-2xl p-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+              <p className="text-card-ink-muted text-[12px] font-bold">{it.who}</p>
+              <p className="font-kr text-[26px] font-black text-bg-primary leading-none mt-1.5 tabular-nums">{it.cut}</p>
+              <p className="text-card-ink-muted text-[12px] font-semibold mt-1.5 tabular-nums">{it.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-text-secondary text-[12px] font-medium mt-2 break-keep">매일 저울 사진으로 인증한 앱 기록. 개인차가 있어.</p>
       </AnimateOnScroll>
     </section>
   );
@@ -206,7 +282,7 @@ export function NpBonus() {
   return (
     <section className="px-6 pb-14 max-w-lg mx-auto">
       <AnimateOnScroll>
-        <p className="text-accent-orange text-[11px] font-black tracking-widest mb-2 text-center">결제 선착순 {FORM_SPOTS}명 보너스</p>
+        <p className="text-accent-orange text-[12px] font-black tracking-widest mb-2 text-center">결제 선착순 {FORM_SPOTS}명 보너스</p>
         <div className="flex items-center gap-3.5 bg-bg-card rounded-3xl p-4 shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
           <div className="relative shrink-0 overflow-hidden rounded-xl bg-bg-deep w-20 h-20">
             <video src="/s6/run-slow.mp4?v=1" poster="/s6/run-slow.jpg?v=1" autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover object-[22%_40%]" />
@@ -220,11 +296,11 @@ export function NpBonus() {
           </div>
         </div>
         <div className="mt-3 bg-white/[0.06] border border-white/15 rounded-[20px] p-4">
-          <p className="text-accent-green text-[11px] font-black tracking-widest mb-1.5">완주하면</p>
+          <p className="text-accent-green text-[12px] font-black tracking-widest mb-1.5">완주하면</p>
           <p className="text-text-primary text-[14px] font-bold leading-snug break-keep">
             정식 시즌 합류 자격. 시즌 끝까지 가면 우승 상품 총 100만 원.
           </p>
-          <p className="text-text-muted text-[12px] font-semibold mt-1 break-keep">{COHORT7.trialDays}일만 하고 끝내도 돼. 자동 결제 없어.</p>
+          <p className="text-text-secondary text-[12px] font-semibold mt-1 break-keep">{COHORT7.trialDays}일만 하고 끝내도 돼. 자동 결제 없어.</p>
         </div>
       </AnimateOnScroll>
     </section>
@@ -236,7 +312,7 @@ export function NpWhyToday({ onCTA, label }) {
   return (
     <section className="px-6 py-14 max-w-lg mx-auto text-center">
       <AnimateOnScroll>
-        <p className="text-accent-orange text-[11px] font-black tracking-widest mb-3">
+        <p className="text-accent-orange text-[12px] font-black tracking-widest mb-3">
           {COHORT7.deadlineLabel} 마감 · 정원 {COHORT7.totalSpots}명
         </p>
         <h2 className={H2}>
@@ -248,7 +324,7 @@ export function NpWhyToday({ onCTA, label }) {
           두 번째로 시작하기 좋을 때는 바로 오늘이다.<br />
           <b className="text-text-primary">바로 시작하자.</b>
         </p>
-        <p className="text-text-muted text-[12px] font-semibold mt-4 break-keep">
+        <p className="text-text-secondary text-[12px] font-semibold mt-4 break-keep">
           {COHORT7.startDate} 다 같이 시작해서 {COHORT7.finalDate}에 끝나. 2027년이 오기 전에 이미 시작해 있는 거야. 이번에 놓치면 다음 기수는 다음 달.
         </p>
       </AnimateOnScroll>

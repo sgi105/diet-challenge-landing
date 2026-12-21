@@ -114,7 +114,7 @@ export default function TestimonialSection({ signals, pinnedIds, excerpts } = {}
                 />
               ))}
             </div>
-            <p className="text-text-muted text-[11px] text-center leading-relaxed mt-4">
+            <p className="text-text-muted text-[12px] text-center leading-relaxed mt-4">
               옆으로 넘기면 더 있어 · 사진/캡션은 실제 앱 피드 기준. 이름은 익명 처리.
             </p>
           </div>

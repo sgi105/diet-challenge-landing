@@ -45,8 +45,20 @@ export default function PricingSection({ onCTA, compact = false }) {
             <p className="text-card-ink font-black text-[15px]">시즌7 · {COHORT7.startDate} - {COHORT7.finalDate}</p>
             {!compact && <p className="text-card-ink font-black text-[22px]">{PROGRAM7.fee.toLocaleString()}원</p>}
           </div>
+          {/* 12/21 Rafa "너무 안 읽힌다" → compact는 2열 타일(아이콘 크게 · 제목 짧게) */}
+          {compact ? (
+          <ul className="grid grid-cols-2 gap-2">
+            {INCLUDES_NP.map((it) => (
+              <li key={it.short} className="rounded-2xl bg-bg-primary/[0.06] p-3">
+                <span className="text-[26px] leading-none">{it.icon}</span>
+                <p className="text-card-ink font-black text-[15px] leading-tight mt-2 break-keep">{it.short}</p>
+                <p className="text-card-ink-muted text-[12px] font-semibold mt-1 leading-snug break-keep">{it.sub}</p>
+              </li>
+            ))}
+          </ul>
+          ) : (
           <ul className="space-y-2.5">
-            {(compact ? INCLUDES_NP : INCLUDES).map((it) => (
+            {INCLUDES.map((it) => (
               <li key={it.title} className="flex items-start gap-2.5">
                 <span className="text-lg leading-none mt-0.5">{it.icon}</span>
                 <div>
@@ -56,6 +68,7 @@ export default function PricingSection({ onCTA, compact = false }) {
               </li>
             ))}
           </ul>
+          )}
           {/* 결과에 묶인 약속(No-Phone 20, 예시 DSFI '될 때까지 계속'형). 돈을 돌려주는 형식은 PG 정책 때문에 쓰지 않는다. */}
           <div className="mt-4 rounded-xl bg-accent-green/15 border border-accent-green/50 px-3.5 py-3">
             <p className="text-card-ink font-black text-sm leading-snug break-keep">약속 하나</p>

@@ -15,7 +15,7 @@ import { PROOF, PAIN_MEDIA } from '../../data/season5v2';
 // 혼자(25% · 한 달)와 함께(96% · 21일)는 측정 방식이 다르다 — 출처와 기준은 맨 아래 작은 글씨로.
 const BAR_MAX = 170; // 100%일 때 막대 높이(px)
 
-function CompareChart() {
+export function CompareChart() {
   return (
     <figure
       className="bg-white/[0.06] border border-white/15 rounded-[20px] p-[18px]"
@@ -46,16 +46,15 @@ function CompareChart() {
         </div>
       </div>
 
-      <figcaption className="text-text-muted text-[10px] font-medium leading-relaxed mt-3.5 pt-2.5 border-t border-white/10 break-keep">
-        혼자 하면: {PROOF.soloBasis} · {PROOF.soloSource}<br />
-        TARZAN: 지난 21일 챌린지 완주율(빠진 날 일부 허용 규칙) · 러닝 챌린지 {PROOF.cohortCount}개 기수 누적 · 처음 참가한 사람 기준
+      <figcaption className="text-text-secondary text-[11px] font-medium leading-relaxed mt-3.5 pt-2.5 border-t border-white/10 break-keep">
+        혼자: 새해 결심 한 달 유지율(Columbia 기사 2020.1) · TARZAN: 지난 {PROOF.cohortCount}개 기수 21일 완주율(빠진 날 일부 허용)
       </figcaption>
     </figure>
   );
 }
 
 // "나도 똑같았어." 밑 리액션 영상 — 소리 없이 자동 반복. 파일 없으면 자리 표시.
-function ShakeClip() {
+export function ShakeClip() {
   if (!PAIN_MEDIA.src) {
     return (
       <div className="w-3/5 aspect-[4/5] mt-4 mx-auto rounded-2xl border-2 border-dashed border-white/25 bg-white/5 flex items-center justify-center">
