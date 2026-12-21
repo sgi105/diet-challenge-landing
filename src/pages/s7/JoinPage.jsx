@@ -35,14 +35,17 @@ function Question({ title, sub }) {
   );
 }
 
+// ?preview=pay — 결제 마지막 단계를 예시 값으로 바로 연다(검토용, 결제 버튼은 막힘). 12/21 Rafa 「마지막 페이지 바로 보이게 링크」
+const PREVIEW_PAY = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('preview') === 'pay';
+
 export default function JoinPage() {
   const [widgets, setWidgets] = useState(null);
   const [ready, setReady] = useState(false);
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [gender, setGender] = useState('');
-  const [age, setAge] = useState('');
-  const [step, setStep] = useState(0);
+  const [name, setName] = useState(PREVIEW_PAY ? '홍길동' : '');
+  const [phone, setPhone] = useState(PREVIEW_PAY ? '01012345678' : '');
+  const [gender, setGender] = useState(PREVIEW_PAY ? 'M' : '');
+  const [age, setAge] = useState(PREVIEW_PAY ? '30' : '');
+  const [step, setStep] = useState(PREVIEW_PAY ? 4 : 0);
   const inputRef = useRef(null);
   const [agreeRefund, setAgreeRefund] = useState(false);
   const [error, setError] = useState('');
@@ -85,7 +88,7 @@ export default function JoinPage() {
   const genderOk = gender === 'M' || gender === 'F';
   const ageOk = Number.isFinite(ageNum) && ageNum >= AGE_MIN && ageNum <= AGE_MAX;
   const ageMsg = age.length >= 2 ? ageError(ageNum) : '';
-  const canPay = !soldOut && ready && nameOk && phoneOk && genderOk && ageOk && agreeRefund && !paying;
+  const canPay = !PREVIEW_PAY && !soldOut && ready && nameOk && phoneOk && genderOk && ageOk && agreeRefund && !paying;
 
   // 12/21 Rafa "스크롤 너무 많다, 한 번에 하나만 입력" → 이름 → 번호 → 성별 → 나이 → 결제, 한 화면에 질문 하나.
   const STEPS = ['name', 'phone', 'gender', 'age', 'pay'];
@@ -247,6 +250,7 @@ export default function JoinPage() {
               </li>
             ))}
           </ol>
+          {PREVIEW_PAY && <p className="text-accent-orange text-xs font-bold text-center mt-2">검토용 미리보기 화면이라 결제 버튼이 막혀 있어.</p>}
           {!ready && !error && <p className="text-text-muted text-xs text-center mt-2">결제수단 불러오는 중…</p>}
         </div>
         {cur !== 'pay' && error && <p className="text-accent-orange text-sm font-bold mt-4">{error}</p>}
