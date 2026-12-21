@@ -13,7 +13,7 @@ export default function UrgencySection({ hideCountdown = false } = {}) {
   const headline = isUpcoming ? '모집 곧 오픈' : `${COHORT7.deadlineLabel} 마감`;
   const sub = isUpcoming
     ? `곧 오픈 · 정원 ${COHORT7.totalSpots}명`
-    : `정원 ${COHORT7.totalSpots}명 · 팀은 ${COHORT7.chatInvite} 한 번에 짜고, ${COHORT7.startDate}에 다 같이 시작해`;
+    : `정원 ${COHORT7.totalSpots}명 · ${COHORT7.startDate} 앱에서 팀 공개하고 다 같이 시작해`;
   const pill = isUpcoming ? 'OPENS SOON' : 'DEADLINE';
 
   const count = useApplicantCount(!isUpcoming, COHORT7.cohortCode);

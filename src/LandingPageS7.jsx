@@ -10,6 +10,10 @@ import SystemSection from './components/s7/SystemSection';
 import PricingSection from './components/s7/PricingSection';
 import NextStepSection from './components/s7/NextStepSection';
 import StairSection from './components/s7/StairSection';
+import { NpStory, OutcomeSection, RoadmapSection, NpBodyProof, NpBonus, NpWhyToday } from './components/s7/NoPhoneCompact';
+import { FAQ_NP } from './data/s7np';
+// 노폰 오퍼 7섹션 순서 = 기본(2026-12-21 Rafa 승인 "바꾸자"). 옛 구성은 ?np=0 으로 비교용.
+const NP = typeof window === 'undefined' || new URLSearchParams(window.location.search).get('np') !== '0';
 import PaceResultSection from './components/s5/PaceResultSection';
 import FounderSection from './components/s7/FounderSection';
 import JoinLink from './components/s7/JoinLink';
@@ -83,45 +87,70 @@ export default function LandingPageS7() {
       <div className="pt-12">
         <HeroSection onCTA={() => handleCTA('hero')} />
 
-        {/* 공감 → 원인은 '혼자' → 혼자 25% vs 함께 96% */}
-        <PainPointSection />
+        {NP ? (
+          <>
+            {/* 1 이야기 */}
+            <NpStory />
+            {/* 2 결과 + 3 로드맵 */}
+            <OutcomeSection />
+            <RoadmapSection />
+            {/* 2단계 증거: 지난 기수 기록 */}
+            <PaceResultSection heading={<>지난 기수 5km 기록,<br /><span className="text-accent-green">21일 만에 이만큼</span></>} sub="Day 1과 Day 21에 같은 1km 테스트를 전력으로 뛰고, 5km 기록으로 환산했어." />
+            {/* 21일 → 100일 → 몸 + 몸 증거 */}
+            <StairSection />
+            <NpBodyProof />
+            {/* 4 받는 것 + 5 투자는? */}
+            <PricingSection compact onCTA={() => handleCTA('pricing')} />
+            {/* 6 보너스 · 거르기 · FAQ */}
+            <NpBonus />
+            <WhoSection />
+            <FAQSection items={FAQ_NP} />
+            {/* 7 왜 오늘 */}
+            {!isClosed && <NpWhyToday onCTA={() => handleCTA('final')} label={ctaLabel ?? copy.cta.hero} />}
+          </>
+        ) : (
+          <>
+          {/* 공감 → 원인은 '혼자' → 혼자 25% vs 함께 96% */}
+          <PainPointSection />
 
-        {/* 후기 → "같이 하면" 제목 바로 위 (가인 2026-09-19) */}
-        <TestimonialSection pinnedIds={TESTIMONIAL_IDS7} excerpts={TESTIMONIAL_EXCERPTS7} />
+          {/* 후기 → "같이 하면" 제목 바로 위 (가인 2026-09-19) */}
+          <TestimonialSection pinnedIds={TESTIMONIAL_IDS7} excerpts={TESTIMONIAL_EXCERPTS7} />
 
-        {/* 같이 하면 결국 하게 돼 — 팀 배정 · 응원 · 책임감 · 팀 우승 (앱 화면) */}
-        <TogetherSection />
+          {/* 같이 하면 결국 하게 돼 — 팀 배정 · 응원 · 책임감 · 팀 우승 (앱 화면) */}
+          <TogetherSection />
 
-        {/* 21일 팀 챌린지 — 규칙 4개 · 21일 흐름 */}
-        <SystemSection />
+          {/* 21일 팀 챌린지 — 규칙 4개 · 21일 흐름 */}
+          <SystemSection />
 
-        {/* 21일 → 100일 → 몸 계단 (Rafa 12/21 운영 승인) */}
-        <StairSection />
+          {/* 21일 → 100일 → 몸 계단 (Rafa 12/21 운영 승인) */}
+          <StairSection />
 
-        {/* 기록 — (게임 섹션은 뺐다: 팀 대항전·상금은 공감 섹션 "팀 우승" 항목이 담당) */}
-        {/* 21일 뒤 결과(지난 기수 기록) */}
-        <PaceResultSection heading={<>지난 기수 5km 기록,<br /><span className="text-accent-green">21일 만에 이만큼</span></>} sub="Day 1과 Day 21에 같은 1km 테스트를 전력으로 뛰고, 5km 기록으로 환산했어." />
+          {/* 기록 — (게임 섹션은 뺐다: 팀 대항전·상금은 공감 섹션 "팀 우승" 항목이 담당) */}
+          {/* 21일 뒤 결과(지난 기수 기록) */}
+          <PaceResultSection heading={<>지난 기수 5km 기록,<br /><span className="text-accent-green">21일 만에 이만큼</span></>} sub="Day 1과 Day 21에 같은 1km 테스트를 전력으로 뛰고, 5km 기록으로 환산했어." />
 
-        {!isClosed && (
-          <section className="px-6 pt-2 pb-10 max-w-lg mx-auto text-center">
-            <Button onClick={() => handleCTA('mid_testimonial')} className="w-full max-w-xs">{ctaLabel ?? copy.cta.hero} →</Button>
-          </section>
+          {!isClosed && (
+            <section className="px-6 pt-2 pb-10 max-w-lg mx-auto text-center">
+              <Button onClick={() => handleCTA('mid_testimonial')} className="w-full max-w-xs">{ctaLabel ?? copy.cta.hero} →</Button>
+            </section>
+          )}
+
+          {/* 오퍼 — 21일 팀 챌린지 19,000원(일회성) */}
+          {/* 대상 선별 — 오는 사람 / 오지 마 짝(No-Phone 점검표 · landing-copy-voice 2·3) */}
+          <WhoSection />
+
+          <PricingSection onCTA={() => handleCTA('pricing')} />
+
+          {/* 21일 끝나면 — 기록 경신 · 완주 혜택(정식 시즌 자격 1~2줄, 가격 없음) */}
+          <NextStepSection />
+
+
+          <FounderSection />
+          {!isClosed && <UrgencySection hideCountdown />}
+          <FAQSection />
+          <FinalCTASection onCTA={() => handleCTA('final')} />
+          </>
         )}
-
-        {/* 오퍼 — 21일 팀 챌린지 19,000원(일회성) */}
-        {/* 대상 선별 — 오는 사람 / 오지 마 짝(No-Phone 점검표 · landing-copy-voice 2·3) */}
-        <WhoSection />
-
-        <PricingSection onCTA={() => handleCTA('pricing')} />
-
-        {/* 21일 끝나면 — 기록 경신 · 완주 혜택(정식 시즌 자격 1~2줄, 가격 없음) */}
-        <NextStepSection />
-
-
-        <FounderSection />
-        {!isClosed && <UrgencySection hideCountdown />}
-        <FAQSection />
-        <FinalCTASection onCTA={() => handleCTA('final')} />
         {/* 결제 페이지(/s7/join) 공개 링크 — 맨 밑에 한 번만, 눈에 덜 띄게(가인 2026-10-28). 알림 모드에서만. */}
         {isUpcoming && <JoinLink placement="bottom" subtle />}
         <Footer />

@@ -14,7 +14,7 @@ const INCLUDES = [
   `${COHORT7.teamSize}명 한 팀 배정 · BLUE / WHITE 두 진영 · 매주 팀 대결`,
   `매일 프로그램(러닝 10분부터 매주 5분씩) · 최소 인증 러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개 · 앱 점수판 · 팀 피드`,
   `실력 테스트 2번 · ${COHORT7.testDate1} · ${COHORT7.testDate2}`,
-  '단톡방 · 코치 Q&A · 공지',
+  '코치와 매일 소통 · 개인 메시지 하루 안에 답',
 ];
 
 function normalizePhone(v) {
@@ -119,7 +119,7 @@ export default function JoinPage() {
           </div>
           <dl className="text-sm mt-3 space-y-2">
             <div className="flex justify-between"><dt className="text-card-ink-muted">제공 기간</dt><dd className="text-card-ink font-bold">{COHORT7.startDate} - {COHORT7.finalDate} ({COHORT7.durationDays}일)</dd></div>
-            <div className="flex justify-between"><dt className="text-card-ink-muted">진행 방식</dt><dd className="text-card-ink font-bold">100% 온라인 (앱 · 단톡방)</dd></div>
+            <div className="flex justify-between"><dt className="text-card-ink-muted">진행 방식</dt><dd className="text-card-ink font-bold">100% 온라인 (전용 앱)</dd></div>
             <div className="flex justify-between"><dt className="text-card-ink-muted">정원</dt><dd className="text-card-ink font-bold">{COHORT7.totalSpots}명 (선착순)</dd></div>
             <div className="flex justify-between"><dt className="text-card-ink-muted">참가비</dt><dd className="text-card-ink font-black text-lg">{PROGRAM7.fee.toLocaleString()}원</dd></div>
           </dl>
@@ -146,7 +146,7 @@ export default function JoinPage() {
             className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-text-primary placeholder:text-text-muted outline-none focus:border-accent-green" />
           <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="휴대폰 번호 (010...)" inputMode="numeric" autoComplete="tel"
             className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-text-primary placeholder:text-text-muted outline-none focus:border-accent-green" />
-          <p className="text-text-muted text-xs">단톡방 초대를 이 번호로 문자 보낼게. 국내 휴대폰 번호만 돼.</p>
+          <p className="text-text-muted text-xs">참가 확정 문자와 앱 다운로드 링크를 이 번호로 보낼게. 국내 휴대폰 번호만 돼.</p>
         </section>
 
         {/* 결제수단 · 토스 약관 */}

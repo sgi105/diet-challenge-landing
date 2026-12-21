@@ -28,7 +28,8 @@ export const COHORT7 = {
   officialDeadline: "2026-12-23T20:00:00+09:00",  // 12/23(수) 20시 마감 (12/21 Rafa 연장, 원래 12/22 화 20시)
   openLabel: "12/18(금)",
   deadlineLabel: "12/23(수) 20시",
-  chatInvite: "12/23(수) 밤",
+  chatInvite: "12/24(목) 앱에서",   // 12/21 Rafa: 단톡방 없음 · 팀은 12/24 앱에서 공개
+  appLinkDate: "12/23(수)",          // 12/21 Rafa: 전용 앱 다운로드 링크 문자 발송일
   startDate: "12/24(목)",
   otDate: "12/24(목)",
   otTime: "",
@@ -113,7 +114,7 @@ export const BONUS7 = {
 // 21일 흐름 — 주차별 한 줄.
 // 21일 로드맵 = 3단계(No-Phone 점검표 B: 3단계 · 단계마다 '무엇' + '~할 수 있게'). 날짜 이벤트는 단계 설명 안에.
 export const WEEKS7 = [
-  { label: "1주차", title: "러닝 10분 · 습관 켜기", desc: "12/23 밤 팀 배정 → 12/24 시작 → 12/26 첫 실력 테스트. 첫 7일을 넘겨서 작심삼일을 깰 수 있게" },
+  { label: "1주차", title: "러닝 10분 · 습관 켜기", desc: "12/24 앱에서 팀 공개 → 12/24 시작 → 12/26 첫 실력 테스트. 첫 7일을 넘겨서 작심삼일을 깰 수 있게" },
   { label: "2주차", title: "러닝 15분 · 팀 대결", desc: "12/31부터 매주 BLUE vs WHITE 점수 대결. 내가 쉬면 팀이 지니까 끝까지 안 빠질 수 있게" },
   { label: "3주차", title: "러닝 20분 · 기록 경신", desc: "1/7부터. 1/11 다시 측정, 1/13 완주. 처음보다 강해진 걸 숫자로 볼 수 있게", highlight: true },
 ];
@@ -121,7 +122,8 @@ export const WEEKS7 = [
 export const SCHEDULE7 = [
   { label: "모집 마감", value: COHORT7.deadlineLabel, highlight: true },
   { label: "참가 확정", value: "참가비 결제하면 바로", highlight: false },
-  { label: "팀 배정 · 단톡방", value: COHORT7.chatInvite, highlight: false },
+  { label: "앱 다운로드 링크", value: COHORT7.appLinkDate, highlight: false },
+  { label: "앱 가입 · 팀 공개", value: COHORT7.startDate, highlight: false },
   { label: "1일차", value: COHORT7.startDate, highlight: false },
   { label: "21일 완주", value: COHORT7.finalDate, highlight: false },
 ];

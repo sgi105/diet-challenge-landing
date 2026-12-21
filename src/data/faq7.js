@@ -16,7 +16,7 @@ export const faqItems = [
   },
   {
     question: '팀은 어떻게 짜?',
-    answer: `${COHORT7.teamSize}명이 한 팀이고, 전체가 BLUE · WHITE 두 진영으로 나뉘어 매주 팀 대결을 해. 팀 배정은 ${COHORT7.chatInvite}에 단톡방으로 알려줄게. 팀 점수는 앱 점수판에 실시간으로 떠.`,
+    answer: `${COHORT7.teamSize}명이 한 팀이고, 전체가 BLUE · WHITE 두 진영으로 나뉘어 매주 팀 대결을 해. 팀은 ${COHORT7.startDate} 앱에서 공개할게. 팀 점수는 앱 점수판에 실시간으로 떠.`,
   },
   {
     question: '실력 테스트는 뭐야?',
@@ -24,7 +24,7 @@ export const faqItems = [
   },
   {
     question: '러닝 초보인데 할 수 있어?',
-    answer: `하루 ${PROGRAM7.minRunKm}km는 걷다 뛰다 해도 돼. 푸시업 ${PROGRAM7.minPushups}개가 힘들면 무릎 대고 해도 돼. 호흡법이나 페이스가 궁금하면 단톡방에 물어봐. 코치가 답해줄게.`,
+    answer: `하루 ${PROGRAM7.minRunKm}km는 걷다 뛰다 해도 돼. 푸시업 ${PROGRAM7.minPushups}개가 힘들면 무릎 대고 해도 돼. 호흡법이나 페이스가 궁금하면 확정 문자 받은 번호로 물어봐. 코치가 답해줄게.`,
   },
   {
     question: '헬스장 가야 해?',
@@ -40,7 +40,7 @@ export const faqItems = [
   },
   {
     question: '일정이 어떻게 돼?',
-    answer: `${COHORT7.deadlineLabel} 모집 마감 → ${COHORT7.chatInvite} 팀 배정 · 단톡방 초대 → ${COHORT7.startDate} 1일차 → ${COHORT7.testDate1} 첫 실력 테스트 → ${COHORT7.testDate2} 다시 측정 → ${COHORT7.finalDate} ${D}일 완주.`,
+    answer: `${COHORT7.deadlineLabel} 모집 마감 → ${COHORT7.appLinkDate} 앱 다운로드 링크 → ${COHORT7.startDate} 앱 가입 · 팀 공개 · 1일차 → ${COHORT7.testDate1} 첫 실력 테스트 → ${COHORT7.testDate2} 다시 측정 → ${COHORT7.finalDate} ${D}일 완주.`,
   },
   {
     question: '해외에서도 할 수 있어?',
@@ -53,6 +53,6 @@ export const faqItems = [
   {
     question: '100% 온라인이면 어떻게 같이 해?',
     // 따옴표 안 = 참가자가 가인에게 직접 한 말(가인 2026-10-22 확인).
-    answer: '앱에 매일 인증을 올리면 팀원들이 댓글로 응원해. 단톡방에서 기록 공유하고, 궁금한 건 코치한테 바로 물어봐. "만나지 않았는데도 함께하는 느낌이 들어서 좋았다"는 게 직전 기수 후기야.',
+    answer: '앱에 매일 인증을 올리면 팀원들이 댓글로 응원해. 궁금한 건 코치한테 바로 물어봐. "만나지 않았는데도 함께하는 느낌이 들어서 좋았다"는 게 직전 기수 후기야.',
   },
 ];

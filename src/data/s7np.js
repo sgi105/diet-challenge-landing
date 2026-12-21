@@ -1,0 +1,30 @@
+import { COHORT7, PROGRAM7, REFUND7 } from './season7';
+// 시즌7 노폰 순서 시안(?np=1) 데이터 — 2026-12-21 Rafa 인터뷰 답 그대로.
+
+// ── 4 받는 것 (Pricing compact에서 씀) ──
+export const INCLUDES_NP = [
+  { icon: '👥', title: '실력 비슷한 팀 6명 배정', desc: '혼자 버티지 않게' },
+  { icon: '🏃', title: '내 실력에 맞춘 운동표', desc: `${COHORT7.testDate1} 테스트 기록을 보고 페이스와 시간을 정해 줘서, 뭘 할지 고민 없이 바로 나갈 수 있게` },
+  { icon: '🏁', title: '매주 수·일 아침 7시 라이브 러닝 컴피티션 + 매일 팀 점수판', desc: '내가 한 게 팀 승리로 보이게' },
+  { icon: '💪', title: `실력 테스트 2번 (${COHORT7.testDate1}, ${COHORT7.testDate2})`, desc: '좋아지는 걸 숫자로 보게' },
+  { icon: '📖', title: '400일 연속 러닝하면서 가장 유용했던 러닝 팁 21가지', desc: '덜 힘들게, 더 오래 뛸 수 있게' },
+  { icon: '💬', title: '코치와 매일 소통 + 개인 메시지 하루 안에 답', desc: '막힌 채로 다음 날을 맞지 않게' },
+];
+
+// ── 5 투자 뒤: 결제 후 흐름 (Rafa 12/21) ──
+export const AFTER_PAY_NP = [
+  { when: '결제 직후', what: '참가 확정 문자' },
+  { when: COHORT7.appLinkDate.replace(/\(.*\)/, ''), what: '전용 앱 다운로드 링크' },
+  { when: COHORT7.startDate, what: '앱 가입 · 팀 공개 · 첫 인증' },
+];
+
+// ── 6 FAQ: 실제로 받은 질문 3개 먼저(Rafa 12/21), 그다음 꼭 필요한 것만 ──
+export const FAQ_NP = [
+  { question: '아프거나 다쳐서 못 하게 되면?', answer: `다쳐서 못 뛰는 날은 코치한테 진단서를 보내면 그날은 패스야. 다쳐서 결국 ${COHORT7.trialDays}일 완주를 못 하면 다음 챌린지에 무료로 참여할 수 있어.` },
+  { question: '러닝 아예 처음인데 할 수 있어?', answer: `하루 ${PROGRAM7.minRunKm}km는 걷다 뛰다 해도 돼. 푸시업 ${PROGRAM7.minPushups}개가 힘들면 무릎 대고 해도 돼. 궁금한 건 확정 문자 받은 번호로 편하게 물어봐.` },
+  { question: '러닝머신에서 뛰어도 돼?', answer: '응, 러닝머신도 인정돼. 다만 수·일 아침 7시 라이브 러닝은 GPS로 기록돼서 밖에서 뛰어야 해.' },
+  { question: '하루라도 빠지면 어떻게 돼?', answer: `${COHORT7.trialDays}일 연속이 규칙이라 하루라도 인증을 못 하면 그 자리에서 챌린지가 끝나. 다쳐서 진단서를 낸 날만 예외야. 그래서 최소 기준을 누구나 할 수 있게 낮게 잡았어.` },
+  { question: `${COHORT7.trialDays}일 끝나면 자동으로 결제돼?`, answer: `아니. 참가비 ${PROGRAM7.feeLabel} 한 번이 끝이야. 완주한 사람에게만 정식 시즌 합류 자격이 생기고, 원하는 사람만 따로 신청하면 돼.` },
+  { question: '환불 돼?', answer: `${REFUND7.fullUntil}에 말해주면 전액 환불해줄게. 시작 후 ${REFUND7.proRataDays}일 이내에 말해주면 남은 일수만큼 일할로 돌려주고, ${REFUND7.proRataDays}일이 지나면 환불은 어려워. 자세한 건 환불정책 페이지에 있어.` },
+];
+
