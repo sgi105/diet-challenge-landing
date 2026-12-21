@@ -167,7 +167,7 @@ export default function JoinPage() {
           {cur === 'phone' && (
             <form onSubmit={(e) => { e.preventDefault(); if (phoneOk) go(2); }}>
               <Question title="휴대폰 번호는?" sub="확정 문자와 앱 링크를 이 번호로 보낼게. 국내 번호만 돼." />
-              <input ref={inputRef} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="010..." inputMode="numeric" autoComplete="tel" enterKeyHint="next" className={inputCls} />
+              <input ref={inputRef} type="tel" value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 11))} placeholder="01012345678" inputMode="numeric" pattern="[0-9]*" maxLength={11} autoComplete="tel" enterKeyHint="next" className={inputCls} />
               <button type="submit" disabled={!phoneOk} className={nextCls(phoneOk)}>다음</button>
             </form>
           )}
@@ -186,7 +186,7 @@ export default function JoinPage() {
             <form onSubmit={(e) => { e.preventDefault(); if (ageOk) go(4); }}>
               <Question title="나이는? (만 나이)" />
               <div className="relative">
-                <input ref={inputRef} value={age} onChange={(e) => setAge(e.target.value.replace(/\D/g, '').slice(0, 2))} placeholder="예: 32" inputMode="numeric" enterKeyHint="next" className={`${inputCls} pr-14`} />
+                <input ref={inputRef} value={age} onChange={(e) => setAge(e.target.value.replace(/\D/g, '').slice(0, 2))} placeholder="예: 32" inputMode="numeric" pattern="[0-9]*" maxLength={2} enterKeyHint="next" className={`${inputCls} pr-14`} />
                 <span className="absolute right-5 top-1/2 -translate-y-1/2 text-text-secondary text-[18px] font-bold">살</span>
               </div>
               {ageMsg && <p className="text-accent-orange text-[14px] font-bold mt-3 break-keep">{ageMsg}</p>}
