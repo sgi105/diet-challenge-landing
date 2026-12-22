@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { logEvent } from '../../lib/eventLog';
 import { Link, useSearchParams } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 import { metaTrack } from '../../lib/metaPixel';
@@ -55,13 +56,16 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
         if (data.status === 'WAITING_FOR_DEPOSIT') {
           setState({ phase: 'waiting', data });
           track('s7_join_va_issued', { test: TOSS_IS_TEST });
+          logEvent('apply_va', { placement: product });
           return;
         }
         setState({ phase: 'done', data });
         track(isCont ? 's7_continue_paid' : 's7_join_paid', { test: TOSS_IS_TEST });
+        logEvent('apply_paid', { placement: product });
         if (!TOSS_IS_TEST) metaTrack('Purchase', { currency: 'KRW', value: amount, content_name: product }, { eventId: `toss-${orderId}` });
       } catch (e) {
         setState({ phase: 'error', message: e.message || String(e) });
+        logEvent('pay_confirm_error', { placement: String(e.message || e).slice(0, 80) });
       }
     })();
   }, [params, product, fee, back, isCont]);

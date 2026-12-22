@@ -26,7 +26,7 @@ const RUN_START = new Date('2025-11-17');
 export function NpStory() {
   const days = Math.floor((new Date() - RUN_START) / 86400000) + 1;
   return (
-    <section className="px-6 py-14 max-w-lg mx-auto">
+    <section data-track="story" className="px-6 py-14 max-w-lg mx-auto">
       <AnimateOnScroll>
         <h2 className={H2}>나도 13년 동안<br />몸 못 만들었어.</h2>
         <ShakeClip />
@@ -99,7 +99,7 @@ export function NpStory() {
 // ── 2 결과 ──
 export function OutcomeSection() {
   return (
-    <section className="px-6 pt-14 pb-4 max-w-lg mx-auto text-center">
+    <section data-track="outcome" className="px-6 pt-14 pb-4 max-w-lg mx-auto text-center">
       <AnimateOnScroll>
         <p className="text-accent-green text-[12px] font-black tracking-widest mb-3">
           우리 목표 · {COHORT7.startDate} - {COHORT7.finalDate}
@@ -119,7 +119,7 @@ export function OutcomeSection() {
 // ── 증거: 같이 하면 결국 하게 돼 (옛 구성 공감 섹션의 그래프를 다시 씀, Rafa 12/21 "비주얼 다시 넣자") ──
 export function NpTogetherProof() {
   return (
-    <section className="px-6 pt-4 pb-10 max-w-lg mx-auto text-center">
+    <section data-track="completion_graph" className="px-6 pt-4 pb-10 max-w-lg mx-auto text-center">
       <AnimateOnScroll>
         <p className="font-sans font-normal text-[40px] leading-[1.1] text-text-primary">같이 하면,</p>
         <p className="font-sans font-normal text-[40px] leading-[1.1] text-accent-green mt-1">결국 하게 돼.</p>
@@ -141,7 +141,7 @@ const PAIRS = [
 ];
 export function WhyDailySection() {
   return (
-    <section className="px-6 pt-6 pb-10 max-w-lg mx-auto">
+    <section data-track="why_daily" className="px-6 pt-6 pb-10 max-w-lg mx-auto">
       <AnimateOnScroll>
         <h2 className={H2 + ' text-center'}>왜 하루도<br />안 빠져야 해?</h2>
         <p className="text-text-primary text-[17px] font-bold leading-snug mt-4 text-center break-keep">
@@ -246,7 +246,7 @@ const RULES = [
 ];
 export function RoadmapSection() {
   return (
-    <section className="px-6 pt-4 pb-14 max-w-lg mx-auto">
+    <section data-track="roadmap" className="px-6 pt-4 pb-14 max-w-lg mx-auto">
       <AnimateOnScroll>
         <p className="text-text-primary text-lg font-black mb-3 text-center break-keep">이렇게 해낼 거야</p>
         <div className="space-y-2">
@@ -288,7 +288,7 @@ export function NpBodyProof() {
     { who: '한ㅇ진 (여)', cut: '−6.2kg', detail: '74.1kg → 67.9kg · 75일' },
   ];
   return (
-    <section className="px-6 pb-10 max-w-lg mx-auto">
+    <section data-track="body_proof" className="px-6 pb-10 max-w-lg mx-auto">
       {/* 12/21 Rafa "몸 좋아지는 사진 추가" → 지금 몸 사진 2장. BEFORE는 맨 위 영상에 이미 있어서 안 넣음(Rafa 12/21) */}
       <AnimateOnScroll>
         {/* 12/21 Rafa: 「몸이 좋아질 수밖에 없어」 사진은 발리 사진 한 장만 */}
@@ -320,7 +320,7 @@ export function NpBonus() {
   const count = useApplicantCount(true, COHORT7.cohortCode);
   const left = count == null ? null : Math.max(0, FORM_SPOTS - count);
   return (
-    <section className="px-6 pb-14 max-w-lg mx-auto">
+    <section data-track="bonus" className="px-6 pb-14 max-w-lg mx-auto">
       <AnimateOnScroll>
         <p className="text-accent-orange text-[12px] font-black tracking-widest mb-2 text-center">결제 선착순 {FORM_SPOTS}명 보너스</p>
         <div className="flex items-center gap-3.5 bg-bg-card rounded-3xl p-4 shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
@@ -350,7 +350,7 @@ export function NpBonus() {
 // ── 7 왜 오늘 (Rafa 12/21 문장 그대로) ──
 export function NpWhyToday({ onCTA, label }) {
   return (
-    <section className="px-6 py-14 max-w-lg mx-auto text-center">
+    <section data-track="final" className="px-6 py-14 max-w-lg mx-auto text-center">
       <AnimateOnScroll>
         <p className="text-accent-orange text-[12px] font-black tracking-widest mb-3">
           {COHORT7.deadlineLabel} 마감 · 정원 {COHORT7.totalSpots}명

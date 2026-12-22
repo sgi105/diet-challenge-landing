@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { track } from '@vercel/analytics';
+import { logEvent, once } from '../../lib/eventLog';
 import Footer from '../../components/layout/Footer';
 import { COHORT7, PROGRAM7, REFUND7 } from '../../data/season7';
 import { AFTER_PAY_NP } from '../../data/s7np';
@@ -60,6 +61,8 @@ export default function JoinPage() {
   useEffect(() => {
     document.title = `시즌7 ${COHORT7.trialDays}일 팀 챌린지 참가 · ${PROGRAM7.feeLabel}`;
     track('s7_join_view');
+    // 12/22 결제 페이지 단계별 기록(우리 DB landing_events). 어디서 빠지는지 보려고.
+    if (once('s7_join_open')) logEvent('apply_open');
     let alive = true;
     (async () => {
       try {
@@ -73,9 +76,10 @@ export default function JoinPage() {
             w.renderAgreement({ selector: '#toss-agreement', variantKey: 'AGREEMENT' }),
           ]);
         }
-        if (alive) { setWidgets(w); setReady(true); }
+        if (alive) { setWidgets(w); setReady(true); if (once('s7_widget_ready')) logEvent('pay_widget_ready'); }
       } catch (e) {
         if (alive) setError(`결제창을 불러오지 못했어. 새로고침해 줘. (${e?.message || e})`);
+        logEvent('pay_widget_error', { placement: String(e?.code || e?.message || e).slice(0, 80) });
       }
     })();
     return () => { alive = false; };
@@ -96,6 +100,7 @@ export default function JoinPage() {
   const go = (n) => {
     setStep(n);
     track('s7_join_step', { step: STEPS[n] });
+    logEvent('apply_step', { step_key: STEPS[n], step_index: n });
     window.scrollTo(0, 0);
   };
   useEffect(() => {
@@ -111,6 +116,7 @@ export default function JoinPage() {
       sessionStorage.setItem(`s7_order_${orderId}`, JSON.stringify({ name: name.trim(), phone: phoneDigits, gender, age: ageNum }));
     } catch { /* ignore */ }
     track('s7_join_pay_click');
+    logEvent('pay_click');
     try {
       const origin = window.location.origin;
       const q = `name=${encodeURIComponent(name.trim())}&phone=${phoneDigits}&gender=${gender}&age=${ageNum}`;
@@ -125,6 +131,7 @@ export default function JoinPage() {
     } catch (e) {
       // 구매자가 결제창을 닫은 경우 등 — 에러 코드는 SDK 문서 참고
       setError(e?.message || '결제가 취소됐어.');
+      logEvent('pay_cancel', { placement: String(e?.code || e?.message || 'unknown').slice(0, 80) });
       setPaying(false);
     }
   };

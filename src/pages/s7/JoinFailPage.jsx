@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { logEvent } from '../../lib/eventLog';
 
 // 결제 인증 실패/취소 → 토스가 code, message 를 붙여 보낸다.
 export default function JoinFailPage() {
@@ -7,6 +9,7 @@ export default function JoinFailPage() {
   const code = params.get('code');
   const message = params.get('message');
   const cancelled = code === 'PAY_PROCESS_CANCELED' || code === 'USER_CANCEL';
+  useEffect(() => { logEvent('pay_fail', { placement: String(code || 'none').slice(0, 80) }); }, [code]);
   return (
     <div className="min-h-screen bg-bg-primary flex items-center justify-center px-6">
       <div className="max-w-md w-full text-center">

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { track } from '@vercel/analytics';
 import { logEvent, once } from './lib/eventLog';
 import { metaTrack } from './lib/metaPixel';
+import { useEngagement } from './hooks/useEngagement';
 import HeroSection from './components/s7/HeroSection';
 import PainPointSection from './components/s7/PainPointSection';
 import TogetherSection from './components/s7/TogetherSection';
@@ -50,6 +51,7 @@ export default function LandingPageS7() {
   useEffect(() => {
     if (once('page_view')) logEvent('page_view');
   }, []);
+  useEngagement('s7');
 
   const spots = acceptingApps ? spotsInfo(count) : null;
   // 남은 자리는 마감 임박(9자리 이하)일 때만 띠에 노출. 넉넉하면 '선착순 30명' 그대로.

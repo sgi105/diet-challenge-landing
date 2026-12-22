@@ -12,7 +12,7 @@ const STEPS = [
 
 export default function StairSection() {
   return (
-    <section className="px-6 py-14 max-w-lg mx-auto">
+    <section data-track="stair" className="px-6 py-14 max-w-lg mx-auto">
       <AnimateOnScroll>
         <h2 className="font-kr text-3xl md:text-5xl font-black text-center mb-8 text-text-primary leading-tight break-keep">
           {COHORT7.trialDays}일만 버티면,<br />

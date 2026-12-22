@@ -30,6 +30,8 @@ const PILL_KEYS = [
 
 function keyOf(section) {
   if (section.id === 'hero') return 'hero';
+  // 12/22 노폰 섹션은 pill이 없어 안 찍혔다 → <section data-track="이름">이 있으면 그 이름을 쓴다.
+  if (section.dataset?.track) return section.dataset.track;
   const pill = section.querySelector('.pill');
   const label = (pill?.textContent || '').trim().toUpperCase();
   if (label) {
