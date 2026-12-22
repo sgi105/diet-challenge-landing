@@ -162,6 +162,11 @@ export default function App() {
       <Route path="/s7/join" element={<JoinPage7 />} />
       <Route path="/s7/join/success" element={<JoinSuccessPage7 />} />
       <Route path="/s7/join/fail" element={<JoinFailPage7 />} />
+      {/* 12/23 무료 챌린지(참가비 0원 + 보증금 30,000원, 완주 시 전액 환급) 테스트 — 광고 B 전용 주소 */}
+      <Route path="/free" element={<LandingPageS7 />} />
+      <Route path="/free/join" element={<JoinPage7 />} />
+      <Route path="/free/join/success" element={<JoinSuccessPage7 product="s7_free" />} />
+      <Route path="/free/join/fail" element={<JoinFailPage7 />} />
       <Route path="/s7/continue" element={<ContinuePage7 />} />
       <Route path="/half/pay" element={<HalfPayPage />} />
       <Route path="/half/pay/success" element={<HalfPaySuccessPage />} />

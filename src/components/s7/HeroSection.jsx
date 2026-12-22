@@ -1,5 +1,6 @@
 import Button from '../ui/Button';
-import { COHORT7, PROGRAM7, CTA_LABEL7 } from '../../data/season7';
+import { COHORT7, PROGRAM7 } from '../../data/season7';
+import { useOffer7 } from '../../hooks/useOffer7';
 import { HERO_MEDIA, PROOF } from '../../data/season5v2';
 import { useSeason7Status, COPY7 } from '../../hooks/useSeason7Status';
 import { useApplicantCount } from '../../hooks/useApplicantCount';
@@ -170,7 +171,10 @@ function MediaSlot({ src, poster, label, accent, caption }) {
 }
 
 export default function HeroSection({ onCTA }) {
-  const bridge = bridgeLine();
+  const offer = useOffer7();
+  const isFree = offer.key === 'free';
+  // /free: 첫 화면에서 「무료 + 보증금」을 바로 말한다(12/22 데이터: 광고 방문 대부분이 첫 화면에서 나감).
+  const bridge = isFree ? `참가비 0원 · ${offer.title}` : bridgeLine();
   const sub = subVariant();
   useSectionViews();
   const status = useSeason7Status();
@@ -185,7 +189,7 @@ export default function HeroSection({ onCTA }) {
   const ctaSub = spots?.low ? `정원 ${COHORT7.totalSpots}명 중 ${spots.remaining}자리 남음` : copy.ctaSub;
 
   // 모집 중엔 가격을 박은 버튼("19,000원으로 시작하기"). 오픈 전/마감 문구는 COPY7 그대로.
-  const ctaLabel = isOfficial ? CTA_LABEL7 : copy.cta.hero;
+  const ctaLabel = isOfficial ? offer.ctaLabel : copy.cta.hero;
 
   // overflow: clip — hidden 이면 안쪽 큰 배경 원(600px) 때문에 스크롤 이동(scrollIntoView 등)에 히어로가 옆으로 밀려
   // 버튼·보너스 카드 왼쪽이 잘려 보인다(가인 2026-10-22 스샷). clip 은 스크롤 자체가 안 생긴다. hidden 은 구형 브라우저용 대비.
@@ -253,6 +257,11 @@ export default function HeroSection({ onCTA }) {
               <span className="block">{ctaLabel}</span>
               <span className="block text-[11px] font-bold opacity-80 mt-1 tracking-wide">{ctaSub}</span>
             </Button>
+            {isFree && isOfficial && (
+              <p className="text-text-primary text-[14px] font-bold mt-3 break-keep">
+                보증금 {offer.depositLabel}만 걸어. <span className="text-accent-green">{COHORT7.trialDays}일 완주하면 전액 돌려줘.</span>
+              </p>
+            )}
           </div>
         </div>
       </div>

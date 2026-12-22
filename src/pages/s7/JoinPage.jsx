@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 import { logEvent, once } from '../../lib/eventLog';
+import { useOffer7 } from '../../hooks/useOffer7';
 import Footer from '../../components/layout/Footer';
-import { COHORT7, PROGRAM7, REFUND7 } from '../../data/season7';
+import { COHORT7, PROGRAM7 } from '../../data/season7';
 import { AFTER_PAY_NP } from '../../data/s7np';
 import { createWidgets, newOrderId, TOSS_IS_TEST } from '../../lib/tossPayments';
 import { countApplicantsPublic } from '../../lib/applyApi';
@@ -40,6 +41,8 @@ function Question({ title, sub }) {
 const PREVIEW_PAY = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('preview') === 'pay';
 
 export default function JoinPage() {
+  const offer = useOffer7();   // /free/join = 무료 챌린지(보증금 30,000원), /s7/join = 19,000원
+  const isFree = offer.key === 'free';
   const [widgets, setWidgets] = useState(null);
   const [ready, setReady] = useState(false);
   const [name, setName] = useState(PREVIEW_PAY ? '홍길동' : '');
@@ -59,7 +62,7 @@ export default function JoinPage() {
   }, []);
 
   useEffect(() => {
-    document.title = `시즌7 ${COHORT7.trialDays}일 팀 챌린지 참가 · ${PROGRAM7.feeLabel}`;
+    document.title = isFree ? `${offer.title} 참가 · 보증금 ${offer.feeLabel}` : `시즌7 ${COHORT7.trialDays}일 팀 챌린지 참가 · ${PROGRAM7.feeLabel}`;
     track('s7_join_view');
     // 12/22 결제 페이지 단계별 기록(우리 DB landing_events). 어디서 빠지는지 보려고.
     if (once('s7_join_open')) logEvent('apply_open');
@@ -68,7 +71,7 @@ export default function JoinPage() {
       try {
         const w = await createWidgets();
         if (!alive) return;
-        await w.setAmount({ currency: 'KRW', value: PROGRAM7.fee });
+        await w.setAmount({ currency: 'KRW', value: offer.fee });
         if (!rendered.current) {
           rendered.current = true;
           await Promise.all([
@@ -122,11 +125,11 @@ export default function JoinPage() {
       const q = `name=${encodeURIComponent(name.trim())}&phone=${phoneDigits}&gender=${gender}&age=${ageNum}`;
       await widgets.requestPayment({
         orderId,
-        orderName: PROGRAM7.feeGoodName,
+        orderName: offer.goodName,
         customerName: name.trim(),
         customerMobilePhone: phoneDigits,
-        successUrl: `${origin}/s7/join/success?${q}`,
-        failUrl: `${origin}/s7/join/fail`,
+        successUrl: `${origin}${offer.base}/success?${q}`,
+        failUrl: `${origin}${offer.base}/fail`,
       });
     } catch (e) {
       // 구매자가 결제창을 닫은 경우 등 — 에러 코드는 SDK 문서 참고
@@ -163,7 +166,7 @@ export default function JoinPage() {
         <div className="flex gap-1.5" aria-label={`${step + 1}/${STEPS.length} 단계`}>
           {STEPS.map((k, i) => <span key={k} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'bg-accent-green' : 'bg-white/15'}`} />)}
         </div>
-        {cur !== 'pay' && <p className="text-text-secondary text-[13px] font-bold mt-3">{PROGRAM7.feeGoodName} · {PROGRAM7.fee.toLocaleString()}원 · {COHORT7.startDate} 시작</p>}
+        {cur !== 'pay' && <p className="text-text-secondary text-[13px] font-bold mt-3">{isFree ? `${offer.title} · 보증금 ${offer.feeLabel}` : `${PROGRAM7.feeGoodName} · ${PROGRAM7.fee.toLocaleString()}원`} · {COHORT7.startDate} 시작</p>}
 
         {soldOut && <p className="text-accent-orange text-sm font-bold mt-4 break-keep">정원 {COHORT7.totalSpots}명이 모두 찼어. 다음 기수는 <Link to="/notify" className="underline">오픈 알림</Link>으로 먼저 알려줄게.</p>}
 
@@ -213,15 +216,18 @@ export default function JoinPage() {
           <section className="bg-bg-card rounded-[20px] px-5 py-4">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-card-ink font-black text-[15px]">{PROGRAM7.feeGoodName}</p>
+                <p className="text-card-ink font-black text-[15px]">{isFree ? `${offer.title} (시즌7)` : PROGRAM7.feeGoodName}</p>
                 <p className="text-card-ink-muted text-[13px] font-semibold mt-0.5">{COHORT7.startDate} - {COHORT7.finalDate}</p>
               </div>
-              <p className="font-kr text-[22px] font-black text-bg-primary shrink-0">{PROGRAM7.fee.toLocaleString()}원</p>
+              <div className="text-right shrink-0">
+                {isFree && <p className="text-card-ink-muted text-[11px] font-bold leading-none">참가비 0원 · 보증금</p>}
+                <p className="font-kr text-[22px] font-black text-bg-primary">{offer.fee.toLocaleString()}원</p>
+              </div>
             </div>
             {/* 12/21 Rafa 승인: 랜딩에서 가져온 설명 한 줄 + 보장 문구(가이드 RAS Checkout: 설명 1~2문장·보장은 잘 보이게) */}
-            <p className="text-card-ink text-[14px] font-bold mt-3 pt-3 border-t border-black/10 break-keep">혼자 하면 3일, 팀으로 하면 21일 연속</p>
+            <p className="text-card-ink text-[14px] font-bold mt-3 pt-3 border-t border-black/10 break-keep">{isFree ? `${COHORT7.trialDays}일 완주하면 ${offer.feeLabel} 전액 환급 (${offer.refundDate}부터)` : '혼자 하면 3일, 팀으로 하면 21일 연속'}</p>
             {/* 12/22 Rafa: 환불은 설명 줄 바로 밑 한 줄로(시작 전 전액 · 7일까지 미션 완수 시 전액 · 그 뒤 불가). 아래 따로 있던 환불 줄은 뺌. 「미션 완수 시」는 빼면 무조건 전액으로 읽혀서 남김. */}
-            <p className="text-card-ink-muted text-[12px] min-[380px]:text-[13px] font-semibold mt-1 whitespace-nowrap tracking-tight"><b className="text-card-ink">환불</b> · 시작 전 전액 · {REFUND7.proRataDays}일까지 미션 완수 시 전액 · 그 뒤 불가</p>
+            <p className="text-card-ink-muted text-[12px] min-[380px]:text-[13px] font-semibold mt-1 whitespace-nowrap tracking-tight"><b className="text-card-ink">{isFree ? '규칙' : '환불'}</b> · {isFree ? '시작 전 취소 시 전액 · 하루라도 빠지면 환급 없음' : offer.refundLine}</p>
           </section>
           <p className="text-text-secondary text-[13px] mt-2.5 px-1 break-keep">
             {name.trim()} · {phoneLabel} <button type="button" onClick={() => go(0)} className="ml-1 underline">수정</button>
@@ -260,7 +266,7 @@ export default function JoinPage() {
             disabled={!canPay}
             className={`w-full mt-5 rounded-2xl py-4 font-extrabold text-lg transition-all ${canPay ? 'bg-accent-green text-bg-primary shadow-[0_12px_40px_rgba(200,255,77,0.4)] hover:brightness-110' : 'bg-white/15 text-text-muted cursor-not-allowed'}`}
           >
-            {soldOut ? '정원 마감' : paying ? '결제창 여는 중…' : `${PROGRAM7.fee.toLocaleString()}원 결제하고 참가 확정`}
+            {soldOut ? '정원 마감' : paying ? '결제창 여는 중…' : (isFree ? `보증금 ${offer.fee.toLocaleString()}원 걸고 참가 확정` : `${PROGRAM7.fee.toLocaleString()}원 결제하고 참가 확정`)}
           </button>
           {PREVIEW_PAY && <p className="text-accent-orange text-xs font-bold text-center mt-2">검토용 미리보기 화면이라 결제 버튼이 막혀 있어.</p>}
           {!ready && !error && <p className="text-text-muted text-xs text-center mt-2">결제수단 불러오는 중…</p>}

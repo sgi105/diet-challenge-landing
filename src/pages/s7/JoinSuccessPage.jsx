@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 import { metaTrack } from '../../lib/metaPixel';
 import { COHORT7, PROGRAM7, CONTINUE7 } from '../../data/season7';
+import { FREE7 } from '../../data/offer7';
 import { TOSS_IS_TEST } from '../../lib/tossPayments';
 
 // 결제 인증 성공 → 서버(api/toss-confirm)에서 결제 승인. 승인이 끝나야 결제 완료다.
@@ -23,8 +24,9 @@ const VA_BANKS = { '11': '농협', '06': '국민', '20': '우리', '88': '신한
 
 export default function JoinSuccessPage({ product = 's7_fee' }) {
   const isCont = product === 's7_continue';
-  const fee = isCont ? CONTINUE7.fee : PROGRAM7.fee;
-  const back = isCont ? '/s7/continue' : '/s7/join';
+  const isFree = product === 's7_free';
+  const fee = isCont ? CONTINUE7.fee : isFree ? FREE7.fee : PROGRAM7.fee;
+  const back = isCont ? '/s7/continue' : isFree ? FREE7.base : '/s7/join';
   const [params] = useSearchParams();
   const [state, setState] = useState({ phase: 'confirming' });
   const once = useRef(false);
@@ -106,7 +108,9 @@ export default function JoinSuccessPage({ product = 's7_fee' }) {
             <p className="text-text-secondary leading-relaxed mb-6 break-keep">
               {isCont
                 ? <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {CONTINUE7.startDate}부터 {CONTINUE7.endDate} 하프마라톤까지 같이 가자.</>
-                : <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {COHORT7.startDate}부터 {COHORT7.trialDays}일 같이 가자.</>}
+                : isFree
+                  ? <>보증금 {fee.toLocaleString()}원 결제가 완료됐어. {COHORT7.startDate}부터 {COHORT7.trialDays}일 같이 가자. 완주하면 {FREE7.refundDate}부터 전액 돌려줄게.</>
+                  : <>참가비 {fee.toLocaleString()}원 결제가 완료됐어. {COHORT7.startDate}부터 {COHORT7.trialDays}일 같이 가자.</>}
             </p>
             {/* 12/21 Rafa 승인 — 확정 문자와 같은 규칙 두 줄을 결제 완료 화면에도. */}
             {!isCont && (

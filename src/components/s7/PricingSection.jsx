@@ -1,8 +1,9 @@
 import AnimateOnScroll from '../ui/AnimateOnScroll';
 import Button from '../ui/Button';
 import { useSeason7Status, COPY7 } from '../../hooks/useSeason7Status';
-import { COHORT7, PROGRAM7, REFUND7, CTA_LABEL7 } from '../../data/season7';
+import { COHORT7, PROGRAM7, REFUND7 } from '../../data/season7';
 import { INCLUDES_NP, AFTER_PAY_NP } from '../../data/s7np';
+import { useOffer7 } from '../../hooks/useOffer7';
 
 // 시즌7 오퍼 (2026-12-18 개정) — 21일 팀 챌린지 · 참가비 19,000원(일회성).
 // 보증금·환급·페이백 표현은 쓰지 않는다(PG 정책). 정식 시즌 가격은 쓰지 않는다.
@@ -20,6 +21,8 @@ const INCLUDES = [
 export default function PricingSection({ onCTA, compact = false }) {
   const status = useSeason7Status();
   const copy = COPY7[status];
+  const offer = useOffer7();
+  const isFree = offer.key === 'free';
 
   return (
     <section data-track="pricing" className="px-6 py-14 max-w-lg mx-auto text-center">
@@ -79,7 +82,46 @@ export default function PricingSection({ onCTA, compact = false }) {
         </div>
       </AnimateOnScroll>
 
-      {compact && (
+      {compact && isFree && (
+        <AnimateOnScroll className="mt-8">
+          {/* /free 오퍼 — 시즌6 「참가비 0원 + 보증금, 해내면 전액 환급 / 포기하면 못 돌려받음」 두 칸 구조를 토대로 */}
+          <p className="text-text-secondary text-[15px] font-bold">투자는?</p>
+          <p className="font-kr text-[40px] font-black text-accent-green leading-none mt-2">참가비 0원</p>
+          <p className="text-text-primary text-[17px] font-black mt-3 break-keep">대신 보증금 {offer.feeLabel}을 걸어.</p>
+          <p className="text-text-secondary text-[14px] font-bold mt-1 break-keep">돈이 걸려야 끝까지 해. 해내면 그대로 돌려받으니까 사실상 무료야.</p>
+          <div className="grid grid-cols-2 gap-2.5 mt-5 text-left">
+            <div className="rounded-[18px] bg-accent-green text-bg-primary p-4">
+              <p className="text-[12px] font-black opacity-80">{COHORT7.trialDays}일 완주하면</p>
+              <p className="font-kr text-[22px] font-black leading-tight mt-1">전액 환급</p>
+              <p className="text-[12px] font-bold mt-1 break-keep">{offer.feeLabel} 그대로 · {offer.refundDate}부터</p>
+            </div>
+            <div className="rounded-[18px] bg-white/[0.08] border border-white/20 p-4">
+              <p className="text-text-secondary text-[12px] font-black">하루라도 빠지면</p>
+              <p className="font-kr text-[22px] font-black leading-tight mt-1 text-text-primary">환급 없음</p>
+              <p className="text-text-muted text-[12px] font-bold mt-1 break-keep">보증금은 돌려받지 못해</p>
+            </div>
+          </div>
+          <p className="text-text-muted text-[12px] font-semibold mt-3 break-keep">한 번 내면 끝 · 자동 결제 없음 · 시작 전엔 전액 환불</p>
+          <div className="mt-5 text-left bg-white/[0.06] border border-white/15 rounded-[20px] p-4">
+            <p className="text-accent-green text-[11px] font-black tracking-widest mb-2.5">결제하면 이렇게 돼</p>
+            <ol className="space-y-2">
+              {AFTER_PAY_NP.map((s, i) => (
+                <li key={i} className="flex gap-3 text-[13px] break-keep">
+                  <span className="shrink-0 w-16 text-text-muted font-bold">{s.when}</span>
+                  <span className="text-text-primary font-semibold">{s.what}</span>
+                </li>
+              ))}
+              <li className="flex gap-3 text-[13px] break-keep">
+                <span className="shrink-0 w-16 text-text-muted font-bold">{offer.refundDate}</span>
+                <span className="text-text-primary font-semibold">완주한 사람 보증금 전액 환급</span>
+              </li>
+            </ol>
+            <p className="text-text-muted text-[12px] font-semibold mt-3 break-keep">질문은 확정 문자가 나간 번호로 자유롭게 해줘.</p>
+          </div>
+        </AnimateOnScroll>
+      )}
+
+      {compact && !isFree && (
         <AnimateOnScroll className="mt-8">
           <p className="text-text-secondary text-[15px] font-bold">투자는?</p>
           <p className="font-kr text-[40px] font-black text-accent-green leading-none mt-2">{PROGRAM7.feeLabel}</p>
@@ -105,11 +147,11 @@ export default function PricingSection({ onCTA, compact = false }) {
           onClick={onCTA}
           className="w-full mt-6 shadow-[0_12px_40px_rgba(200,255,77,0.4)] flex flex-col items-center justify-center leading-tight"
         >
-          <span className="block">{status === 'official' ? CTA_LABEL7 : copy.cta.pricing}</span>
+          <span className="block">{status === 'official' ? offer.ctaLabel : copy.cta.pricing}</span>
           <span className="block text-[11px] font-bold opacity-80 mt-1 tracking-wide">{copy.ctaSub}</span>
         </Button>
         <p className="text-text-muted text-xs font-semibold mt-4 break-keep">
-          일회성 결제 · 자동 결제 없음 · {REFUND7.summary}
+          {isFree ? offer.refundSummary : <>일회성 결제 · 자동 결제 없음 · {REFUND7.summary}</>}
         </p>
       </AnimateOnScroll>
     </section>

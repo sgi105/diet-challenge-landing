@@ -4,6 +4,7 @@ import { track } from '@vercel/analytics';
 import { logEvent, once } from './lib/eventLog';
 import { metaTrack } from './lib/metaPixel';
 import { useEngagement } from './hooks/useEngagement';
+import { useOffer7 } from './hooks/useOffer7';
 import HeroSection from './components/s7/HeroSection';
 import PainPointSection from './components/s7/PainPointSection';
 import TogetherSection from './components/s7/TogetherSection';
@@ -12,7 +13,7 @@ import PricingSection from './components/s7/PricingSection';
 import NextStepSection from './components/s7/NextStepSection';
 import StairSection from './components/s7/StairSection';
 import { NpStory, NpTogetherProof, OutcomeSection, WhyDailySection, RoadmapSection, NpBodyProof, NpBonus, NpWhyToday } from './components/s7/NoPhoneCompact';
-import { FAQ_NP } from './data/s7np';
+import { FAQ_NP, FAQ_NP_FREE } from './data/s7np';
 // 노폰 오퍼 7섹션 순서 = 기본(2026-12-21 Rafa 승인 "바꾸자"). 옛 구성은 ?np=0 으로 비교용.
 const NP = typeof window === 'undefined' || new URLSearchParams(window.location.search).get('np') !== '0';
 import PaceResultSection from './components/s5/PaceResultSection';
@@ -29,7 +30,7 @@ import Button from './components/ui/Button';
 import { useSeason7Status, COPY7, applyPathForStatus7 } from './hooks/useSeason7Status';
 import { useApplicantCount } from './hooks/useApplicantCount';
 import { spotsInfo } from './lib/spots';
-import { COHORT7, CTA_LABEL7, TESTIMONIAL_IDS7, TESTIMONIAL_EXCERPTS7 } from './data/season7';
+import { COHORT7, TESTIMONIAL_IDS7, TESTIMONIAL_EXCERPTS7 } from './data/season7';
 
 // 261130_team_run_season7 랜딩 — LandingPageS6 fork (시즌6 파일은 그대로 두고 /s6 에 아카이브).
 // 2026-12-18 개정: 21일 팀 챌린지(12/23 수 ~ 1/12 화) · 참가비 19,000원(일회성) · 6명 한 팀.
@@ -45,13 +46,17 @@ export default function LandingPageS7() {
   const acceptingApps = status === 'official';
   const copy = COPY7[status];
   // 모집 중엔 모든 버튼을 "19,000원으로 시작하기"로 통일. 오픈 전/마감은 공용 문구.
-  const ctaLabel = acceptingApps ? CTA_LABEL7 : null;
+  const offer = useOffer7();   // /free = 무료 챌린지(보증금 3만 원) 오퍼
+  const ctaLabel = acceptingApps ? offer.ctaLabel : null;
   const count = useApplicantCount(acceptingApps, COHORT7.cohortCode);
 
   useEffect(() => {
     if (once('page_view')) logEvent('page_view');
   }, []);
   useEngagement('s7');
+  useEffect(() => {
+    if (offer.key === 'free') document.title = `${offer.title} · 타잔런클럽 시즌7 · 완주하면 보증금 전액 환급`;
+  }, [offer]);
 
   const spots = acceptingApps ? spotsInfo(count) : null;
   // 남은 자리는 마감 임박(9자리 이하)일 때만 띠에 노출. 넉넉하면 '선착순 30명' 그대로.
@@ -60,10 +65,10 @@ export default function LandingPageS7() {
     : copy.banner;
 
   const handleCTA = (placement = 'unknown') => {
-    track('landing_cta_click', { placement, status, variant: 's7' });
+    track('landing_cta_click', { placement, status, variant: offer.key === 'free' ? 's7_free' : 's7' });
     logEvent('cta_click', { placement });
     metaTrack('ViewContent', { content_name: `cta_${placement}` });
-    navigate(applyPathForStatus7(status));
+    navigate(acceptingApps ? offer.base : applyPathForStatus7(status));
   };
 
   const scrollToCTA = (e) => {
@@ -109,7 +114,7 @@ export default function LandingPageS7() {
             <PricingSection compact onCTA={() => handleCTA('pricing')} />
             {/* 6 보너스 · 거르기 · FAQ */}
             <NpBonus />
-            <FAQSection items={FAQ_NP} />
+            <FAQSection items={offer.key === 'free' ? FAQ_NP_FREE : FAQ_NP} />
             {/* 7 왜 오늘 */}
             {!isClosed && <NpWhyToday onCTA={() => handleCTA('final')} label={ctaLabel ?? copy.cta.hero} />}
           </>

@@ -30,3 +30,11 @@ export const FAQ_NP = [
   { question: '환불 돼?', answer: `${REFUND7.fullUntil}에 말해주면 전액 환불해줄게. 시작 후 ${REFUND7.proRataDays}일 안에 말해주면, 그날까지 매일 미션을 다 했을 때는 전액, 빠진 날이 있으면 남은 일수만큼 일할로 돌려줘. ${REFUND7.proRataDays}일이 지나면 환불은 어려워. 자세한 건 환불정책 페이지에 있어.` },
 ];
 
+
+// /free(무료 챌린지 · 보증금 3만 원) FAQ — 앞 5개는 같고, 결제·환불 답만 바꾼다(12/23).
+export const FAQ_NP_FREE = [
+  ...FAQ_NP.slice(0, 5),
+  { question: '진짜 무료야?', answer: `참가비는 0원이야. 대신 보증금 30,000원을 걸고, ${COHORT7.trialDays}일 하루도 안 빠지고 완주하면 1/18(월)부터 결제를 취소하는 방식으로 30,000원 전부 돌려줘. 하루라도 빠지면 보증금은 돌려받지 못해.` },
+  { question: `${COHORT7.trialDays}일 끝나면 자동으로 결제돼?`, answer: '아니. 보증금 한 번이 끝이야. 완주한 사람에게만 정식 시즌 합류 자격이 생기고, 원하는 사람만 따로 신청하면 돼.' },
+  { question: '시작 전에 취소할 수 있어?', answer: `${REFUND7.fullUntil}에 말해주면 전액 돌려줘. 자세한 건 환불정책 페이지에 있어.` },
+];
