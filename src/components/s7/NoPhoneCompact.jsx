@@ -293,7 +293,8 @@ export function NpBodyProof() {
       <AnimateOnScroll>
         {/* 12/21 Rafa: 「몸이 좋아질 수밖에 없어」 사진은 발리 사진 한 장만 */}
         <div className="relative rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.25)] mb-5">
-          <img src="/founder/bali-body3.jpg" alt="발리타잔과 친구들, 발리" className="w-full aspect-square object-cover object-[50%_78%]" loading="lazy" />
+          {/* 12/23 Rafa: B-roll 「몸_풀밭에서 푸시업하고 포징」 30.3~36.3초, 소리 없는 반복 영상 */}
+          <video src="/founder/body-grass.mp4" poster="/founder/body-grass.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="발리타잔 풀밭에서 푸시업 후 포징" className="w-full aspect-[4/5] object-cover" />
           <span className="absolute top-3 left-3 rounded-full px-3 py-1 text-[12px] font-black bg-accent-green text-bg-primary">몸이 좋아질 수밖에 없어</span>
         </div>
       </AnimateOnScroll>
