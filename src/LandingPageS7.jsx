@@ -47,6 +47,7 @@ export default function LandingPageS7() {
   const copy = COPY7[status];
   // 모집 중엔 모든 버튼을 "19,000원으로 시작하기"로 통일. 오픈 전/마감은 공용 문구.
   const offer = useOffer7();   // /free = 무료 챌린지(보증금 3만 원) 오퍼
+  const pricingFirst = offer.key === 'free'; // B만 가격 섹션을 첫 화면 바로 아래로
   const ctaLabel = acceptingApps ? offer.ctaLabel : null;
   const count = useApplicantCount(acceptingApps, COHORT7.cohortCode);
 
@@ -96,6 +97,8 @@ export default function LandingPageS7() {
 
         {NP ? (
           <>
+            {/* B(/free): 가격·포함 내용·규칙을 첫 화면 바로 아래로 (Rafa 12/23 「랜딩 수정 TOP 3」 2번: 광고 방문 91%가 후기 전에 나가고 가격이 11장째였음) */}
+            {pricingFirst && <PricingSection compact onCTA={() => handleCTA('pricing')} />}
             {/* 1 이야기 */}
             <NpStory />
             {/* 2 결과 + 3 로드맵 */}
@@ -111,7 +114,7 @@ export default function LandingPageS7() {
             <StairSection />
             <NpBodyProof />
             {/* 4 받는 것 + 5 투자는? */}
-            <PricingSection compact onCTA={() => handleCTA('pricing')} />
+            {!pricingFirst && <PricingSection compact onCTA={() => handleCTA('pricing')} />}
             {/* 6 보너스 · 거르기 · FAQ */}
             <NpBonus />
             <FAQSection items={offer.key === 'free' ? FAQ_NP_FREE : FAQ_NP} />
