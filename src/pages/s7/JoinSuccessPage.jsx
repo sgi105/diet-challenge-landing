@@ -23,6 +23,10 @@ function readCookie(name) {
 const VA_BANKS = { '11': '농협', '06': '국민', '20': '우리', '88': '신한', '03': '기업', '39': '경남', '32': '부산', '81': '하나', '71': '우체국', '07': '수협', '31': '대구', '34': '광주', '37': '전북', '35': '제주', '45': '새마을', '23': 'SC제일' };
 
 export default function JoinSuccessPage({ product = 's7_fee' }) {
+  // 탭 제목: 기본값(index.html)이 19,000원 A 제목이라 B(무료 챌린지)에서 틀리게 보였다 (12/23 시험 결제에서 발견)
+  useEffect(() => {
+    document.title = product === 's7_free' ? '참가 확정 · 21일 무료 챌린지 (시즌7)' : product === 's7_fee' ? '참가 확정 · 시즌7 21일 팀 챌린지' : '결제 완료 · 타잔런클럽';
+  }, [product]);
   const isCont = product === 's7_continue';
   const isFree = product === 's7_free';
   const fee = isCont ? CONTINUE7.fee : isFree ? FREE7.fee : PROGRAM7.fee;
