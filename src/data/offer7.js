@@ -22,16 +22,16 @@ export const FEE7 = {
 export const FREE7 = {
   key: 'free',
   product: 's7_free',
-  fee: 30000,
-  feeLabel: '30,000원',
-  depositLabel: '3만 원',
+  fee: 20000,   // 12/24 Rafa: 보증금 3만 → 2만 원
+  feeLabel: '20,000원',
+  depositLabel: '2만 원',
   goodName: '21일 팀 챌린지 (시즌7 · 완주 환급)',   // 결제창 상품명 — '보증금' 단어는 피함
   title: '21일 무료 챌린지',
   ctaLabel: '무료로 시작하기',
   base: '/free/join',
   refundDate: '1/18(월)',   // 완주(1/17) 다음 날부터 결제 취소로 돌려줌
   refundLine: '시작 전 전액 · 21일 완주하면 전액 환급',
-  refundSummary: `${COHORT7.startDate.replace(/\(.*\)/, '')} 시작 전 전액 환불 · ${COHORT7.trialDays}일 완주하면 30,000원 전액 환급(1/18부터 결제 취소) · 하루라도 빠지면 환급 없음(첫 3일 성공 후 빠지면 다음 기수 무료 재도전 1번)`,
+  refundSummary: `${COHORT7.startDate.replace(/\(.*\)/, '')} 시작 전 전액 환불 · ${COHORT7.trialDays}일 완주하면 20,000원 전액 환급(1/18부터 결제 취소) · 하루라도 빠지면 환급 없음(첫 3일 성공 후 빠지면 다음 기수 무료 재도전 1번)`,
 };
 
 export function offerForPath(pathname = '') {
