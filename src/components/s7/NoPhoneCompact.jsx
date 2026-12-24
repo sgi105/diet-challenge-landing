@@ -242,7 +242,7 @@ const PHASES = [
 const RULES = [
   ['🏃', '바쁜 날', `러닝 ${PROGRAM7.minRunKm}km + 푸시업 ${PROGRAM7.minPushups}개면 성공`],
   ['🩹', '다친 날', '진단서 내면 패스'],
-  ['🔁', '3일 넘기고 탈락', '다음 시즌 무료 재도전 1번'],
+  ['🔁', '3일 넘기고 탈락', '다음 기수 무료 재도전 1번'],
 ];
 export function RoadmapSection() {
   return (
