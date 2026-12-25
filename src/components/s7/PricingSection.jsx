@@ -102,7 +102,7 @@ export default function PricingSection({ onCTA, compact = false }) {
             </div>
           </div>
           {/* Rafa 12/23: 「하루라도 빠지면 보증금 못 받음」 바로 옆에 첫 3일 재도전 규칙 */}
-          <p className="text-accent-green text-[13px] font-black mt-3 break-keep">단, 첫 3일만 성공하면 이후 빠져도 다음 기수 무료 재도전 1번</p>
+          <p className="text-accent-green text-[13px] font-black mt-3 break-keep">단, 첫 3일만 성공하면 이후 빠져도 보증금 그대로 다음 기수 재도전 1번</p>
           <p className="text-text-muted text-[12px] font-semibold mt-1.5 break-keep">한 번 내면 끝 · 자동 결제 없음 · 시작 전엔 전액 환불</p>
           <div className="mt-5 text-left bg-white/[0.06] border border-white/15 rounded-[20px] p-4">
             <p className="text-accent-green text-[11px] font-black tracking-widest mb-2.5">결제하면 이렇게 돼</p>

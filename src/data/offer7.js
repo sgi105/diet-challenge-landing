@@ -31,7 +31,7 @@ export const FREE7 = {
   base: '/free/join',
   refundDate: '1/18(월)',   // 완주(1/17) 다음 날부터 결제 취소로 돌려줌
   refundLine: '시작 전 전액 · 21일 완주하면 전액 환급',
-  refundSummary: `${COHORT7.startDate.replace(/\(.*\)/, '')} 시작 전 전액 환불 · ${COHORT7.trialDays}일 완주하면 20,000원 전액 환급(1/18부터 결제 취소) · 하루라도 빠지면 환급 없음(첫 3일 성공 후 빠지면 다음 기수 무료 재도전 1번)`,
+  refundSummary: `${COHORT7.startDate.replace(/\(.*\)/, '')} 시작 전 전액 환불 · ${COHORT7.trialDays}일 완주하면 20,000원 전액 환급(1/18부터 결제 취소) · 하루라도 빠지면 이번 기수 환급 없음(첫 3일 성공 후 빠지면 보증금 그대로 다음 기수 재도전 1번)`,
 };
 
 export function offerForPath(pathname = '') {

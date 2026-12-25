@@ -228,7 +228,7 @@ export default function JoinPage() {
             <p className="text-card-ink text-[14px] font-bold mt-3 pt-3 border-t border-black/10 break-keep">{isFree ? `${COHORT7.trialDays}일 완주하면 ${offer.feeLabel} 전액 환급 (${offer.refundDate}부터)` : '혼자 하면 3일, 팀으로 하면 21일 연속'}</p>
             {/* 12/22 Rafa: 환불은 설명 줄 바로 밑 한 줄로(시작 전 전액 · 7일까지 미션 완수 시 전액 · 그 뒤 불가). 아래 따로 있던 환불 줄은 뺌. 「미션 완수 시」는 빼면 무조건 전액으로 읽혀서 남김. */}
             <p className="text-card-ink-muted text-[12px] min-[380px]:text-[13px] font-semibold mt-1 whitespace-nowrap tracking-tight"><b className="text-card-ink">{isFree ? '규칙' : '환불'}</b> · {isFree ? '시작 전 취소 시 전액 · 하루라도 빠지면 환급 없음' : offer.refundLine}</p>
-            {isFree && <p className="text-card-ink-muted text-[12px] min-[380px]:text-[13px] font-semibold mt-0.5 break-keep">첫 3일만 성공하면 이후 빠져도 다음 기수 무료 재도전 1번</p>}
+            {isFree && <p className="text-card-ink-muted text-[12px] min-[380px]:text-[13px] font-semibold mt-0.5 break-keep">첫 3일만 성공하면 이후 빠져도 보증금 그대로 다음 기수 재도전 1번</p>}
           </section>
           <p className="text-text-secondary text-[13px] mt-2.5 px-1 break-keep">
             {name.trim()} · {phoneLabel} <button type="button" onClick={() => go(0)} className="ml-1 underline">수정</button>
