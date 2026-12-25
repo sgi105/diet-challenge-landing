@@ -13,7 +13,7 @@ import PricingSection from './components/s7/PricingSection';
 import NextStepSection from './components/s7/NextStepSection';
 import StairSection from './components/s7/StairSection';
 import { NpStory, NpTogetherProof, OutcomeSection, WhyDailySection, RoadmapSection, NpBodyProof, NpBonus, NpWhyToday } from './components/s7/NoPhoneCompact';
-import { FAQ_NP, FAQ_NP_FREE } from './data/s7np';
+import { FAQ_NP, FAQ_NP_FREE, FAQ_NP_FREE30 } from './data/s7np';
 // 노폰 오퍼 7섹션 순서 = 기본(2026-12-21 Rafa 승인 "바꾸자"). 옛 구성은 ?np=0 으로 비교용.
 const NP = typeof window === 'undefined' || new URLSearchParams(window.location.search).get('np') !== '0';
 import PaceResultSection from './components/s5/PaceResultSection';
@@ -66,7 +66,7 @@ export default function LandingPageS7() {
     : copy.banner;
 
   const handleCTA = (placement = 'unknown') => {
-    track('landing_cta_click', { placement, status, variant: offer.key === 'free' ? 's7_free' : 's7' });
+    track('landing_cta_click', { placement, status, variant: offer.key === 'free' ? offer.product : 's7' });
     logEvent('cta_click', { placement });
     metaTrack('ViewContent', { content_name: `cta_${placement}` });
     navigate(acceptingApps ? offer.base : applyPathForStatus7(status));
@@ -117,7 +117,7 @@ export default function LandingPageS7() {
             {!pricingFirst && <PricingSection compact onCTA={() => handleCTA('pricing')} />}
             {/* 6 보너스 · 거르기 · FAQ */}
             <NpBonus />
-            <FAQSection items={offer.key === 'free' ? FAQ_NP_FREE : FAQ_NP} />
+            <FAQSection items={offer.key === 'free' ? (offer.fee === 30000 ? FAQ_NP_FREE30 : FAQ_NP_FREE) : FAQ_NP} />
             {/* 7 왜 오늘 */}
             {!isClosed && <NpWhyToday onCTA={() => handleCTA('final')} label={ctaLabel ?? copy.cta.hero} />}
           </>

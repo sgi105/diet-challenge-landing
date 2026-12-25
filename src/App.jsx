@@ -167,6 +167,11 @@ export default function App() {
       <Route path="/free/join" element={<JoinPage7 />} />
       <Route path="/free/join/success" element={<JoinSuccessPage7 product="s7_free" />} />
       <Route path="/free/join/fail" element={<JoinFailPage7 />} />
+      {/* 12/25 가격 테스트: 보증금 30,000원 */}
+      <Route path="/free3" element={<LandingPageS7 />} />
+      <Route path="/free3/join" element={<JoinPage7 />} />
+      <Route path="/free3/join/success" element={<JoinSuccessPage7 product="s7_free30" />} />
+      <Route path="/free3/join/fail" element={<JoinFailPage7 />} />
       <Route path="/s7/continue" element={<ContinuePage7 />} />
       <Route path="/half/pay" element={<HalfPayPage />} />
       <Route path="/half/pay/success" element={<HalfPaySuccessPage />} />

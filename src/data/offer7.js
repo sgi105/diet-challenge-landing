@@ -34,6 +34,18 @@ export const FREE7 = {
   refundSummary: `${COHORT7.startDate.replace(/\(.*\)/, '')} 시작 전 전액 환불 · ${COHORT7.trialDays}일 완주하면 20,000원 전액 환급(1/18부터 결제 취소) · 하루라도 빠지면 이번 기수 환급 없음(첫 3일 성공 후 빠지면 보증금 그대로 다음 기수 재도전 1번)`,
 };
 
+// 12/25 Rafa 「나눠서 돌려보자」: 같은 광고로 보증금 3만 원 vs 2만 원 가격 테스트. /free3 = 3만 원, /free = 2만 원
+export const FREE7_30 = {
+  ...FREE7,
+  product: 's7_free30',
+  fee: 30000,
+  feeLabel: '30,000원',
+  depositLabel: '3만 원',
+  base: '/free3/join',
+  refundSummary: FREE7.refundSummary.replace('20,000원', '30,000원'),
+};
+
 export function offerForPath(pathname = '') {
+  if (pathname.startsWith('/free3')) return FREE7_30;
   return pathname.startsWith('/free') ? FREE7 : FEE7;
 }

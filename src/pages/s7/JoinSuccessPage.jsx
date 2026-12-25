@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 import { metaTrack } from '../../lib/metaPixel';
 import { COHORT7, PROGRAM7, CONTINUE7 } from '../../data/season7';
-import { FREE7 } from '../../data/offer7';
+import { FREE7, FREE7_30 } from '../../data/offer7';
 import { TOSS_IS_TEST } from '../../lib/tossPayments';
 
 // 결제 인증 성공 → 서버(api/toss-confirm)에서 결제 승인. 승인이 끝나야 결제 완료다.
@@ -25,12 +25,13 @@ const VA_BANKS = { '11': '농협', '06': '국민', '20': '우리', '88': '신한
 export default function JoinSuccessPage({ product = 's7_fee' }) {
   // 탭 제목: 기본값(index.html)이 19,000원 A 제목이라 B(무료 챌린지)에서 틀리게 보였다 (12/23 시험 결제에서 발견)
   useEffect(() => {
-    document.title = product === 's7_free' ? '참가 확정 · 21일 무료 챌린지 (시즌7)' : product === 's7_fee' ? '참가 확정 · 시즌7 21일 팀 챌린지' : '결제 완료 · 타잔런클럽';
+    document.title = (product === 's7_free' || product === 's7_free30') ? '참가 확정 · 21일 무료 챌린지 (시즌7)' : product === 's7_fee' ? '참가 확정 · 시즌7 21일 팀 챌린지' : '결제 완료 · 타잔런클럽';
   }, [product]);
   const isCont = product === 's7_continue';
-  const isFree = product === 's7_free';
-  const fee = isCont ? CONTINUE7.fee : isFree ? FREE7.fee : PROGRAM7.fee;
-  const back = isCont ? '/s7/continue' : isFree ? FREE7.base : '/s7/join';
+  const isFree = product === 's7_free' || product === 's7_free30';
+  const freeOffer = product === 's7_free30' ? FREE7_30 : FREE7;
+  const fee = isCont ? CONTINUE7.fee : isFree ? freeOffer.fee : PROGRAM7.fee;
+  const back = isCont ? '/s7/continue' : isFree ? freeOffer.base : '/s7/join';
   const [params] = useSearchParams();
   const [state, setState] = useState({ phase: 'confirming' });
   const once = useRef(false);

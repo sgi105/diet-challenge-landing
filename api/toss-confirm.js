@@ -9,13 +9,14 @@
 //                              실결제(라이브 키)·결제완료(DONE)일 때만 보낸다. 같은 시크릿으로 toss-paid-notify(텔레그램 알림)도 호출. event_id = toss-<orderId> (결제 완료 화면 픽셀과 같은 값 → 메타가 한 건으로 합침)
 // 실결제 전환 체크리스트: TOSS_SECRET_KEY/VITE_TOSS_CLIENT_KEY 를 라이브 키로 · toss_orders 마이그레이션 적용 · 위 Supabase env 설정.
 import { PROGRAM7, COHORT7, CONTINUE7 } from '../src/data/season7.js';
-import { FREE7 } from '../src/data/offer7.js';
+import { FREE7, FREE7_30 } from '../src/data/offer7.js';
 
 // 판매 상품 — 금액·주문 코호트는 서버가 정한다(클라이언트 값 무시).
 const PRODUCTS = {
   s7_fee: { amount: PROGRAM7.fee, cohort: COHORT7.cohortCode, capacity: COHORT7.totalSpots, label: '시즌7 21일 팀 챌린지' },
   // 12/23 무료 챌린지(보증금 30,000원) — 같은 기수·같은 정원. 확정 문자는 DB 트리거가 금액(30000)으로 구분.
   s7_free: { amount: FREE7.fee, cohort: COHORT7.cohortCode, capacity: COHORT7.totalSpots, label: '시즌7 21일 무료 챌린지(보증금)' },
+  s7_free30: { amount: FREE7_30.fee, cohort: COHORT7.cohortCode, capacity: COHORT7.totalSpots, label: '시즌7 21일 무료 챌린지(보증금 3만 가격테스트)' },
   s7_continue: { amount: CONTINUE7.fee, cohort: CONTINUE7.orderCohort, capacity: null, label: '시즌7 90일 이어하기' },
 };
 
