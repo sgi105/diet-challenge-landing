@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { COHORT7, PROGRAM7, REFUND7, CONTINUE7 } from '../data/season7';
-import { FREE7 } from '../data/offer7';
+import { FREE7, FREE7_30 } from '../data/offer7';
 
 // 12/18: 옛 '90일 하프 이어하기 490,000원'(상품 2)은 공개 페이지에서 숨긴다(Rafa 승인, 허브 경유).
 // 정식 시즌 환불 기준은 1/13 결제 오픈 전에 새로 써서 다시 켠다.
@@ -37,10 +37,10 @@ export default function RefundPage() {
 
         {/* 12/23 무료 챌린지(/free) — 참가비 0원 + 보증금 30,000원 */}
         <section>
-          <h2 className="text-text-primary font-bold text-base mb-2">2-1. 21일 무료 챌린지 (보증금 {FREE7.feeLabel}) 기준</h2>
+          <h2 className="text-text-primary font-bold text-base mb-2">2-1. 21일 무료 챌린지 (보증금 {FREE7.feeLabel} 또는 {FREE7_30.feeLabel}, 결제한 금액) 기준</h2>
           <div className="bg-bg-card rounded-xl p-4 space-y-2 text-sm">
             <p className="text-card-ink font-semibold">① {REFUND7.fullUntil} 요청: 전액 환불</p>
-            <p className="text-card-ink font-semibold">② {COHORT7.trialDays}일 완주({COHORT7.finalDate}): {FREE7.refundDate}부터 결제 취소로 보증금 전액 환급</p>
+            <p className="text-card-ink font-semibold">② {COHORT7.trialDays}일 완주({COHORT7.finalDate}): {FREE7.refundDate}부터 결제 취소로 낸 보증금 전액 환급</p>
             <p className="text-card-ink font-semibold">③ 시작 후 하루라도 인증을 빠뜨려 탈락하거나 중간에 그만두면: 보증금 환급 없음</p>
             <p className="text-card-ink-muted text-xs">다쳐서 진단서를 낸 날은 빠진 날로 보지 않아.</p>
           </div>
