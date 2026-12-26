@@ -78,11 +78,11 @@ export const FREE_PREVIEW = {
   path: '/free',
   image: {
     tag: `${COHORT.trialDays}D · TEAM CHALLENGE`,
-    kickerAccent: '완주하면',
-    kicker: ' 보증금 전액 환급',
-    headline: `${COHORT.trialDays}일 무료 챌린지`,
+    kickerAccent: `${COHORT.trialDays}일 무료 챌린지,`,
+    kicker: ' 완주하면',
+    headline: '전액 환급',
     sub: `${COHORT.teamSize}명이 한 팀, ${COHORT.trialDays}일 연속 하루도 안 빠지기`,
-    chips: [`보증금 ${FREE7.depositLabel}`, '완주하면 전액 환급', `${COHORT.startDate} 시작`],
+    chips: [`보증금 ${FREE7.depositLabel}`, `${COHORT.teamSize}명 한 팀`, `${COHORT.startDate} 시작`],
     photo: '/s5v2/after.jpg',
   },
 };
