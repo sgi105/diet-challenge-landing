@@ -8,6 +8,7 @@
 //
 // 디자인 SOT: design-references/og6/og6.html ② (가인 2026-10-25)
 import { COHORT7 as COHORT, PROGRAM7 } from './season7.js';
+import { FREE7 } from './offer7.js';
 
 // 2026-12-18 개정: 시즌7 = 21일 팀 챌린지 · 19,000원 · 6명 한 팀.
 const days = COHORT.trialDays;
@@ -67,3 +68,30 @@ export function dietPreviewVersion() {
 }
 
 export const DIET_PREVIEW_IMAGE_URL = `${SITE_URL}/api/og?p=diet&v=${dietPreviewVersion()}`;
+
+// /free — 무료 챌린지(보증금) 전용 미리보기 (12/26 Rafa: 1556 「참가비 19,000원으로 바뀌었다」 문의 뒤 /free 미리보기 분리).
+// free.html 이 빌드 때 이 값으로 채워지고, 이미지는 /api/og?p=free 가 그린다. 문구는 광고 제목 「21일 무료 챌린지, 완주하면 보증금 전액 환급」과 같게.
+export const FREE_PREVIEW = {
+  title: `${FREE7.title} · 완주하면 보증금 전액 환급`,
+  description: `${COHORT.teamSize}명이 한 팀 · ${COHORT.trialDays}일 연속 · 보증금 ${FREE7.feeLabel}, 완주하면 전액 환급 · 정원 ${COHORT.totalSpots}명 · ${COHORT.startDate} 시작`,
+  metaDescription: `${COHORT.teamSize}명이 한 팀으로 ${COHORT.trialDays}일 동안 매일 러닝 + 푸시업. 보증금 ${FREE7.feeLabel}, ${COHORT.trialDays}일 완주하면 전액 환급 · 정원 ${COHORT.totalSpots}명 · ${COHORT.startDate} 시작 · ${COHORT.deadlineLabel} 마감.`,
+  path: '/free',
+  image: {
+    tag: `${COHORT.trialDays}D · TEAM CHALLENGE`,
+    kickerAccent: '완주하면',
+    kicker: ' 보증금 전액 환급',
+    headline: `${COHORT.trialDays}일 무료 챌린지`,
+    sub: `${COHORT.teamSize}명이 한 팀, ${COHORT.trialDays}일 연속 하루도 안 빠지기`,
+    chips: [`보증금 ${FREE7.depositLabel}`, '완주하면 전액 환급', `${COHORT.startDate} 시작`],
+    photo: '/s5v2/after.jpg',
+  },
+};
+
+export function freePreviewVersion() {
+  const s = JSON.stringify(FREE_PREVIEW);
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+
+export const FREE_PREVIEW_IMAGE_URL = `${SITE_URL}/api/og?p=free&v=${freePreviewVersion()}`;

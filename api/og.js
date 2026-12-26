@@ -2,10 +2,10 @@
 // 디자인 SOT: design-references/og6/og6.html ② · 기수가 바뀌면 데이터만 바꾸면 이미지도 따라 바뀐다.
 // 글꼴은 구글 폰트에서 이미지에 쓰는 글자만 받아 쓴다(text= 서브셋) — 가볍고 빠르다.
 import { ImageResponse } from '@vercel/og';
-import { LINK_PREVIEW, DIET_PREVIEW, SITE_URL } from '../src/data/linkPreview.js';
+import { LINK_PREVIEW, DIET_PREVIEW, FREE_PREVIEW, SITE_URL } from '../src/data/linkPreview.js';
 
-// ?p=diet → /diet 상담 랜딩 카드. 그 외 = 메인(런클럽) 카드.
-const pick = (req) => (new URL(req.url).searchParams.get('p') === 'diet' ? DIET_PREVIEW : LINK_PREVIEW);
+// ?p=diet → /diet 상담 랜딩 카드. ?p=free → /free 무료 챌린지(보증금) 카드. 그 외 = 메인(런클럽) 카드.
+const pick = (req) => { const p = new URL(req.url).searchParams.get('p'); return p === 'diet' ? DIET_PREVIEW : p === 'free' ? FREE_PREVIEW : LINK_PREVIEW; };
 
 export const config = { runtime: 'edge' };
 
